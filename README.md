@@ -215,4 +215,4 @@ To refresh the v2 prediction-explanation results first, start Neo4j and configur
 
 The first command evaluates six prediction cases with each of the three configured models (18 calls) and writes `eval/explain_scored_v2.csv`. It makes live LLM calls; it does not regenerate or modify the completed qualitative workbook.
 
-The manually completed qualitative ratings are in `eval/qualitative_sheet_Excel.xlsx`. `eval/qualitative_sheet.csv` is the generated, unscored source sheet.
+The manually completed qualitative ratings, including fluency scores from both raters and the causal-language flag, are included in both `eval/qualitative_sheet_Excel.xlsx` and `eval/qualitative_sheet.csv`.
