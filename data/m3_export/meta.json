@@ -1,0 +1,231 @@
+{
+ "model_name": "XGB_v2_tuned",
+ "threshold": 0.47625839710235596,
+ "features": [
+  "grid_position",
+  "grid_front_row",
+  "grid_pitlane_start",
+  "quali_position",
+  "quali_q1_gap_pct",
+  "quali_grid_penalty",
+  "drv_podium_rate_last10",
+  "drv_avg_finish_last10",
+  "drv_dnf_rate_last10",
+  "con_podium_rate_last10",
+  "con_avg_finish_last10",
+  "con_dnf_rate_last10",
+  "stand_driver_points_before",
+  "stand_driver_rank_before",
+  "stand_con_points_before",
+  "stand_con_rank_before",
+  "ctx_home_race",
+  "ctx_field_size",
+  "ctx_driver_age",
+  "ctx_driver_races_before"
+ ],
+ "feature_groups": {
+  "grid": [
+   "grid_position",
+   "grid_front_row",
+   "grid_pitlane_start"
+  ],
+  "quali": [
+   "quali_position",
+   "quali_q1_gap_pct",
+   "quali_grid_penalty"
+  ],
+  "drv": [
+   "drv_podium_rate_last10",
+   "drv_avg_finish_last10",
+   "drv_dnf_rate_last10"
+  ],
+  "con": [
+   "con_podium_rate_last10",
+   "con_avg_finish_last10",
+   "con_dnf_rate_last10"
+  ],
+  "stand": [
+   "stand_driver_points_before",
+   "stand_driver_rank_before",
+   "stand_con_points_before",
+   "stand_con_rank_before"
+  ],
+  "ctx": [
+   "ctx_home_race",
+   "ctx_field_size",
+   "ctx_driver_age",
+   "ctx_driver_races_before"
+  ]
+ },
+ "form_window": 10,
+ "train_end_year": 2018,
+ "val_end_year": 2021,
+ "ranges": {
+  "grid_position": {
+   "min": 1.0,
+   "max": 34.0,
+   "median": 12.0,
+   "p01": 1.0,
+   "p99": 26.0,
+   "missing_rate": 0.0
+  },
+  "grid_front_row": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "p01": 0.0,
+   "p99": 1.0,
+   "missing_rate": 0.0
+  },
+  "grid_pitlane_start": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "p01": 0.0,
+   "p99": 0.0,
+   "missing_rate": 0.0
+  },
+  "quali_position": {
+   "min": 1.0,
+   "max": 26.0,
+   "median": 11.0,
+   "p01": 1.0,
+   "p99": 24.0,
+   "missing_rate": 0.6417326417326418
+  },
+  "quali_q1_gap_pct": {
+   "min": 0.0,
+   "max": 33.28526826577058,
+   "median": 1.5295127826460697,
+   "p01": 0.0,
+   "p99": 9.011794097264525,
+   "missing_rate": 0.6472836472836473
+  },
+  "quali_grid_penalty": {
+   "min": -9.0,
+   "max": 23.0,
+   "median": 0.0,
+   "p01": -2.0,
+   "p99": 6.0,
+   "missing_rate": 0.6417326417326418
+  },
+  "drv_podium_rate_last10": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "p01": 0.0,
+   "p99": 0.8,
+   "missing_rate": 0.04113204113204113
+  },
+  "drv_avg_finish_last10": {
+   "min": 1.0,
+   "max": 33.0,
+   "median": 12.0,
+   "p01": 2.9,
+   "p99": 20.70385714285715,
+   "missing_rate": 0.04113204113204113
+  },
+  "drv_dnf_rate_last10": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.4,
+   "p01": 0.0,
+   "p99": 1.0,
+   "missing_rate": 0.04113204113204113
+  },
+  "con_podium_rate_last10": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.05,
+   "p01": 0.0,
+   "p99": 0.75,
+   "missing_rate": 0.015788515788515787
+  },
+  "con_avg_finish_last10": {
+   "min": 1.5,
+   "max": 26.0,
+   "median": 11.95,
+   "p01": 3.7,
+   "p99": 19.8,
+   "missing_rate": 0.015788515788515787
+  },
+  "con_dnf_rate_last10": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.4,
+   "p01": 0.0,
+   "p99": 1.0,
+   "missing_rate": 0.015788515788515787
+  },
+  "stand_driver_points_before": {
+   "min": 0.0,
+   "max": 383.0,
+   "median": 2.0,
+   "p01": 0.0,
+   "p99": 179.0,
+   "missing_rate": 0.0
+  },
+  "stand_driver_rank_before": {
+   "min": 1.0,
+   "max": 102.0,
+   "median": 12.0,
+   "p01": 1.0,
+   "p99": 42.0,
+   "missing_rate": 0.1248976248976249
+  },
+  "stand_con_points_before": {
+   "min": 0.0,
+   "max": 722.0,
+   "median": 6.0,
+   "p01": 0.0,
+   "p99": 355.4599999999991,
+   "missing_rate": 0.0
+  },
+  "stand_con_rank_before": {
+   "min": 1.0,
+   "max": 20.0,
+   "median": 6.0,
+   "p01": 1.0,
+   "p99": 16.0,
+   "missing_rate": 0.12362362362362363
+  },
+  "ctx_home_race": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "p01": 0.0,
+   "p99": 1.0,
+   "missing_rate": 0.0
+  },
+  "ctx_field_size": {
+   "min": 6.0,
+   "max": 32.0,
+   "median": 22.0,
+   "p01": 15.0,
+   "p99": 30.0,
+   "missing_rate": 0.0
+  },
+  "ctx_driver_age": {
+   "min": 17.453798767967147,
+   "max": 55.79739904175222,
+   "median": 29.555099247091032,
+   "p01": 20.50819986310746,
+   "p99": 45.026255989048586,
+   "missing_rate": 0.0
+  },
+  "ctx_driver_races_before": {
+   "min": 0.0,
+   "max": 321.0,
+   "median": 40.0,
+   "p01": 0.0,
+   "p99": 264.0,
+   "missing_rate": 0.0
+  }
+ },
+ "versions": {
+  "sklearn": "1.6.1",
+  "xgboost": "3.4.1",
+  "shap": "0.54.1",
+  "pandas": "2.3.3"
+ }
+}

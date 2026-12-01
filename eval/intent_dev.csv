@@ -1,0 +1,29 @@
+question,label
+"In 1993, how many points did Hill score for Williams?",driver_season_stats
+"Did Schumacher take at least 20 career podium appearances before retiring from Formula 1 in 2006?",driver_season_stats
+"Can you show Kimi Räikkönen's average finishing place at Circuit Gilles Villeneuve over his Canadian entries?",driver_circuit_record
+"How many qualifying starts at Hockenheim did Coulthard make after 1995?",driver_circuit_record
+"What was Stewart's Grand Prix winning percentage during the 1999 campaign?",constructor_performance
+"Did Benetton finish in the points more consistently from 1994 through 1996 than Minardi did in the same period?",constructor_performance
+"Which of Montoya and Ralf Schumacher reached the finish ahead more often when they were teammates at Williams?",head_to_head
+"Compare Berger and Senna at McLaren: who had the stronger head-to-head finishing record?",head_to_head
+"At the 2001 Malaysian Grand Prix, was Irvine or Barrichello the first of the two to the chequered flag?",head_to_head
+"Tell me the name of the track in Spielberg that has hosted Formula 1 since 2014.",race_facts
+"Where did Räikkönen place on the 2007 French Grand Prix starting sheet?",qualifying_grid
+"How many racers made it into Q2 at the 2017 Belgian Grand Prix?",qualifying_grid
+"Which 2020 Grand Prix gave Stroll his front-row starting opportunity?",qualifying_grid
+"During the 2021 Azerbaijan Grand Prix, how long did Vettel spend at his only pit visit?",pit_stops
+"Name the team that owned the shortest tyre change at the 2015 British Grand Prix.",pit_stops
+"What was the average number of pit stops per driver at the 1997 Canadian Grand Prix?",pit_stops
+"Did Williams recruit any different drivers for 1995 after the previous year?",season_history
+"How many racers registered points in the 1989 constructor standings?",out_of_scope
+"How likely is Tsunoda to end in the top three in Australia during 2024 if he begins 12th?",podium_prediction
+"Assess Zhou's chance of a podium in Bahrain if he starts inside the first five.",podium_prediction
+"Give a podium forecast for Magnussen at the 2023 Las Vegas Grand Prix from P5.",podium_prediction
+"Which mountain range contains the Alps?",out_of_scope
+"How fast was the fastest recorded 100-metre sprint in 2023?",out_of_scope
+"What wet-weather tyre pressure did Ferrari recommend for Hamilton in 2024?",out_of_scope
+"Which tyre compound is best for Verstappen in mixed rain at Interlagos?",out_of_scope
+"What was Perez's fastest lap at the 2022 Singapore Grand Prix?",out_of_scope
+"How many safety cars interrupted the 1998 Monaco Grand Prix?",out_of_scope
+"What is the race-day weather at Silverstone for the next Grand Prix?",out_of_scope

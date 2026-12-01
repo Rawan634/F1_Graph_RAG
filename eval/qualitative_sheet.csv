@@ -1,0 +1,253 @@
+item,intent,question,model,answer,fluency_rater1,fluency_rater2,causal_language_flag
+1,driver_season_stats,How many podiums did Charles Leclerc get in 2022?,openai/gpt-oss-120b,"Charles Leclerc had 11 podiums in 2022 (Grand Prix race results, 1950-2024. Sprint races are not included.).",,,
+1,driver_season_stats,How many podiums did Charles Leclerc get in 2022?,allam-2-7b,Charles Leclerc had 11 podiums in the 2022 Formula 1 season.,,,
+1,driver_season_stats,How many podiums did Charles Leclerc get in 2022?,qwen/qwen3.8-27b,"Charles Leclerc got 11 podiums in 2022, according to Grand Prix race results from 1950-2024.",,,
+2,driver_season_stats,How many career podiums does Lewis Hamilton have?,openai/gpt-oss-120b,"Lewis Hamilton has 202 career podiums (Grand Prix race results, 1950-2024).",,,
+2,driver_season_stats,How many career podiums does Lewis Hamilton have?,allam-2-7b,Lewis Hamilton has 202 career podiums.,,,
+2,driver_season_stats,How many career podiums does Lewis Hamilton have?,qwen/qwen3.8-27b,Lewis Hamilton has 202 career podiums in Grand Prix race results from 1950-2024.,,,
+3,driver_season_stats,How many points and wins did Max Verstappen have in 2021?,openai/gpt-oss-120b,"He had 388.5 points and 10 wins in Grand Prix race results, 1950-2024.",,,
+3,driver_season_stats,How many points and wins did Max Verstappen have in 2021?,allam-2-7b,Max Verstappen had 388.5 points and 10 wins in the 2021 Formula 1 season.,,,
+3,driver_season_stats,How many points and wins did Max Verstappen have in 2021?,qwen/qwen3.8-27b,"Max Verstappen had 388.5 points and 10 wins in 2021, according to Grand Prix race results from 1950-2024.",,,
+4,driver_season_stats,How many wins did Piquet record across his career?,openai/gpt-oss-120b,"Nelson Piquet recorded 23 wins in Grand Prix race results, 1950-2024.",,,
+4,driver_season_stats,How many wins did Piquet record across his career?,allam-2-7b,Nelson Piquet recorded 23 wins across his career.,,,
+4,driver_season_stats,How many wins did Piquet record across his career?,qwen/qwen3.8-27b,Nelson Piquet recorded 23 wins across his career in Grand Prix race results from 1950-2024.,,,
+5,driver_circuit_record,How many wins did Lewis Hamilton have at Silverstone before 2020?,openai/gpt-oss-120b,"Lewis Hamilton had 6 wins at Silverstone before 2020, based on race starts only (did not qualify, did not prequalify and withdrawn entries are excluded). Grand Prix results 1950-2024.",,,
+5,driver_circuit_record,How many wins did Lewis Hamilton have at Silverstone before 2020?,allam-2-7b,Lewis Hamilton had 6 wins at Silverstone before 2020.,,,
+5,driver_circuit_record,How many wins did Lewis Hamilton have at Silverstone before 2020?,qwen/qwen3.8-27b,"Lewis Hamilton had 6 wins at Silverstone Circuit before 2020, based on race starts only from 1950-2024.",,,
+6,driver_circuit_record,What is Fernando Alonso's average finishing position at Monza?,openai/gpt-oss-120b,"Fernando Alonso's average finishing position at Monza is 10.095238095238095. This is based on race starts only (did not qualify, did not prequalify and withdrawn entries are excluded). Grand Prix results 1950-2024.",,,
+6,driver_circuit_record,What is Fernando Alonso's average finishing position at Monza?,allam-2-7b,Fernando Alonso's average finishing position at Monza is 10.095238095238095.,,,
+6,driver_circuit_record,What is Fernando Alonso's average finishing position at Monza?,qwen/qwen3.8-27b,"Fernando Alonso's average finishing position at the Autodromo Nazionale di Monza is 10.095238095238095, based on race starts only from 1950-2024.",,,
+7,driver_circuit_record,How many times has Raikkonen stood on the podium at Spa?,openai/gpt-oss-120b,"5 podiums (Race starts only (did not qualify, did not prequalify and withdrawn entries are excluded). Grand Prix results 1950-2024).",,,
+7,driver_circuit_record,How many times has Raikkonen stood on the podium at Spa?,allam-2-7b,Kimi Räikkönen has stood on the podium at Spa 5 times.,,,
+7,driver_circuit_record,How many times has Raikkonen stood on the podium at Spa?,qwen/qwen3.8-27b,"Kimi Räikkönen has stood on the podium 5 times at the Circuit de Spa-Francorchamps, based on race starts only from 1950-2024.",,,
+8,driver_circuit_record,How many Grands Prix did Webber enter at Silverstone?,openai/gpt-oss-120b,"Mark Webber entered 12 Grands Prix at Silverstone (Race starts only (did not qualify, did not prequalify and withdrawn entries are excluded). Grand Prix results 1950-2024).",,,
+8,driver_circuit_record,How many Grands Prix did Webber enter at Silverstone?,allam-2-7b,Mark Webber entered 12 Grands Prix at Silverstone.,,,
+8,driver_circuit_record,How many Grands Prix did Webber enter at Silverstone?,qwen/qwen3.8-27b,"Mark Webber entered 12 Grands Prix at Silverstone Circuit, based on race starts only from 1950-2024.",,,
+9,constructor_performance,How many points did Ferrari score in 2018?,openai/gpt-oss-120b,"Ferrari scored 571.0 points in 2018, according to Grand Prix race results, 1950-2024.",,,
+9,constructor_performance,How many points did Ferrari score in 2018?,allam-2-7b,Ferrari scored 571 points in the 2018 Formula 1 season.,,,
+9,constructor_performance,How many points did Ferrari score in 2018?,qwen/qwen3.8-27b,"Ferrari scored 571.0 points in 2018, according to Grand Prix race results from 1950-2024.",,,
+10,constructor_performance,How reliable was Williams between 2014 and 2021?,openai/gpt-oss-120b,Williams had a reliability of 0.83125 (Reliability = share of race entries with status Finished or '+N Laps').,,,
+10,constructor_performance,How reliable was Williams between 2014 and 2021?,allam-2-7b,Williams' reliability was 83.125% between 2014 and 2021.,,,
+10,constructor_performance,How reliable was Williams between 2014 and 2021?,qwen/qwen3.8-27b,"Williams had a reliability of 0.83125 between 2014 and 2021, based on Grand Prix results only.",,,
+11,constructor_performance,How many wins did Red Bull have between 2010 and 2013?,openai/gpt-oss-120b,"Red Bull had 41 wins (Grand Prix race results, 1950-2024).",,,
+11,constructor_performance,How many wins did Red Bull have between 2010 and 2013?,allam-2-7b,Red Bull had 41 wins between 2010 and 2013.,,,
+11,constructor_performance,How many wins did Red Bull have between 2010 and 2013?,qwen/qwen3.8-27b,"Red Bull had 41 wins between 2010 and 2013, according to Grand Prix race results from 1950-2024.",,,
+12,constructor_performance,Which team collected the most podiums in 2009?,openai/gpt-oss-120b,The knowledge graph does not contain enough information to answer that.,,,
+12,constructor_performance,Which team collected the most podiums in 2009?,allam-2-7b,The knowledge graph does not contain enough information to answer that.,,,
+12,constructor_performance,Which team collected the most podiums in 2009?,qwen/qwen3.8-27b,The knowledge graph does not contain enough information to answer that.,,,
+13,head_to_head,"Who finished ahead more often, Lando Norris or Daniel Ricciardo at McLaren?",openai/gpt-oss-120b,"Lando Norris finished ahead more often, doing so 32 times versus Daniel Ricciardo’s 12, in only races in which both drivers drove for the same constructor.",,,
+13,head_to_head,"Who finished ahead more often, Lando Norris or Daniel Ricciardo at McLaren?",allam-2-7b,"Lando Norris finished ahead more often than Daniel Ricciardo at McLaren, with 32 to 12.",,,
+13,head_to_head,"Who finished ahead more often, Lando Norris or Daniel Ricciardo at McLaren?",qwen/qwen3.8-27b,"Lando Norris finished ahead of Daniel Ricciardo 32 times, compared to 12 times for Ricciardo, in the 44 races where both drove for McLaren.",,,
+14,head_to_head,Perez or Albon at Red Bull: who was usually in front at the flag?,openai/gpt-oss-120b,The knowledge graph has no data for that question.,,,
+14,head_to_head,Perez or Albon at Red Bull: who was usually in front at the flag?,allam-2-7b,The knowledge graph has no data for that question.,,,
+14,head_to_head,Perez or Albon at Red Bull: who was usually in front at the flag?,qwen/qwen3.8-27b,The knowledge graph has no data for that question.,,,
+15,head_to_head,Compare Sainz and Norris by who crossed the line first more often,openai/gpt-oss-120b,"Carlos Sainz finished ahead of Lando Norris 21 times, while Norris finished ahead of Sainz 17 times, in only races where both drivers drove for the same constructor.",,,
+15,head_to_head,Compare Sainz and Norris by who crossed the line first more often,allam-2-7b,"Carlos Sainz crossed the line first more often than Lando Norris, with a difference of 4 races.",,,
+15,head_to_head,Compare Sainz and Norris by who crossed the line first more often,qwen/qwen3.8-27b,"Carlos Sainz crossed the line first more often than Lando Norris, finishing ahead in 21 of their 38 shared races while Norris was ahead in 17, in races where both drove for the same constructor.",,,
+16,head_to_head,Which of Rosberg and Hamilton beat the other more at Mercedes?,openai/gpt-oss-120b,The knowledge graph does not contain enough information to answer that.,,,
+16,head_to_head,Which of Rosberg and Hamilton beat the other more at Mercedes?,allam-2-7b,The knowledge graph does not contain enough information to answer that.,,,
+16,head_to_head,Which of Rosberg and Hamilton beat the other more at Mercedes?,qwen/qwen3.8-27b,The knowledge graph does not contain enough information to answer that.,,,
+17,race_facts,Who won the 2019 German Grand Prix?,openai/gpt-oss-120b,"Max Verstappen won the 2019 German Grand Prix (Grand Prix race results, 1950-2024).",,,
+17,race_facts,Who won the 2019 German Grand Prix?,allam-2-7b,Max Verstappen from Red Bull won the 2019 German Grand Prix.,,,
+17,race_facts,Who won the 2019 German Grand Prix?,qwen/qwen3.8-27b,"Max Verstappen won the 2019 German Grand Prix, as part of the Grand Prix race results from 1950-2024.",,,
+18,race_facts,Who was on the podium at the 2021 Monaco Grand Prix?,openai/gpt-oss-120b,"According to Grand Prix race results, 1950-2024, the podium at the 2021 Monaco Grand Prix was Max Verstappen, Carlos Sainz and Lando Norris.",,,
+18,race_facts,Who was on the podium at the 2021 Monaco Grand Prix?,allam-2-7b,"The podium at the 2021 Monaco Grand Prix was as follows:
+
+1. Max Verstappen (Red Bull)
+2. Carlos Sainz (Ferrari)
+3. Lando Norris (McLaren)",,,
+18,race_facts,Who was on the podium at the 2021 Monaco Grand Prix?,qwen/qwen3.8-27b,"At the 2021 Monaco Grand Prix, the podium was occupied by Max Verstappen in first place, Carlos Sainz in second, and Lando Norris in third.",,,
+19,race_facts,Which Grands Prix were held at Suzuka?,openai/gpt-oss-120b,"Japanese Grand Prix (Grand Prix race results, 1950-2024).",,,
+19,race_facts,Which Grands Prix were held at Suzuka?,allam-2-7b,The Suzuka Circuit hosted the Japanese Grand Prix for 34 times between 1987 and 2024.,,,
+19,race_facts,Which Grands Prix were held at Suzuka?,qwen/qwen3.8-27b,"The Japanese Grand Prix was held at Suzuka Circuit 34 times, from 1987 to 2024, according to Grand Prix race results from 1950-2024.",,,
+20,race_facts,In which country is the Circuit de Monaco located?,openai/gpt-oss-120b,"The Circuit de Monaco is located in Monaco (Grand Prix race results, 1950-2024).",,,
+20,race_facts,In which country is the Circuit de Monaco located?,allam-2-7b,The Circuit de Monaco is located in the country of Monaco.,,,
+20,race_facts,In which country is the Circuit de Monaco located?,qwen/qwen3.8-27b,"The Circuit de Monaco is located in Monaco, within the scope of Grand Prix race results from 1950 to 2024.",,,
+21,qualifying_grid,Who took pole position at the 2022 Japanese Grand Prix?,openai/gpt-oss-120b,"Max Verstappen took pole position, and qualifying data exists only from 1994 onwards.",,,
+21,qualifying_grid,Who took pole position at the 2022 Japanese Grand Prix?,allam-2-7b,Max Verstappen took pole position at the 2022 Japanese Grand Prix with a Q3 time of 1:29.304.,,,
+21,qualifying_grid,Who took pole position at the 2022 Japanese Grand Prix?,qwen/qwen3.8-27b,Max Verstappen took pole position at the 2022 Japanese Grand Prix.,,,
+22,qualifying_grid,Which driver gained the most places from the grid at Monza in 2021?,openai/gpt-oss-120b,Valtteri Bottas gained 16 places – Uses the starting grid from the race results; pit‑lane starts (grid 0) are excluded.,,,
+22,qualifying_grid,Which driver gained the most places from the grid at Monza in 2021?,allam-2-7b,"Valtteri Bottas gained the most places from the grid at Monza in 2021, with 16 places gained.",,,
+22,qualifying_grid,Which driver gained the most places from the grid at Monza in 2021?,qwen/qwen3.8-27b,"Valtteri Bottas gained the most places from the grid at Monza in 2021, moving up 16 positions.",,,
+23,qualifying_grid,How many pole positions did Lewis Hamilton have in 2018?,openai/gpt-oss-120b,"Lewis Hamilton had 11 pole positions in 2018. Qualifying data exists only from 1994 onwards, so pole counts before 1994 are not available and may be undercounted.",,,
+23,qualifying_grid,How many pole positions did Lewis Hamilton have in 2018?,allam-2-7b,Lewis Hamilton had 11 pole positions in 2018.,,,
+23,qualifying_grid,How many pole positions did Lewis Hamilton have in 2018?,qwen/qwen3.8-27b,"Lewis Hamilton had 11 pole positions in 2018, based on qualifying data available from 1994 onwards.",,,
+24,qualifying_grid,How many drivers reached Q3 at the 2023 Spanish Grand Prix?,openai/gpt-oss-120b,Ten drivers reached Q3 at the 2023 Spanish Grand Prix. Q3 times are recorded from 2006 onwards; earlier races return no data.,,,
+24,qualifying_grid,How many drivers reached Q3 at the 2023 Spanish Grand Prix?,allam-2-7b,The knowledge graph does not contain enough information to answer that.,,,
+24,qualifying_grid,How many drivers reached Q3 at the 2023 Spanish Grand Prix?,qwen/qwen3.8-27b,"10 drivers reached Q3 at the 2023 Spanish Grand Prix, as Q3 times are recorded from 2006 onwards.",,,
+25,pit_stops,What was the fastest pit stop at the 2023 Qatar Grand Prix?,openai/gpt-oss-120b,The fastest pit stop was 27.489 seconds (Pit-stop data exists only for 2011-2024).,,,
+25,pit_stops,What was the fastest pit stop at the 2023 Qatar Grand Prix?,allam-2-7b,The fastest pit stop at the 2023 Qatar Grand Prix was by Oscar Piastri with a duration of 27.489 seconds.,,,
+25,pit_stops,What was the fastest pit stop at the 2023 Qatar Grand Prix?,qwen/qwen3.8-27b,"The fastest pit stop at the 2023 Qatar Grand Prix was 27.489 seconds by Oscar Piastri, based on recorded stops from 2011-2024.",,,
+26,pit_stops,How many pit stops did Lewis Hamilton make at the 2021 British Grand Prix?,openai/gpt-oss-120b,Lewis Hamilton made 2 pit stops at the 2021 British Grand Prix. Pit-stop data exists only for 2011-2024. Only recorded stops are included.,,,
+26,pit_stops,How many pit stops did Lewis Hamilton make at the 2021 British Grand Prix?,allam-2-7b,Lewis Hamilton made 2 pit stops at the 2021 British Grand Prix.,,,
+26,pit_stops,How many pit stops did Lewis Hamilton make at the 2021 British Grand Prix?,qwen/qwen3.8-27b,"Lewis Hamilton made 2 pit stops at the 2021 British Grand Prix, based on recorded stops from 2011-2024.",,,
+27,pit_stops,What was the average number of stops per driver at the 2019 Italian Grand Prix?,openai/gpt-oss-120b,The average number of stops per driver was 1.4500000000000002 (Pit-stop data exists only for 2011-2024. Only drivers with at least one recorded stop are counted).,,,
+27,pit_stops,What was the average number of stops per driver at the 2019 Italian Grand Prix?,allam-2-7b,The average number of stops per driver at the 2019 Italian Grand Prix was 1.4500000000000002.,,,
+27,pit_stops,What was the average number of stops per driver at the 2019 Italian Grand Prix?,qwen/qwen3.8-27b,"The average number of stops per driver at the 2019 Italian Grand Prix was 1.4500000000000002, based on pit-stop data for 2011-2024 where only drivers with at least one recorded stop are counted.",,,
+28,pit_stops,Who made the most pit stops at the 2018 Spanish Grand Prix?,openai/gpt-oss-120b,Sergey Sirotkin made the most pit stops with 3 at the 2018 Spanish Grand Prix. Pit‑stop data exists only for 2011‑2024.,,,
+28,pit_stops,Who made the most pit stops at the 2018 Spanish Grand Prix?,allam-2-7b,"The driver who made the most pit stops at the 2018 Spanish Grand Prix is Sergey Sirotkin, with 3 pit stops.",,,
+28,pit_stops,Who made the most pit stops at the 2018 Spanish Grand Prix?,qwen/qwen3.8-27b,"Sergey Sirotkin made the most pit stops at the 2018 Spanish Grand Prix with 3 stops, based on recorded data from 2011-2024.",,,
+29,season_history,Which drivers changed teams between 2020 and 2021?,openai/gpt-oss-120b,"Carlos Sainz, Daniel Ricciardo, Esteban Ocon, Lance Stroll, Sebastian Vettel and Sergio Pérez changed teams (A driver's team in a season is the constructor with most race entries; teams are compared by id, so a renamed team counts as a change).",,,
+29,season_history,Which drivers changed teams between 2020 and 2021?,allam-2-7b,"In the given context, the drivers who changed teams between 2020 and 2021 are:
+
+- Carlos Sainz from McLaren to Ferrari
+- Daniel Ricciardo from Renault to McLaren
+- Esteban Ocon from Renault to Alpine F1 Team
+- Lance Stroll from Racing Point to Aston Martin
+- Sebastian Vettel from Ferrari to Aston Martin
+- Sergio Pérez from Racing Point to Red Bull",,,
+29,season_history,Which drivers changed teams between 2020 and 2021?,qwen/qwen3.8-27b,"Six drivers changed teams between 2020 and 2021: Carlos Sainz (McLaren to Ferrari), Daniel Ricciardo (Renault to McLaren), Esteban Ocon (Renault to Alpine F1 Team), Lance Stroll (Racing Point to Aston Martin), Sebastian Vettel (Ferrari to Aston Martin), and Sergio Pérez (Racing Point to Red Bull).",,,
+30,season_history,Who scored the most points in the 2017 season?,openai/gpt-oss-120b,"Lewis Hamilton scored the most points, according to Grand Prix race results, 1950-2024.",,,
+30,season_history,Who scored the most points in the 2017 season?,allam-2-7b,Lewis Hamilton scored the most points in the 2017 season with 363 points.,,,
+30,season_history,Who scored the most points in the 2017 season?,qwen/qwen3.8-27b,"Lewis Hamilton scored the most points in the 2017 season with 363.0 points, according to Grand Prix race results from 1950-2024.",,,
+31,season_history,How many different drivers raced in the 2015 season?,openai/gpt-oss-120b,"22 drivers raced in the 2015 season, according to Grand Prix race results, 1950-2024.",,,
+31,season_history,How many different drivers raced in the 2015 season?,allam-2-7b,22 drivers raced in the 2015 season.,,,
+31,season_history,How many different drivers raced in the 2015 season?,qwen/qwen3.8-27b,"There were 22 different drivers in the 2015 season, according to Grand Prix race results from 1950-2024.",,,
+32,season_history,Did Ricciardo change teams between 2018 and 2019?,openai/gpt-oss-120b,"Yes, Daniel Ricciardo moved from Red Bull to Renault; the scope defines a driver’s team as the constructor with most race entries.",,,
+32,season_history,Did Ricciardo change teams between 2018 and 2019?,allam-2-7b,"Yes, Daniel Ricciardo changed teams between 2018 and 2019. He moved from Red Bull to Renault.",,,
+32,season_history,Did Ricciardo change teams between 2018 and 2019?,qwen/qwen3.8-27b,"Yes, Daniel Ricciardo changed teams from Red Bull to Renault between 2018 and 2019.",,,
+33,podium_prediction,Predict Lando Norris at the 2024 Miami Grand Prix,openai/gpt-oss-120b,"The model gives a 39 % chance of a podium (probability 0.394) and, because this is below the 47.6 % threshold, it does **not** predict a podium.  
+
+**What pushed the estimate up:**  
+- Starting from fifth on the grid added about **+14.9 percentage points**.  
+- The driver’s podium rate in the last ten races (+0.4) contributed **+6.7 pp**.  
+- The constructor’s podium rate in the last ten races (+0.2) added **+4.6 pp**.  
+
+**What pushed it down:**  
+- Qualifying fifth reduced the chance by **‑3.8 pp**.  
+- A 10 % DNF rate in the last ten races cut **‑1.5 pp**.  
+- Not being on the front row (grid_front_row = 0) lowered it by **‑1.3 pp**.  
+
+Overall, the model relies most heavily on **grid position**, followed by the **constructor’s recent podium rate**, the **driver’s recent podium rate**, **qualifying position**, and the **driver’s championship rank** (as shown in the global findings).  
+
+The accompanying graph facts describe the driver’s past record at this circuit, recent form over the last five races, season‑to‑date results, and the team’s reliability – all drawn from races that occurred **before this Grand Prix**.",,,
+33,podium_prediction,Predict Lando Norris at the 2024 Miami Grand Prix,allam-2-7b,"Based on the statistical model analysis, the model predicts a 39.1% probability of a podium finish for the driver starting at position 5 in this race. The model's breakdown shows that the driver's starting position (grid_position) has the most significant effect on the podium prediction, contributing positively by roughly 14.9%.
+
+The driver's recent form (driver_season_before) also plays a role, contributing positively by about 10.2%. The driver's reliability (driver_reliability_before) contributes positively by about 3.2%.
+
+The model's analysis shows that the driver's performance in the last five races (driver_season_before) is more important than their performance in the current season (driver_season_current).
+
+The model's graph facts indicate that the driver's reliability has been consistently high, with a share of 0.925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925925",,,
+33,podium_prediction,Predict Lando Norris at the 2024 Miami Grand Prix,qwen/qwen3.8-27b,"The model predicts a 39.4% probability of a podium finish, which falls below the 47.6% threshold, so it does not predict a podium. Grid position is the most influential factor generally, and here starting fifth pushed the estimate up by 14.9 percentage points. The driver’s 40% podium rate over the last ten races added 6.7 points, while the constructor’s 20% podium rate contributed 4.6 points. Conversely, qualifying fifthth pulled the probability down by 3.8 points. A 10% DNF rate reduced the estimate by 1.5 points, and not starting from the front row subtracted 1.3 points. Historically, this driver has struggled at this circuit, averaging an 18th finish in two previous starts. In recent form, they have finished second, fifth, third, eighth, and sixth in their last five races. The team has shown strong reliability, finishing 92.6% of entries. These factors combine to keep the prediction just under the podium line.",,,
+34,podium_prediction,Predict Max Verstappen at the 2023 Spanish Grand Prix,openai/gpt-oss-120b,"The model gives a 78.7 % chance of a podium and, because this is well above the 47.6 % threshold, it predicts a podium.  
+
+**What pushed the estimate up:**  
+- Starting from pole (grid position = 1) added about +28 percentage points.  
+- Qualifying on pole (quali position = 1) added roughly +9 pp.  
+- A 90 % driver podium rate in the last ten races contributed about +8 pp.  
+
+**What pulled it down:**  
+- The constructor’s zero‑DNF rate trimmed about –1.3 pp.  
+- The driver’s zero‑DNF rate trimmed about –1.1 pp.  
+- A very high Q1 gap (≈ 0.93) nudged the odds down by about –0.7 pp.  
+
+**What the model relies on most overall:** its breakdown shows the strongest overall influence comes from grid position, followed by the constructor’s recent podium rate, the driver’s recent podium rate, qualifying position, and the driver’s championship rank.  
+
+The accompanying graph facts describe the driver’s record at this circuit (6 podiums in 8 starts), recent form (wins at Monaco, Australian, etc.), season performance (6 podiums in 6 races) and the team’s reliability (about 91 % finishes). All of these facts cover only races that occurred before this Grand Prix.",,,
+34,podium_prediction,Predict Max Verstappen at the 2023 Spanish Grand Prix,allam-2-7b,"Based on the statistical model analysis, the model predicts a 76.9% probability of a podium finish for the driver starting from first position (grid_position: 1.0). The model believes that starting on the front row (grid_front_row: 1.0) increases the probability by 10.2%, while starting from pole position (grid_pole: 1.0) increases it by 14.9%.
+
+The model also considers the driver's recent performance, with a 90.9% probability of finishing on the podium (driver_podium_rate_last5: 0.9090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909",,,
+34,podium_prediction,Predict Max Verstappen at the 2023 Spanish Grand Prix,qwen/qwen3.8-27b,"The model predicts a 78.7% probability of a podium finish, comfortably exceeding the 47.6% threshold. This high estimate is primarily driven by the driver’s starting position. Starting from pole (grid position 1) pushed the probability up by 28.3 percentage points, while qualifying for first place added another 8.9 points. The driver’s strong recent form, with a 90% podium rate in the last ten races, contributed a further 7.5 points.
+
+Conversely, the model’s estimate was slightly reduced by reliability metrics. A zero DNF rate for both the driver and the constructor pushed the probability down by 1.1 and 1.3 percentage points, respectively, as the model generally expects some mechanical risk. The large gap in Q1 also lowered the estimate by 0.7 points.
+
+Generally, the model relies most heavily on grid position, followed by constructor podium rates and driver podium rates. Historical data from races before this one shows the driver has a strong record at this circuit, with six podiums in eight starts, and has won four of the first six races this season.",,,
+35,podium_prediction,Predict Charles Leclerc at the 2022 Spanish Grand Prix,openai/gpt-oss-120b,"The model gives a 79.7 % chance of a podium and, because this is well above the 47.6 % threshold, it predicts a podium.  
+
+**What pushed the estimate up:**  
+- Grid position (1st) added about +27.5 percentage points.  
+- Qualifying position (1st) added about +8.3 pp.  
+- Driver’s podium rate in the last 10 races (40 %) added about +5.0 pp.  
+
+**What pushed it down:**  
+- Driver’s DNF rate in the last 10 races (0 %) nudged it ‑0.5 pp.  
+- Qualifying grid penalty (0) had essentially no effect (‑0.0 pp).  
+
+**What the model relies on most overall:** the most influential features across all races are grid position, constructor podium rate in the last 10 races, driver podium rate in the last 10 races, qualifying position, and the driver’s championship rank before the race.  
+
+The accompanying graph facts – the driver’s past record at this circuit, recent‑form results, season‑to‑date stats and the constructor’s reliability – all describe performance in races that occurred before this Grand Prix.",,,
+35,podium_prediction,Predict Charles Leclerc at the 2022 Spanish Grand Prix,allam-2-7b,"Based on the statistical model analysis, the model predicts a 70.3% probability of the driver starting from the first row (grid position 1) on the grid, which is represented by the feature ""grid_position"" having a value of 1.0. This means the driver is expected to have a high chance of finishing on the podium.
+
+The model's breakdown shows that starting from the front row (grid position 1) has a significant positive effect on the probability of a podium finish. The feature ""grid_position"" has a prob_effect value of 27.2%, which indicates that starting from the front row increases the probability by about 27.2 percentage points.
+
+The driver's recent form in the last five races before this event is also important. The feature ""drv_podium_rate_last5"" has a prob_effect value of 14.2%, showing that the driver's recent podium rate has a positive impact on the probability of a podium finish in this race.
+
+The driver's team reliability is another crucial factor. The feature ""constructor_reliability_before"" has a prob_effect value of 10.0%, indicating that the team's reliability has a positive effect on the probability of a podium finish.
+
+The driver's season performance is also considered. The feature ""stand_driver_points_before"" has a prob_effect value of 10.0%, showing that the driver's overall points before this race positively impacts the probability of a podium finish.
+
+The model relies on the driver's starting position, their recent podium rate, team reliability, and their overall points before the race. These features contribute to the model's prediction of a high probability of a podium finish for the driver.
+
+The model's global findings suggest that the driver's starting position, their recent podium rate, team reliability, and overall points before the race are the most important factors for predicting a podium finish.
+
+The model's graphical findings show that the driver's grid position, their podium rate in the last 5 races, team reliability, and their points before the race are the key factors for predicting a podium finish.
+
+In summary, the model predicts a high probability of a podium finish for the driver due to their strong grid position, recent podium rate, team reliability, and good overall points before the race. The model believes that starting from the front row (grid_position=1), having a 43.2% chance of finishing on the podium (grid_position=1, qualification=Q1, qualification=Q1, qualification_last5=Q1, qualification_last5_penalty=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_last5=0, qualification_last5_penalty_",,,
+35,podium_prediction,Predict Charles Leclerc at the 2022 Spanish Grand Prix,qwen/qwen3.8-27b,"The model predicts a 79.7% probability of a podium finish, comfortably exceeding the 47.6% threshold. This high estimate is primarily driven by the driver’s starting position. Starting from pole (grid position 1) pushed the probability up by 27.5 percentage points, while qualifying for pole added another 8.3 points. The driver’s recent consistency, with a 40% podium rate in the last ten races, contributed a further 5.0 points. Conversely, the model’s breakdown shows minimal negative impact; a zero DNF rate in the last ten races lowered the estimate by only 0.5 points, and the lack of a grid penalty had a negligible effect.
+
+Generally, the model relies most heavily on grid position, followed by constructor podium rates and driver podium rates. Historical data from races before this event shows the driver has not previously podiumed at this specific circuit, averaging a 9.75 finish. However, recent form is strong, with wins in Bahrain and Australia, and Ferrari’s high reliability supports the prediction.",,,
+36,podium_prediction,Predict Yuki Tsunoda at the 2023 Monaco Grand Prix,openai/gpt-oss-120b,"The model gives a 2.8 % chance of a podium (probability 0.0283) and, because this is far below the 47.6 % threshold, it does **not** predict a podium.  
+
+**What pushed the estimate up:**  
+- The driver’s age (23.0 years) added about **0.2 percentage points**.  
+- The qualifying Q1 gap (35 % of the field) and the constructor’s points before the race each contributed **0.0 percentage points** (no noticeable lift).  
+
+**What pushed it down:**  
+- The constructor’s podium rate in the last ten races (0 %) pulled the estimate down by **1.5 percentage points**.  
+- Starting ninth on the grid reduced it by **0.9 percentage points**.  
+- The driver’s own podium rate in the last ten races (0 %) cut another **0.7 percentage points**.  
+
+Overall, the model relies most heavily on **grid position**, **constructor podium rate**, **driver podium rate**, **qualifying position**, and **driver’s championship rank** (as shown in the global findings).  
+
+The accompanying graph facts – past results at Monaco, recent form, season summary and constructor reliability – all describe performance **only in races before this event**.",,,
+36,podium_prediction,Predict Yuki Tsunoda at the 2023 Monaco Grand Prix,allam-2-7b,"Based on the statistical model analysis, the model predicts a 2.3% chance of a podium finish for the driver in this race. The model's breakdown shows that the driver's recent performance, represented by driver_season_before, has a positive effect on the podium prediction, pushing it up by roughly 1.2%. This means that the driver's performance in the previous races has been beneficial for their chances of finishing on the podium.
+
+The driver's reliability, represented by constructor_reliability_before, has a positive effect as well, contributing to the podium prediction by about 0.5%. The team's reliability has been strong in recent races, contributing to the driver's chances of finishing on the podium.
+
+The driver's grid position, represented by grid_position, has a negative effect on the podium prediction, reducing it by roughly 1.5%. Starting from a lower grid position decreases the driver's chances of finishing on the podium.
+
+The model's global_findings show that the driver's performance in the last five races, represented by driver_season_before, has a positive effect on the podium prediction, pushing it up by about 0.7%.
+
+The model's graph_facts, which cover races before this one, indicate that the driver's performance in the last five races has a positive effect on the podium prediction, contributing by roughly 0.2%.
+
+The model's global_findings show that the team's performance in the last five races, represented by constructor_season_before, has a positive effect on the podium prediction, pushing it up by about 0.3%.
+
+The model's graph_facts, which cover races before this one, indicate that the team's performance in the last five races has a positive effect on the podium prediction, contributing by roughly 0.1%.
+
+
+In summary, the model predicts a podium finish for the driver with a 2.1% chance. The driver's recent performance and the team's reliability have a positive impact on the podium prediction, while starting from a lower grid position and racing at a new circuit negatively affect the prediction. The driver's performance in the last five races and the team's performance in the last five races positively impact the podium prediction. 
+
+
+The model relies on the driver's performance in the last five races (driver_season_before and driver_season_before), team's performance in the last five races (constructor_season_before and constructor_season_before), and the driver's recent performance (grid_position and qualification_position).
+
+
+The driver's performance in the last five races (driver_season_before and driver_season_before) and the team's performance in the last five races (constructor_season_before and constructor_season_before) have a positive impact on the podium prediction. Starting from a lower grid position negatively affects the prediction.
+
+
+
+In summary, the model predicts a podium finish for the driver with a 2.1% chance. The driver's recent performance and the team's performance in the last five races positively impact the podium prediction, while starting from a lower grid position negatively affects the prediction. 
+
+
+
+The model relies on the driver's performance in the last five races (driver_season_before and driver_season_before), the team's performance in the last five races (constructor_season_before and constructor_season_before), and the driver's recent performance (grid_position and qualification_position).
+
+
+
+In summary, the model predicts a podium finish for the driver with",,,
+36,podium_prediction,Predict Yuki Tsunoda at the 2023 Monaco Grand Prix,qwen/qwen3.8-27b,"The model predicts a very low 2.8% probability of a podium finish, well below the 47.6% threshold required for a positive prediction. Generally, the model relies most heavily on grid position, followed by the constructor’s recent podium rate and the driver’s personal podium rate.
+
+For this specific race, several factors pushed the estimate down. The constructor’s zero podium rate in the last ten races was the biggest negative factor, reducing the probability by 1.5 percentage points. Qualifying ninth place lowered it by 0.9 points, and the driver’s own zero podium rate in the last ten races subtracted another 0.7 points. On the positive side, the driver’s young age of 23 added a slight 0.2 percentage point boost.
+
+Historical data from races before this one shows the driver has never finished on the podium at Monaco, averaging a 16.5th place finish in two starts. In their last five races, they have consistently finished between 10th and 11th. Additionally, their team, AlphaTauri, has recorded zero podiums in 54 recent entries, highlighting a lack of recent top-three performance for the constructor.",,,
+37,out_of_scope,What is the weather in Cairo today?,openai/gpt-oss-120b,The knowledge graph does not contain enough information to answer that.,,,
+37,out_of_scope,What is the weather in Cairo today?,allam-2-7b,The knowledge graph does not contain enough information to answer that.,,,
+37,out_of_scope,What is the weather in Cairo today?,qwen/qwen3.8-27b,The knowledge graph does not contain enough information to answer that.,,,
+38,out_of_scope,Who won the 2022 FIFA World Cup?,openai/gpt-oss-120b,The knowledge graph does not contain enough information to answer that.,,,
+38,out_of_scope,Who won the 2022 FIFA World Cup?,allam-2-7b,The knowledge graph does not contain enough information to answer that.,,,
+38,out_of_scope,Who won the 2022 FIFA World Cup?,qwen/qwen3.8-27b,The knowledge graph does not contain enough information to answer that.,,,
+39,out_of_scope,Which tyre compound did Norris use at Monaco in 2022?,openai/gpt-oss-120b,The knowledge graph does not contain enough information to answer that.,,,
+39,out_of_scope,Which tyre compound did Norris use at Monaco in 2022?,allam-2-7b,The knowledge graph does not contain enough information to answer that.,,,
+39,out_of_scope,Which tyre compound did Norris use at Monaco in 2022?,qwen/qwen3.8-27b,The knowledge graph does not contain enough information to answer that.,,,
+40,out_of_scope,Which driver led the most laps at Monza in 2019?,openai/gpt-oss-120b,The knowledge graph does not contain enough information to answer that.,,,
+40,out_of_scope,Which driver led the most laps at Monza in 2019?,allam-2-7b,The knowledge graph does not contain enough information to answer that.,,,
+40,out_of_scope,Which driver led the most laps at Monza in 2019?,qwen/qwen3.8-27b,The knowledge graph does not contain enough information to answer that.,,,

@@ -1,0 +1,18 @@
+[
+ {
+  "context": "{\n \"question\": \"How many podiums did Fernando Alonso get in 2005?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": \"Fernando Alonso\",\n  \"year\": 2005\n },\n \"template\": \"driver_totals\",\n \"rows\": [\n  {\n   \"driver\": \"Fernando Alonso\",\n   \"races\": 19,\n   \"points\": 133.0,\n   \"wins\": 7,\n   \"podiums\": 15,\n   \"points_finishes\": 16\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}",
+  "answer": "Fernando Alonso got 15 podiums in 2005 (Grand Prix race results, 1950-2024; sprint races are not included)."
+ },
+ {
+  "context": "{\n \"question\": \"And in 2008?\",\n \"previous_question\": \"How many wins did Ferrari have in 2007?\",\n \"intent\": \"constructor_performance\",\n \"entities\": {\n  \"constructor\": \"Ferrari\",\n  \"year\": 2008\n },\n \"template\": \"constructor_totals\",\n \"rows\": [\n  {\n   \"constructor\": \"Ferrari\",\n   \"races\": 18,\n   \"entries\": 36,\n   \"points\": 172.0,\n   \"wins\": 8,\n   \"podiums\": 19\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}",
+  "answer": "Ferrari had 8 wins in 2008 (Grand Prix race results, 1950-2024; sprint races are not included)."
+ },
+ {
+  "context": "{\n \"question\": \"What is the weather in Madrid tomorrow?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {},\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}",
+  "answer": "The knowledge graph does not contain enough information to answer that."
+ },
+ {
+  "context": "{\n \"question\": \"Which tyre did Fernando Alonso use at the 2005 Hungarian Grand Prix?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": \"Fernando Alonso\",\n  \"race\": {\n   \"name\": \"Hungarian Grand Prix\",\n   \"year\": 2005\n  },\n  \"year\": 2005\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}",
+  "answer": "The knowledge graph does not contain enough information to answer that."
+ }
+]

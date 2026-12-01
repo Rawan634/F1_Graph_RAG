@@ -1,0 +1,12 @@
+{
+  "driver_season_stats": ["What was Norris's points total in 2023?", "How many races did Alonso win in 2005?", "Count Perez's podium finishes in 2021"],
+  "driver_circuit_record": ["What is Verstappen's record at Spa?", "How often has Leclerc finished on the podium at Monaco?", "Average result for Button at Melbourne"],
+  "constructor_performance": ["How many points did Mercedes get in 2016?", "What is Haas's finishing rate between 2016 and 2020?", "How many wins did Lotus have in 1978?"],
+  "head_to_head": ["Rosberg vs Hamilton, who was ahead more often at Mercedes?", "Which teammate beat the other more in 2019, Gasly or Albon?", "Compare Alonso and Massa at Ferrari by finishing order"],
+  "race_facts": ["Name the winner of the 2008 Brazilian Grand Prix", "What was the podium at the 2012 Abu Dhabi Grand Prix?", "Which country is Silverstone in?"],
+  "qualifying_grid": ["Who started on pole at the 2019 Monaco Grand Prix?", "Which driver improved the most from the grid at Spa in 2022?", "How many Q3 appearances did Norris have in 2022?"],
+  "pit_stops": ["Which team had the quickest pit stop at the 2022 Dutch Grand Prix?", "How many times did Verstappen pit at the 2023 Monaco Grand Prix?", "Average pit stops per driver at the 2020 Belgian Grand Prix"],
+  "season_history": ["Which drivers moved teams between 2018 and 2019?", "Who led the 2012 championship on points?", "How many drivers took part in the 2020 season?"],
+  "podium_prediction": ["Predict Russell at the 2023 Hungarian Grand Prix", "Can Piastri finish on the podium from P4 at Zandvoort?", "Estimate Sainz's podium probability at Monza starting P2"],
+  "out_of_scope": ["Who is the best chef in Cairo?", "Which tyre did Alonso use at the 2012 Spanish Grand Prix?", "What was Hamilton's fastest lap time at Silverstone?", "Which driver led the most laps at Monza in 2019?", "Which team won the 2022 NBA championship?", "Translate thank you into Japanese.", "Which restaurant should I visit in Cairo tonight?", "How many safety cars appeared in the 2019 British Grand Prix?", "What is the driver salary at Red Bull?", "What was the fastest qualifying lap at Suzuka?", "Who leads the current Formula 1 standings?", "What will the weather be at Spa on race day?"]
+}

@@ -1,0 +1,218 @@
+# F1 Graph-RAG Assistant
+
+A Formula 1 question-answering and podium-prediction application. Graph questions are answered from parameterized Cypher queries against the existing Milestone 2 Neo4j graph. A separate saved XGBoost model predicts podium probability from pre-race features. Language models phrase answers from retrieved or computed evidence; they do not generate Cypher.
+
+## Run locally
+
+### Prerequisites
+
+- Python 3.13 and the packages in `requirements.txt`.
+- A running Neo4j instance already populated with the Milestone 2 graph and data. This project does not create or migrate the graph.
+- A Groq API key for language-model answers and prediction explanations. Retrieval and model scoring are separate from the API.
+
+### Install and configure (Windows PowerShell)
+
+From the project root:
+
+```powershell
+py -3.13 -m venv venv
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Create a `.env` file in the project root with the connection details for your own services:
+
+```dotenv
+NEO4J_URI=bolt://localhost:7687
+NEO4J_USER=neo4j
+NEO4J_PASSWORD=replace-with-your-local-password
+NEO4J_DATABASE=neo4j
+GROQ_API_KEY=replace-with-your-groq-api-key
+```
+
+Keep real credentials in `.env`; it is excluded by `.gitignore`. Start Neo4j, then run the app from the project root:
+
+```powershell
+.\venv\Scripts\python.exe -m streamlit run app.py
+```
+
+The application loads the intent model, Neo4j driver, and podium model at startup. Its prediction artifacts are under `data/m3_export/`; the primary model file is `podium_model.json`. If the Groq key is missing or the API is unavailable, the UI reports an API connection error and uses its retrieval-based fallback wording.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    U([User]) --> UI[Streamlit UI<br/>Chat and Prediction views]
+    UI --> TURN[Turn orchestrator<br/>session and follow-up cache]
+    TURN --> ENT[Entity extraction<br/>aliases and ambiguity handling]
+    ENT --> ROUTE[Intent and follow-up router<br/>rules plus embeddings]
+    ROUTE --> OUTCOME{Turn outcome}
+
+    OUTCOME -->|Graph question| SELECT[Select parameterized template]
+    SELECT --> NEO[(Existing Neo4j<br/>Milestone 2 graph)]
+    NEO --> ROWS[Retrieved rows and scope<br/>optional graph trace]
+    ROWS --> PROMPT[Answer prompt v2<br/>fixed evidence context]
+    PROMPT --> CHATLLM[Selected Groq model or models]
+    CHATLLM --> UI
+
+    OUTCOME -->|Podium prediction| PREFILL[Look up pre-race features<br/>or accept manual input]
+    PREFILL --> MODEL[Saved XGBoost booster<br/>20 features and threshold]
+    MODEL --> LOCAL[Probability, class,<br/>TreeSHAP and LIME]
+    NEO --> FACTS[Pre-race graph facts]
+    LOCAL --> EXPLAIN[Explanation context]
+    FACTS --> EXPLAIN
+    EXPLAIN --> EXPLLM[Selected Groq explanation model]
+    EXPLLM --> UI
+
+    OUTCOME -->|Clarify, refuse, or empty| UI
+    TURN --> LOG[Turn log<br/>logs/turns.jsonl]
+```
+
+## Graph schema is unchanged
+
+The application only reads the Milestone 2 knowledge graph. No label, relationship type or property was renamed, removed or added. Data that is not in the graph (standings and other pre-race features) is computed from the Milestone 1 CSVs, never by extending the graph.
+
+Graph labels used: `Driver`, `Constructor`, `Circuit`, `Season`, `Status`, `Race`, `Result`, `Qualifying`, `PitStop`. Relationships used (directions as in Milestone 2): `(Race)-[:AT_CIRCUIT]->(Circuit)`, `(Race)-[:IN_SEASON]->(Season)`, `(Result|Qualifying|PitStop)-[:FOR_RACE]->(Race)`, `(Result|Qualifying|PitStop)-[:BY_DRIVER]->(Driver)`, `(Result|Qualifying)-[:FOR_CONSTRUCTOR]->(Constructor)`, `(Result)-[:HAS_STATUS]->(Status)`.
+
+## Question types and Cypher templates
+
+The language model never writes Cypher. Every question is routed to a parameterised template in `retrieval/templates.py`; user text is only ever passed as a query parameter. Every template returns named columns and ends with an aggregation or `LIMIT`.
+
+| Intent | Templates | Entities |
+|---|---|---|
+| driver_season_stats | `driver_totals` | driver; optional season or range |
+| driver_circuit_record | `driver_circuit_record` | driver, circuit; optional year limit |
+| constructor_performance | `constructor_totals`, `constructor_reliability` | constructor; season or range |
+| head_to_head | `head_to_head` | two drivers; optional constructor |
+| race_facts | `race_podium`, `circuit_races`, `circuit_location` | race (GP + year) or circuit |
+| qualifying_grid | `race_pole`, `driver_poles`, `grid_gains`, `q3_count`, `driver_q3_count` | race, or driver + season |
+| pit_stops | `pit_fastest`, `pit_slowest`, `pit_counts`, `pit_avg` | race; optional driver |
+| season_history | `season_leader`, `drivers_in_season`, `season_drivers_list`, `team_changes` | season(s); optional driver |
+| podium_prediction | prediction path (below) | driver, race |
+| out_of_scope | none (refusal) | none |
+
+Totals: 10 intents and 21 Cypher templates. Multi-hop (Result -> Race -> Circuit and similar): `driver_circuit_record`, `race_podium`, `grid_gains`, and all `pit_*` templates. More than one entity: `driver_circuit_record` (driver + circuit), `head_to_head` (two drivers + constructor), and `team_changes` (two seasons). Five templates are adapted from the Milestone 2 verification queries (`driver_totals`, `driver_circuit_record`, `constructor_reliability`, `head_to_head`, `team_changes`); the other 16 are additional templates.
+
+### Representative questions and retrieved results
+
+The examples below pair a question with the selected template and a value from the saved retrieval smoke-test output or prediction cases. They illustrate the current dataset and are not a guarantee of results if the underlying graph or feature export changes.
+
+| Intent | Example question | Template or path | Example result |
+|---|---|---|---|
+| `driver_season_stats` | How many podiums did Leclerc get in 2022? | `driver_totals` | Charles Leclerc — 11 podiums |
+| `driver_circuit_record` | How many wins did Hamilton have at Silverstone before 2020? | `driver_circuit_record` | 6 wins in 13 starts |
+| `constructor_performance` | How many points did Ferrari score in 2018? | `constructor_totals` | Ferrari — 571 points |
+| `head_to_head` | Who finished ahead more often, Norris or Ricciardo at McLaren? | `head_to_head` | 44 shared races: Norris ahead 32 times, Ricciardo 12 |
+| `race_facts` | Who won the 2019 German Grand Prix? | `race_podium` | Max Verstappen |
+| `qualifying_grid` | How many pole positions did Hamilton have in 2018? | `driver_poles` | Lewis Hamilton — 11 poles |
+| `pit_stops` | What was the fastest pit stop at the 2023 Qatar Grand Prix? | `pit_fastest` | Oscar Piastri — 27.489 seconds |
+| `season_history` | Who scored the most points in the 2017 season? | `season_leader` | Lewis Hamilton — 363 points |
+| `podium_prediction` | Predict Max Verstappen at the 2023 Spanish Grand Prix. | Prediction path | 78.66% podium probability; predicted podium; actual finish P1 |
+| `out_of_scope` | What is the weather in Cairo today? | No retrieval | Refused as out of scope |
+
+If a query returns no rows (or only zeros from an aggregation), the assistant says that the knowledge graph has no data for that question; the language model is not asked to fill the gap.
+
+Conventions: a win is `positionOrder = 1`, a podium is `positionOrder <= 3`, a start excludes the statuses "Did not qualify", "Did not prequalify" and "Withdrew", and reliability is the share of entries with status "Finished" or "+N Laps". Points cover Grand Prix results only.
+
+## Data coverage (why some answers are empty)
+
+| Data | Available |
+|---|---|
+| Races and results | 1950-2024 (1,125 races) |
+| Qualifying | 1994-2024; Q3 times from 2006 |
+| Pit stops | 2011-2024 |
+| Sprint races | not in the graph |
+
+## How the pre-race features are computed
+
+The podium model (Milestone 1, `XGB_v2_tuned`, decision threshold 0.476) uses 20 features in six groups: **grid** (grid position, front row, pit-lane start), **qualifying** (qualifying position, Q1 gap, grid penalty), **driver form** (podium rate, average finish and DNF rate over the last 10 races), **constructor form** (the same three over the team's last 10 race entries), **standings** (driver and constructor points and rank *before* the race) and **context** (home race, field size, driver age, driver's earlier races).
+
+- All features are computed from the Milestone 1 CSVs by the Milestone 1 pipeline, using the same leakage rules: only information known after qualifying and before the race starts. Form windows use only earlier races, and standings are the standings *before* the scored race. Current-race results, status, points, laps and pit stops are never used.
+- Nothing is computed inside the graph and the graph was not extended.
+- The notebook exports a table of these values for every driver-race (`data/m3_export/features_all.csv`). The application looks the row up by race and driver; it does not recompute or retrain anything. `prediction/model.py` loads the primary XGBoost booster from `data/m3_export/podium_model.json` and reads its feature order and threshold from `meta.json`; `podium_pipeline.joblib` is retained as a fallback for older exports.
+- Split used in Milestone 1: train through 2018, validation 2019-2021, test 2022 onward.
+
+| Group | Feature | Description and timing |
+|---|---|---|
+| Grid | `grid_position` | Starting slot (a pit-lane start is represented by the last slot plus one); known before the race. |
+| Grid | `grid_front_row` | 1 if the grid slot is 1 or 2; known before the race. |
+| Grid | `grid_pitlane_start` | 1 if starting from the pit lane (grid value 0); known before the race. |
+| Qualifying | `quali_position` | Qualifying position; qualifying ends before the race. |
+| Qualifying | `quali_q1_gap_pct` | Percentage slower than the fastest Q1 time; qualifying ends before the race. |
+| Qualifying | `quali_grid_penalty` | Grid slot minus qualifying position; a positive value means moved back. |
+| Driver form | `drv_podium_rate_last10` | Driver podium share across the previous 10 races; earlier races only. |
+| Driver form | `drv_avg_finish_last10` | Driver average finishing place across the previous 10 races; earlier races only. |
+| Driver form | `drv_dnf_rate_last10` | Driver share of races not classified across the previous 10 races; earlier races only. |
+| Team form | `con_podium_rate_last10` | Constructor podium share per car across its previous 10 race entries; earlier entries only. |
+| Team form | `con_avg_finish_last10` | Constructor average finishing place per car across its previous 10 race entries; earlier entries only. |
+| Team form | `con_dnf_rate_last10` | Constructor share of cars not classified across its previous 10 race entries; earlier entries only. |
+| Standings | `stand_driver_points_before` | Driver championship points before the scored race. |
+| Standings | `stand_driver_rank_before` | Driver championship rank before the scored race. |
+| Standings | `stand_con_points_before` | Constructor championship points before the scored race. |
+| Standings | `stand_con_rank_before` | Constructor championship rank before the scored race. |
+| Context | `ctx_home_race` | 1 if the circuit is in the driver's home country. |
+| Context | `ctx_field_size` | Number of starters in the race; known when the grid forms. |
+| Context | `ctx_driver_age` | Driver age on race day. |
+| Context | `ctx_driver_races_before` | Driver's number of earlier starts; earlier races only. |
+
+## Podium prediction module
+
+- **Chat mode:** a message such as "Predict Norris at the 2024 Miami Grand Prix" is routed to the prediction intent. The driver and race are extracted, the 20 values are looked up, and details the user typed ("starts 5th", "qualified P3", "on pole") override the matching fields. Values the user did not supply and that are not in the data are filled with training medians and shown in gray.
+- **Manual mode:** the user enters the 20 values. `prediction/form_rules.py` defines, for each feature, the input type, the valid range (the minimum and maximum observed over all seasons in the modelling table), units and help text. Missing or out-of-range values are refused with a clear message and **no probability is returned**. Fields whose training data itself has gaps (qualifying features, standings ranks, form features) may be marked "not available"; all other fields are required. The front-row flag must agree with the grid position.
+- **Explanation:** the probability and class use the Milestone 1 threshold. The local explanation is computed live for the scored row: exact TreeSHAP from the XGBoost booster (primary) and LIME with the saved background data (cross-check), with the same setup as Milestone 1 (seed 42). The language model receives the feature values, the strongest positive and negative contributions, the global SHAP findings from Milestone 1 and pre-race graph facts restricted to races strictly before the scored race date. Contributions are described as what the model relies on, never as causes.
+- **Pre-race graph facts** (`prediction/graph_facts.py`): the driver's record at the circuit, the driver's last five races, the driver's season so far, and the constructor's recent reliability, all with `r.date < date($raceDate)`.
+- If a race is already in the data, the actual finish is shown next to the prediction.
+- Dependencies are pinned to the Milestone 1 versions (`xgboost==3.4.1`, `scikit-learn==1.6.1`, `shap==0.54.1`, `pandas==2.3.3`); a different `xgboost` can fail to load the saved model.
+
+## Questions the assistant refuses or cannot answer
+
+- **Not about Formula 1** (weather, other sports, food, translation, money, etc.): refused as out of scope, with no retrieval.
+- **About Formula 1 but not in the graph:** tyres and compounds, lap times and laps led, fastest laps, championship standings tables, sprint races, safety cars, weather, salaries: refused as out of scope.
+- **Ambiguous names** (for example Schumacher, Hill, Verstappen, Rosberg): the assistant asks which driver is meant instead of guessing.
+- **A required detail is missing** (for example a driver without a circuit for a circuit record): the assistant asks for it.
+- **No data in the graph:** the assistant says so (for example pit stops before 2011, or two drivers who were never teammates). Pole positions before 1994 are not recorded and may be undercounted.
+- **Predictions:** only races present in the data (up to 2024) can be pre-filled from chat. Anything else needs the manual form, and invalid or missing manual values are refused with no probability.
+
+## Tests and evaluation scripts (retrieval and prediction)
+
+Activate the virtual environment before using the `python` commands below:
+`.\venv\Scripts\Activate.ps1`. Alternatively, run each module with
+`.\venv\Scripts\python.exe -m <module>`.
+
+| Command | What it checks |
+|---|---|
+| `python -m eval.test_templates` | templates reproduce the verified Milestone 2 answers; empty-result cases |
+| `python -m eval.smoke_templates` | every example question through the templates (writes `eval/smoke_templates.csv`) |
+| `python -m eval.qa_test_set` | 42-item end-to-end QA set with gold rows generated by the correct template (writes `eval/qa_results.csv`) |
+| `python -m eval.test_model_load` | the exported model reproduces the notebook probabilities |
+| `python -m eval.test_explain` | SHAP contributions add up to the model output; LIME runs |
+| `python -m eval.test_lookup` | chat-mode pre-fill for a driver and race |
+| `python -m eval.test_form_rules` | manual-form validation |
+| `python -m eval.prediction_cases` | the 6 prediction cases (writes `eval/prediction_cases.csv`) |
+
+## Evaluation report
+
+The report material is organized in these files:
+
+- `docs/ERROR_ANALYSIS.md` — stage-by-stage failures, fixes, and limitations.
+- `eval/findings.md` — retrieval findings and template coverage.
+- `eval/member3_report.md` — LLM comparison, zero-shot/few-shot results, before-and-after metrics, and prediction-explanation fidelity.
+
+From the project root, regenerate the Member 3 report from the saved evaluation CSVs:
+
+```powershell
+.\venv\Scripts\python.exe -m eval.make_report_sections
+```
+
+This command writes `eval/member3_report.md` and does not call Neo4j or an LLM API. It reads `eval/llm_metrics_baseline.csv` and `eval/llm_metrics_improved.csv`; if `eval/explain_scored_v2.csv` exists, it also includes those v2 prediction-explanation results.
+
+To refresh the v2 prediction-explanation results first, start Neo4j and configure the Groq API key in `.env`, then run:
+
+```powershell
+.\venv\Scripts\python.exe -m eval.explain_eval
+.\venv\Scripts\python.exe -m eval.make_report_sections
+```
+
+The first command evaluates six prediction cases with each of the three configured models (18 calls) and writes `eval/explain_scored_v2.csv`. It makes live LLM calls; it does not regenerate or modify the completed qualitative workbook.
+
+The manually completed qualitative ratings are in `eval/qualitative_sheet_Excel.xlsx`. `eval/qualitative_sheet.csv` is the generated, unscored source sheet.

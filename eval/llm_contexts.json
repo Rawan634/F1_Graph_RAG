@@ -1,0 +1,1167 @@
+[
+ {
+  "question": "How many podiums did Charles Leclerc get in 2022?",
+  "intent": "driver_season_stats",
+  "entities": {
+   "driver": 844,
+   "year": 2022,
+   "years": [
+    2022
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "driver_totals",
+  "rows": [
+   {
+    "driver": "Charles Leclerc",
+    "races": 22,
+    "points": 291.0,
+    "wins": 3,
+    "podiums": 11,
+    "points_finishes": 19
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many podiums did Charles Leclerc get in 2022?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": 844,\n  \"year\": 2022,\n  \"years\": [\n   2022\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"driver_totals\",\n \"rows\": [\n  {\n   \"driver\": \"Charles Leclerc\",\n   \"races\": 22,\n   \"points\": 291.0,\n   \"wins\": 3,\n   \"podiums\": 11,\n   \"points_finishes\": 19\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "How many career podiums does Lewis Hamilton have?",
+  "intent": "driver_season_stats",
+  "entities": {
+   "driver": 1
+  },
+  "template": "driver_totals",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "races": 356,
+    "points": 4820.5,
+    "wins": 105,
+    "podiums": 202,
+    "points_finishes": 309
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many career podiums does Lewis Hamilton have?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": 1\n },\n \"template\": \"driver_totals\",\n \"rows\": [\n  {\n   \"driver\": \"Lewis Hamilton\",\n   \"races\": 356,\n   \"points\": 4820.5,\n   \"wins\": 105,\n   \"podiums\": 202,\n   \"points_finishes\": 309\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "How many points did Ferrari score in 2018?",
+  "intent": "constructor_performance",
+  "entities": {
+   "constructor": 6,
+   "year": 2018,
+   "years": [
+    2018
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "constructor_totals",
+  "rows": [
+   {
+    "constructor": "Ferrari",
+    "races": 21,
+    "entries": 42,
+    "points": 571.0,
+    "wins": 6,
+    "podiums": 24
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many points did Ferrari score in 2018?\",\n \"intent\": \"constructor_performance\",\n \"entities\": {\n  \"constructor\": 6,\n  \"year\": 2018,\n  \"years\": [\n   2018\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"constructor_totals\",\n \"rows\": [\n  {\n   \"constructor\": \"Ferrari\",\n   \"races\": 21,\n   \"entries\": 42,\n   \"points\": 571.0,\n   \"wins\": 6,\n   \"podiums\": 24\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "How reliable was Williams between 2014 and 2021?",
+  "intent": "constructor_performance",
+  "entities": {
+   "constructor": 3,
+   "year_from": 2014,
+   "year_to": 2021,
+   "year": null,
+   "years": []
+  },
+  "template": "constructor_reliability",
+  "rows": [
+   {
+    "constructor": "Williams",
+    "entries": 320,
+    "classified": 266,
+    "reliability": 0.83125
+   }
+  ],
+  "scope": "Reliability = share of race entries with status Finished or '+N Laps'. Grand Prix results only.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How reliable was Williams between 2014 and 2021?\",\n \"intent\": \"constructor_performance\",\n \"entities\": {\n  \"constructor\": 3,\n  \"year_from\": 2014,\n  \"year_to\": 2021,\n  \"year\": null,\n  \"years\": []\n },\n \"template\": \"constructor_reliability\",\n \"rows\": [\n  {\n   \"constructor\": \"Williams\",\n   \"entries\": 320,\n   \"classified\": 266,\n   \"reliability\": 0.83125\n  }\n ],\n \"scope\": \"Reliability = share of race entries with status Finished or '+N Laps'. Grand Prix results only.\"\n}"
+ },
+ {
+  "question": "How many wins did Red Bull have between 2010 and 2013?",
+  "intent": "constructor_performance",
+  "entities": {
+   "constructor": 9,
+   "year_from": 2010,
+   "year_to": 2013,
+   "year": null,
+   "years": []
+  },
+  "template": "constructor_totals",
+  "rows": [
+   {
+    "constructor": "Red Bull",
+    "races": 77,
+    "entries": 154,
+    "points": 2204.0,
+    "wins": 41,
+    "podiums": 85
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many wins did Red Bull have between 2010 and 2013?\",\n \"intent\": \"constructor_performance\",\n \"entities\": {\n  \"constructor\": 9,\n  \"year_from\": 2010,\n  \"year_to\": 2013,\n  \"year\": null,\n  \"years\": []\n },\n \"template\": \"constructor_totals\",\n \"rows\": [\n  {\n   \"constructor\": \"Red Bull\",\n   \"races\": 77,\n   \"entries\": 154,\n   \"points\": 2204.0,\n   \"wins\": 41,\n   \"podiums\": 85\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "How many wins did Lewis Hamilton have at Silverstone before 2020?",
+  "intent": "driver_circuit_record",
+  "entities": {
+   "driver": 1,
+   "circuit": 9,
+   "year_from": null,
+   "year_to": 2019,
+   "year": null,
+   "years": []
+  },
+  "template": "driver_circuit_record",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "circuit": "Silverstone Circuit",
+    "starts": 13,
+    "wins": 6,
+    "podiums": 9,
+    "avg_finish": 3.461538461538462
+   }
+  ],
+  "scope": "Race starts only (did not qualify, did not prequalify and withdrawn entries are excluded). Grand Prix results 1950-2024.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many wins did Lewis Hamilton have at Silverstone before 2020?\",\n \"intent\": \"driver_circuit_record\",\n \"entities\": {\n  \"driver\": 1,\n  \"circuit\": 9,\n  \"year_from\": null,\n  \"year_to\": 2019,\n  \"year\": null,\n  \"years\": []\n },\n \"template\": \"driver_circuit_record\",\n \"rows\": [\n  {\n   \"driver\": \"Lewis Hamilton\",\n   \"circuit\": \"Silverstone Circuit\",\n   \"starts\": 13,\n   \"wins\": 6,\n   \"podiums\": 9,\n   \"avg_finish\": 3.461538461538462\n  }\n ],\n \"scope\": \"Race starts only (did not qualify, did not prequalify and withdrawn entries are excluded). Grand Prix results 1950-2024.\"\n}"
+ },
+ {
+  "question": "What is Fernando Alonso's average finishing position at Monza?",
+  "intent": "driver_circuit_record",
+  "entities": {
+   "driver": 4,
+   "circuit": 14
+  },
+  "template": "driver_circuit_record",
+  "rows": [
+   {
+    "driver": "Fernando Alonso",
+    "circuit": "Autodromo Nazionale di Monza",
+    "starts": 21,
+    "wins": 2,
+    "podiums": 6,
+    "avg_finish": 10.095238095238095
+   }
+  ],
+  "scope": "Race starts only (did not qualify, did not prequalify and withdrawn entries are excluded). Grand Prix results 1950-2024.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"What is Fernando Alonso's average finishing position at Monza?\",\n \"intent\": \"driver_circuit_record\",\n \"entities\": {\n  \"driver\": 4,\n  \"circuit\": 14\n },\n \"template\": \"driver_circuit_record\",\n \"rows\": [\n  {\n   \"driver\": \"Fernando Alonso\",\n   \"circuit\": \"Autodromo Nazionale di Monza\",\n   \"starts\": 21,\n   \"wins\": 2,\n   \"podiums\": 6,\n   \"avg_finish\": 10.095238095238095\n  }\n ],\n \"scope\": \"Race starts only (did not qualify, did not prequalify and withdrawn entries are excluded). Grand Prix results 1950-2024.\"\n}"
+ },
+ {
+  "question": "Who finished ahead more often, Lando Norris or Daniel Ricciardo at McLaren?",
+  "intent": "head_to_head",
+  "entities": {
+   "driver": 846,
+   "driver2": 817,
+   "constructor": 1
+  },
+  "template": "head_to_head",
+  "rows": [
+   {
+    "driver_a": "Lando Norris",
+    "driver_b": "Daniel Ricciardo",
+    "constructor": "McLaren",
+    "shared_races": 44,
+    "driver_a_ahead": 32,
+    "driver_b_ahead": 12
+   }
+  ],
+  "scope": "Only races in which both drivers drove for the same constructor. 'Ahead' means a better final classified position.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"Who finished ahead more often, Lando Norris or Daniel Ricciardo at McLaren?\",\n \"intent\": \"head_to_head\",\n \"entities\": {\n  \"driver\": 846,\n  \"driver2\": 817,\n  \"constructor\": 1\n },\n \"template\": \"head_to_head\",\n \"rows\": [\n  {\n   \"driver_a\": \"Lando Norris\",\n   \"driver_b\": \"Daniel Ricciardo\",\n   \"constructor\": \"McLaren\",\n   \"shared_races\": 44,\n   \"driver_a_ahead\": 32,\n   \"driver_b_ahead\": 12\n  }\n ],\n \"scope\": \"Only races in which both drivers drove for the same constructor. 'Ahead' means a better final classified position.\"\n}"
+ },
+ {
+  "question": "Who won the 2019 German Grand Prix?",
+  "intent": "race_facts",
+  "entities": {
+   "race": {
+    "name": "German Grand Prix",
+    "year": 2019
+   },
+   "year": 2019,
+   "years": [
+    2019
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "race_podium",
+  "rows": [
+   {
+    "race": "German Grand Prix",
+    "year": 2019,
+    "date": "2019-07-28",
+    "position": 1,
+    "driver": "Max Verstappen",
+    "constructor": "Red Bull"
+   },
+   {
+    "race": "German Grand Prix",
+    "year": 2019,
+    "date": "2019-07-28",
+    "position": 2,
+    "driver": "Sebastian Vettel",
+    "constructor": "Ferrari"
+   },
+   {
+    "race": "German Grand Prix",
+    "year": 2019,
+    "date": "2019-07-28",
+    "position": 3,
+    "driver": "Daniil Kvyat",
+    "constructor": "Toro Rosso"
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"Who won the 2019 German Grand Prix?\",\n \"intent\": \"race_facts\",\n \"entities\": {\n  \"race\": {\n   \"name\": \"German Grand Prix\",\n   \"year\": 2019\n  },\n  \"year\": 2019,\n  \"years\": [\n   2019\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"race_podium\",\n \"rows\": [\n  {\n   \"race\": \"German Grand Prix\",\n   \"year\": 2019,\n   \"date\": \"2019-07-28\",\n   \"position\": 1,\n   \"driver\": \"Max Verstappen\",\n   \"constructor\": \"Red Bull\"\n  },\n  {\n   \"race\": \"German Grand Prix\",\n   \"year\": 2019,\n   \"date\": \"2019-07-28\",\n   \"position\": 2,\n   \"driver\": \"Sebastian Vettel\",\n   \"constructor\": \"Ferrari\"\n  },\n  {\n   \"race\": \"German Grand Prix\",\n   \"year\": 2019,\n   \"date\": \"2019-07-28\",\n   \"position\": 3,\n   \"driver\": \"Daniil Kvyat\",\n   \"constructor\": \"Toro Rosso\"\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "Who was on the podium at the 2021 Monaco Grand Prix?",
+  "intent": "race_facts",
+  "entities": {
+   "race": {
+    "name": "Monaco Grand Prix",
+    "year": 2021
+   },
+   "year": 2021,
+   "years": [
+    2021
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "race_podium",
+  "rows": [
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2021,
+    "date": "2021-05-23",
+    "position": 1,
+    "driver": "Max Verstappen",
+    "constructor": "Red Bull"
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2021,
+    "date": "2021-05-23",
+    "position": 2,
+    "driver": "Carlos Sainz",
+    "constructor": "Ferrari"
+   },
+   {
+    "race": "Monaco Grand Prix",
+    "year": 2021,
+    "date": "2021-05-23",
+    "position": 3,
+    "driver": "Lando Norris",
+    "constructor": "McLaren"
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"Who was on the podium at the 2021 Monaco Grand Prix?\",\n \"intent\": \"race_facts\",\n \"entities\": {\n  \"race\": {\n   \"name\": \"Monaco Grand Prix\",\n   \"year\": 2021\n  },\n  \"year\": 2021,\n  \"years\": [\n   2021\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"race_podium\",\n \"rows\": [\n  {\n   \"race\": \"Monaco Grand Prix\",\n   \"year\": 2021,\n   \"date\": \"2021-05-23\",\n   \"position\": 1,\n   \"driver\": \"Max Verstappen\",\n   \"constructor\": \"Red Bull\"\n  },\n  {\n   \"race\": \"Monaco Grand Prix\",\n   \"year\": 2021,\n   \"date\": \"2021-05-23\",\n   \"position\": 2,\n   \"driver\": \"Carlos Sainz\",\n   \"constructor\": \"Ferrari\"\n  },\n  {\n   \"race\": \"Monaco Grand Prix\",\n   \"year\": 2021,\n   \"date\": \"2021-05-23\",\n   \"position\": 3,\n   \"driver\": \"Lando Norris\",\n   \"constructor\": \"McLaren\"\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "Which Grands Prix were held at Suzuka?",
+  "intent": "race_facts",
+  "entities": {
+   "circuit": 22
+  },
+  "template": "circuit_races",
+  "rows": [
+   {
+    "circuit": "Suzuka Circuit",
+    "race_name": "Japanese Grand Prix",
+    "times_held": 34,
+    "first_year": 1987,
+    "last_year": 2024
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"Which Grands Prix were held at Suzuka?\",\n \"intent\": \"race_facts\",\n \"entities\": {\n  \"circuit\": 22\n },\n \"template\": \"circuit_races\",\n \"rows\": [\n  {\n   \"circuit\": \"Suzuka Circuit\",\n   \"race_name\": \"Japanese Grand Prix\",\n   \"times_held\": 34,\n   \"first_year\": 1987,\n   \"last_year\": 2024\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "In which country is the Circuit de Monaco located?",
+  "intent": "race_facts",
+  "entities": {
+   "circuit": 6
+  },
+  "template": "circuit_location",
+  "rows": [
+   {
+    "circuit": "Circuit de Monaco",
+    "city": "Monte-Carlo",
+    "country": "Monaco",
+    "lat": 43.7347,
+    "lng": 7.42056
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"In which country is the Circuit de Monaco located?\",\n \"intent\": \"race_facts\",\n \"entities\": {\n  \"circuit\": 6\n },\n \"template\": \"circuit_location\",\n \"rows\": [\n  {\n   \"circuit\": \"Circuit de Monaco\",\n   \"city\": \"Monte-Carlo\",\n   \"country\": \"Monaco\",\n   \"lat\": 43.7347,\n   \"lng\": 7.42056\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "Who took pole position at the 2022 Japanese Grand Prix?",
+  "intent": "qualifying_grid",
+  "entities": {
+   "race": {
+    "name": "Japanese Grand Prix",
+    "year": 2022
+   },
+   "year": 2022,
+   "years": [
+    2022
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "race_pole",
+  "rows": [
+   {
+    "race": "Japanese Grand Prix",
+    "year": 2022,
+    "driver": "Max Verstappen",
+    "constructor": "Red Bull",
+    "q3_time": "1:29.304"
+   }
+  ],
+  "scope": "Qualifying data exists only from 1994 onwards; earlier races have no pole data. Q3 times exist from 2006.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"Who took pole position at the 2022 Japanese Grand Prix?\",\n \"intent\": \"qualifying_grid\",\n \"entities\": {\n  \"race\": {\n   \"name\": \"Japanese Grand Prix\",\n   \"year\": 2022\n  },\n  \"year\": 2022,\n  \"years\": [\n   2022\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"race_pole\",\n \"rows\": [\n  {\n   \"race\": \"Japanese Grand Prix\",\n   \"year\": 2022,\n   \"driver\": \"Max Verstappen\",\n   \"constructor\": \"Red Bull\",\n   \"q3_time\": \"1:29.304\"\n  }\n ],\n \"scope\": \"Qualifying data exists only from 1994 onwards; earlier races have no pole data. Q3 times exist from 2006.\"\n}"
+ },
+ {
+  "question": "Which driver gained the most places from the grid at Monza in 2021?",
+  "intent": "qualifying_grid",
+  "entities": {
+   "circuit": 14,
+   "year": 2021,
+   "years": [
+    2021
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "grid_gains",
+  "rows": [
+   {
+    "race": "Italian Grand Prix",
+    "driver": "Valtteri Bottas",
+    "grid": 19,
+    "finish": 3,
+    "places_gained": 16
+   },
+   {
+    "race": "Italian Grand Prix",
+    "driver": "George Russell",
+    "grid": 14,
+    "finish": 9,
+    "places_gained": 5
+   },
+   {
+    "race": "Italian Grand Prix",
+    "driver": "Sergio Pérez",
+    "grid": 8,
+    "finish": 5,
+    "places_gained": 3
+   }
+  ],
+  "scope": "Uses the starting grid from the race results; pit-lane starts (grid 0) are excluded.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"Which driver gained the most places from the grid at Monza in 2021?\",\n \"intent\": \"qualifying_grid\",\n \"entities\": {\n  \"circuit\": 14,\n  \"year\": 2021,\n  \"years\": [\n   2021\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"grid_gains\",\n \"rows\": [\n  {\n   \"race\": \"Italian Grand Prix\",\n   \"driver\": \"Valtteri Bottas\",\n   \"grid\": 19,\n   \"finish\": 3,\n   \"places_gained\": 16\n  },\n  {\n   \"race\": \"Italian Grand Prix\",\n   \"driver\": \"George Russell\",\n   \"grid\": 14,\n   \"finish\": 9,\n   \"places_gained\": 5\n  },\n  {\n   \"race\": \"Italian Grand Prix\",\n   \"driver\": \"Sergio Pérez\",\n   \"grid\": 8,\n   \"finish\": 5,\n   \"places_gained\": 3\n  }\n ],\n \"scope\": \"Uses the starting grid from the race results; pit-lane starts (grid 0) are excluded.\"\n}"
+ },
+ {
+  "question": "How many pole positions did Lewis Hamilton have in 2018?",
+  "intent": "qualifying_grid",
+  "entities": {
+   "driver": 1,
+   "year": 2018,
+   "years": [
+    2018
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "driver_poles",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "poles": 11
+   }
+  ],
+  "scope": "Qualifying data exists only from 1994 onwards, so pole counts before 1994 are not available and may be undercounted.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many pole positions did Lewis Hamilton have in 2018?\",\n \"intent\": \"qualifying_grid\",\n \"entities\": {\n  \"driver\": 1,\n  \"year\": 2018,\n  \"years\": [\n   2018\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"driver_poles\",\n \"rows\": [\n  {\n   \"driver\": \"Lewis Hamilton\",\n   \"poles\": 11\n  }\n ],\n \"scope\": \"Qualifying data exists only from 1994 onwards, so pole counts before 1994 are not available and may be undercounted.\"\n}"
+ },
+ {
+  "question": "How many drivers reached Q3 at the 2023 Spanish Grand Prix?",
+  "intent": "qualifying_grid",
+  "entities": {
+   "race": {
+    "name": "Spanish Grand Prix",
+    "year": 2023
+   },
+   "year": 2023,
+   "years": [
+    2023
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "q3_count",
+  "rows": [
+   {
+    "race": "Spanish Grand Prix",
+    "year": 2023,
+    "q3_drivers": 10
+   }
+  ],
+  "scope": "Q3 times are recorded from 2006 onwards; earlier races return no data.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many drivers reached Q3 at the 2023 Spanish Grand Prix?\",\n \"intent\": \"qualifying_grid\",\n \"entities\": {\n  \"race\": {\n   \"name\": \"Spanish Grand Prix\",\n   \"year\": 2023\n  },\n  \"year\": 2023,\n  \"years\": [\n   2023\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"q3_count\",\n \"rows\": [\n  {\n   \"race\": \"Spanish Grand Prix\",\n   \"year\": 2023,\n   \"q3_drivers\": 10\n  }\n ],\n \"scope\": \"Q3 times are recorded from 2006 onwards; earlier races return no data.\"\n}"
+ },
+ {
+  "question": "What was the fastest pit stop at the 2023 Qatar Grand Prix?",
+  "intent": "pit_stops",
+  "entities": {
+   "race": {
+    "name": "Qatar Grand Prix",
+    "year": 2023
+   },
+   "year": 2023,
+   "years": [
+    2023
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "pit_fastest",
+  "rows": [
+   {
+    "race": "Qatar Grand Prix",
+    "driver": "Oscar Piastri",
+    "constructor": "McLaren",
+    "stop_number": 3,
+    "lap": 43,
+    "duration": "27.489",
+    "milliseconds": 27489
+   },
+   {
+    "race": "Qatar Grand Prix",
+    "driver": "Charles Leclerc",
+    "constructor": "Ferrari",
+    "stop_number": 3,
+    "lap": 43,
+    "duration": "27.513",
+    "milliseconds": 27513
+   },
+   {
+    "race": "Qatar Grand Prix",
+    "driver": "Yuki Tsunoda",
+    "constructor": "AlphaTauri",
+    "stop_number": 2,
+    "lap": 22,
+    "duration": "27.596",
+    "milliseconds": 27596
+   }
+  ],
+  "scope": "Pit-stop data exists only for 2011-2024. Only recorded stops are included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"What was the fastest pit stop at the 2023 Qatar Grand Prix?\",\n \"intent\": \"pit_stops\",\n \"entities\": {\n  \"race\": {\n   \"name\": \"Qatar Grand Prix\",\n   \"year\": 2023\n  },\n  \"year\": 2023,\n  \"years\": [\n   2023\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"pit_fastest\",\n \"rows\": [\n  {\n   \"race\": \"Qatar Grand Prix\",\n   \"driver\": \"Oscar Piastri\",\n   \"constructor\": \"McLaren\",\n   \"stop_number\": 3,\n   \"lap\": 43,\n   \"duration\": \"27.489\",\n   \"milliseconds\": 27489\n  },\n  {\n   \"race\": \"Qatar Grand Prix\",\n   \"driver\": \"Charles Leclerc\",\n   \"constructor\": \"Ferrari\",\n   \"stop_number\": 3,\n   \"lap\": 43,\n   \"duration\": \"27.513\",\n   \"milliseconds\": 27513\n  },\n  {\n   \"race\": \"Qatar Grand Prix\",\n   \"driver\": \"Yuki Tsunoda\",\n   \"constructor\": \"AlphaTauri\",\n   \"stop_number\": 2,\n   \"lap\": 22,\n   \"duration\": \"27.596\",\n   \"milliseconds\": 27596\n  }\n ],\n \"scope\": \"Pit-stop data exists only for 2011-2024. Only recorded stops are included.\"\n}"
+ },
+ {
+  "question": "How many pit stops did Lewis Hamilton make at the 2021 British Grand Prix?",
+  "intent": "pit_stops",
+  "entities": {
+   "driver": 1,
+   "race": {
+    "name": "British Grand Prix",
+    "year": 2021
+   },
+   "year": 2021,
+   "years": [
+    2021
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "pit_counts",
+  "rows": [
+   {
+    "race": "British Grand Prix",
+    "driver": "Lewis Hamilton",
+    "stops": 2
+   }
+  ],
+  "scope": "Pit-stop data exists only for 2011-2024. Only recorded stops are included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many pit stops did Lewis Hamilton make at the 2021 British Grand Prix?\",\n \"intent\": \"pit_stops\",\n \"entities\": {\n  \"driver\": 1,\n  \"race\": {\n   \"name\": \"British Grand Prix\",\n   \"year\": 2021\n  },\n  \"year\": 2021,\n  \"years\": [\n   2021\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"pit_counts\",\n \"rows\": [\n  {\n   \"race\": \"British Grand Prix\",\n   \"driver\": \"Lewis Hamilton\",\n   \"stops\": 2\n  }\n ],\n \"scope\": \"Pit-stop data exists only for 2011-2024. Only recorded stops are included.\"\n}"
+ },
+ {
+  "question": "Which drivers changed teams between 2020 and 2021?",
+  "intent": "season_history",
+  "entities": {
+   "year_from": 2020,
+   "year_to": 2021,
+   "year": null,
+   "years": []
+  },
+  "template": "team_changes",
+  "rows": [
+   {
+    "drivers_changed": 6,
+    "changes": [
+     "Carlos Sainz: McLaren to Ferrari",
+     "Daniel Ricciardo: Renault to McLaren",
+     "Esteban Ocon: Renault to Alpine F1 Team",
+     "Lance Stroll: Racing Point to Aston Martin",
+     "Sebastian Vettel: Ferrari to Aston Martin",
+     "Sergio Pérez: Racing Point to Red Bull"
+    ]
+   }
+  ],
+  "scope": "A driver's team in a season is the constructor with most race entries; teams are compared by id, so a renamed team counts as a change.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"Which drivers changed teams between 2020 and 2021?\",\n \"intent\": \"season_history\",\n \"entities\": {\n  \"year_from\": 2020,\n  \"year_to\": 2021,\n  \"year\": null,\n  \"years\": []\n },\n \"template\": \"team_changes\",\n \"rows\": [\n  {\n   \"drivers_changed\": 6,\n   \"changes\": [\n    \"Carlos Sainz: McLaren to Ferrari\",\n    \"Daniel Ricciardo: Renault to McLaren\",\n    \"Esteban Ocon: Renault to Alpine F1 Team\",\n    \"Lance Stroll: Racing Point to Aston Martin\",\n    \"Sebastian Vettel: Ferrari to Aston Martin\",\n    \"Sergio Pérez: Racing Point to Red Bull\"\n   ]\n  }\n ],\n \"scope\": \"A driver's team in a season is the constructor with most race entries; teams are compared by id, so a renamed team counts as a change.\"\n}"
+ },
+ {
+  "question": "Who scored the most points in the 2017 season?",
+  "intent": "season_history",
+  "entities": {
+   "year": 2017,
+   "years": [
+    2017
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "season_leader",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "points": 363.0,
+    "wins": 9
+   },
+   {
+    "driver": "Sebastian Vettel",
+    "points": 317.0,
+    "wins": 5
+   },
+   {
+    "driver": "Valtteri Bottas",
+    "points": 305.0,
+    "wins": 3
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"Who scored the most points in the 2017 season?\",\n \"intent\": \"season_history\",\n \"entities\": {\n  \"year\": 2017,\n  \"years\": [\n   2017\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"season_leader\",\n \"rows\": [\n  {\n   \"driver\": \"Lewis Hamilton\",\n   \"points\": 363.0,\n   \"wins\": 9\n  },\n  {\n   \"driver\": \"Sebastian Vettel\",\n   \"points\": 317.0,\n   \"wins\": 5\n  },\n  {\n   \"driver\": \"Valtteri Bottas\",\n   \"points\": 305.0,\n   \"wins\": 3\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "How many different drivers raced in the 2015 season?",
+  "intent": "season_history",
+  "entities": {
+   "year": 2015,
+   "years": [
+    2015
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "drivers_in_season",
+  "rows": [
+   {
+    "year": 2015,
+    "drivers": 22
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many different drivers raced in the 2015 season?\",\n \"intent\": \"season_history\",\n \"entities\": {\n  \"year\": 2015,\n  \"years\": [\n   2015\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"drivers_in_season\",\n \"rows\": [\n  {\n   \"year\": 2015,\n   \"drivers\": 22\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "And in 2021?",
+  "intent": "driver_season_stats",
+  "entities": {
+   "driver": 844,
+   "year": 2021,
+   "years": [
+    2021
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "driver_totals",
+  "rows": [
+   {
+    "driver": "Charles Leclerc",
+    "races": 22,
+    "points": 159.0,
+    "wins": 0,
+    "podiums": 1,
+    "points_finishes": 18
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"And in 2021?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": 844,\n  \"year\": 2021,\n  \"years\": [\n   2021\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"driver_totals\",\n \"rows\": [\n  {\n   \"driver\": \"Charles Leclerc\",\n   \"races\": 22,\n   \"points\": 159.0,\n   \"wins\": 0,\n   \"podiums\": 1,\n   \"points_finishes\": 18\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}",
+  "previous_question": "How many podiums did Charles Leclerc get in 2022?"
+ },
+ {
+  "question": "What about McLaren?",
+  "intent": "constructor_performance",
+  "entities": {
+   "constructor": 1,
+   "year": 2018,
+   "years": [
+    2018
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "constructor_totals",
+  "rows": [
+   {
+    "constructor": "McLaren",
+    "races": 21,
+    "entries": 42,
+    "points": 62.0,
+    "wins": 0,
+    "podiums": 0
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"What about McLaren?\",\n \"intent\": \"constructor_performance\",\n \"entities\": {\n  \"constructor\": 1,\n  \"year\": 2018,\n  \"years\": [\n   2018\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"constructor_totals\",\n \"rows\": [\n  {\n   \"constructor\": \"McLaren\",\n   \"races\": 21,\n   \"entries\": 42,\n   \"points\": 62.0,\n   \"wins\": 0,\n   \"podiums\": 0\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}",
+  "previous_question": "How many points did Ferrari score in 2018?"
+ },
+ {
+  "question": "What about Lando Norris?",
+  "intent": "driver_season_stats",
+  "entities": {
+   "driver": 846,
+   "year": 2022,
+   "years": [
+    2022
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "driver_totals",
+  "rows": [
+   {
+    "driver": "Lando Norris",
+    "races": 22,
+    "points": 116.0,
+    "wins": 0,
+    "podiums": 1,
+    "points_finishes": 17
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"What about Lando Norris?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": 846,\n  \"year\": 2022,\n  \"years\": [\n   2022\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"driver_totals\",\n \"rows\": [\n  {\n   \"driver\": \"Lando Norris\",\n   \"races\": 22,\n   \"points\": 116.0,\n   \"wins\": 0,\n   \"podiums\": 1,\n   \"points_finishes\": 17\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}",
+  "previous_question": "How many podiums did Charles Leclerc get in 2022?"
+ },
+ {
+  "question": "2021?",
+  "intent": "driver_season_stats",
+  "entities": {
+   "driver": 844,
+   "year": 2021,
+   "years": [
+    2021
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "driver_totals",
+  "rows": [
+   {
+    "driver": "Charles Leclerc",
+    "races": 22,
+    "points": 159.0,
+    "wins": 0,
+    "podiums": 1,
+    "points_finishes": 18
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"2021?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": 844,\n  \"year\": 2021,\n  \"years\": [\n   2021\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"driver_totals\",\n \"rows\": [\n  {\n   \"driver\": \"Charles Leclerc\",\n   \"races\": 22,\n   \"points\": 159.0,\n   \"wins\": 0,\n   \"podiums\": 1,\n   \"points_finishes\": 18\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}",
+  "previous_question": "How many points did Charles Leclerc score in 2022?"
+ },
+ {
+  "question": "How many points did he score in 2018?",
+  "intent": "driver_season_stats",
+  "entities": {
+   "driver": 1,
+   "year": 2018,
+   "years": [
+    2018
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "driver_totals",
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "races": 21,
+    "points": 408.0,
+    "wins": 11,
+    "podiums": 17,
+    "points_finishes": 20
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"How many points did he score in 2018?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": 1,\n  \"year\": 2018,\n  \"years\": [\n   2018\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"driver_totals\",\n \"rows\": [\n  {\n   \"driver\": \"Lewis Hamilton\",\n   \"races\": 21,\n   \"points\": 408.0,\n   \"wins\": 11,\n   \"podiums\": 17,\n   \"points_finishes\": 20\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "And in 2020?",
+  "intent": "driver_season_stats",
+  "entities": {
+   "driver": 844,
+   "year": 2020,
+   "years": [
+    2020
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "driver_totals",
+  "rows": [
+   {
+    "driver": "Charles Leclerc",
+    "races": 17,
+    "points": 98.0,
+    "wins": 0,
+    "podiums": 2,
+    "points_finishes": 10
+   }
+  ],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "answer",
+  "empty": false,
+  "prompt_context": "{\n \"question\": \"And in 2020?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": 844,\n  \"year\": 2020,\n  \"years\": [\n   2020\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"driver_totals\",\n \"rows\": [\n  {\n   \"driver\": \"Charles Leclerc\",\n   \"races\": 17,\n   \"points\": 98.0,\n   \"wins\": 0,\n   \"podiums\": 2,\n   \"points_finishes\": 10\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}",
+  "previous_question": "How many podiums did Charles Leclerc get in 2022?"
+ },
+ {
+  "question": "What is the weather in Cairo today?",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"What is the weather in Cairo today?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {},\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "Which tyre compound did Norris use at Monaco in 2022?",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"Which tyre compound did Norris use at Monaco in 2022?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {},\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "Who won the 2022 FIFA World Cup?",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"Who won the 2022 FIFA World Cup?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {},\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "Which driver led the most laps at Monza in 2019?",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"Which driver led the most laps at Monza in 2019?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {},\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "What are the current drivers' standings?",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"What are the current drivers' standings?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {},\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "What was the fastest pit stop at the 2005 Monaco Grand Prix?",
+  "intent": "pit_stops",
+  "entities": {
+   "race": {
+    "name": "Monaco Grand Prix",
+    "year": 2005
+   },
+   "year": 2005,
+   "years": [
+    2005
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "pit_fastest",
+  "rows": [],
+  "scope": "Pit-stop data exists only for 2011-2024. Only recorded stops are included.",
+  "status": "empty",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"What was the fastest pit stop at the 2005 Monaco Grand Prix?\",\n \"intent\": \"pit_stops\",\n \"entities\": {\n  \"race\": {\n   \"name\": \"Monaco Grand Prix\",\n   \"year\": 2005\n  },\n  \"year\": 2005,\n  \"years\": [\n   2005\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"pit_fastest\",\n \"rows\": [],\n \"scope\": \"Pit-stop data exists only for 2011-2024. Only recorded stops are included.\"\n}"
+ },
+ {
+  "question": "How many podiums did Lewis Hamilton get in 1960?",
+  "intent": "driver_season_stats",
+  "entities": {
+   "driver": 1,
+   "year": 1960,
+   "years": [
+    1960
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "driver_totals",
+  "rows": [],
+  "scope": "Grand Prix race results, 1950-2024. Sprint races are not included.",
+  "status": "empty",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"How many podiums did Lewis Hamilton get in 1960?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": 1,\n  \"year\": 1960,\n  \"years\": [\n   1960\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"driver_totals\",\n \"rows\": [],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}"
+ },
+ {
+  "question": "Which teammate beat the other more in 2019, Gasly or Albon?",
+  "intent": "head_to_head",
+  "entities": {
+   "driver": 842,
+   "driver2": 848,
+   "year": 2019,
+   "years": [
+    2019
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "head_to_head",
+  "rows": [],
+  "scope": "Only races in which both drivers drove for the same constructor. 'Ahead' means a better final classified position.",
+  "status": "empty",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"Which teammate beat the other more in 2019, Gasly or Albon?\",\n \"intent\": \"head_to_head\",\n \"entities\": {\n  \"driver\": 842,\n  \"driver2\": 848,\n  \"year\": 2019,\n  \"years\": [\n   2019\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"head_to_head\",\n \"rows\": [],\n \"scope\": \"Only races in which both drivers drove for the same constructor. 'Ahead' means a better final classified position.\"\n}"
+ },
+ {
+  "question": "Who took pole position at the 1990 Monaco Grand Prix?",
+  "intent": "qualifying_grid",
+  "entities": {
+   "race": {
+    "name": "Monaco Grand Prix",
+    "year": 1990
+   },
+   "year": 1990,
+   "years": [
+    1990
+   ],
+   "year_from": null,
+   "year_to": null
+  },
+  "template": "race_pole",
+  "rows": [],
+  "scope": "Qualifying data exists only from 1994 onwards; earlier races have no pole data. Q3 times exist from 2006.",
+  "status": "empty",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"Who took pole position at the 1990 Monaco Grand Prix?\",\n \"intent\": \"qualifying_grid\",\n \"entities\": {\n  \"race\": {\n   \"name\": \"Monaco Grand Prix\",\n   \"year\": 1990\n  },\n  \"year\": 1990,\n  \"years\": [\n   1990\n  ],\n  \"year_from\": null,\n  \"year_to\": null\n },\n \"template\": \"race_pole\",\n \"rows\": [],\n \"scope\": \"Qualifying data exists only from 1994 onwards; earlier races have no pole data. Q3 times exist from 2006.\"\n}"
+ },
+ {
+  "question": "What tyre compound should Hamilton use at Spa tomorrow?",
+  "intent": "out_of_scope",
+  "entities": {
+   "driver": 1,
+   "driver2": null,
+   "constructor": null,
+   "circuit": 13,
+   "race": null,
+   "year": null,
+   "years": [],
+   "year_from": null,
+   "year_to": null,
+   "ambiguous": []
+  },
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"What tyre compound should Hamilton use at Spa tomorrow?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": 1,\n  \"driver2\": null,\n  \"constructor\": null,\n  \"circuit\": 13,\n  \"race\": null,\n  \"year\": null,\n  \"years\": [],\n  \"year_from\": null,\n  \"year_to\": null,\n  \"ambiguous\": []\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "How many laps did Verstappen lead at the 2023 British Grand Prix?",
+  "intent": "out_of_scope",
+  "entities": {
+   "driver": null,
+   "driver2": null,
+   "constructor": null,
+   "circuit": null,
+   "race": {
+    "name": "British Grand Prix",
+    "year": 2023
+   },
+   "year": 2023,
+   "years": [
+    2023
+   ],
+   "year_from": null,
+   "year_to": null,
+   "ambiguous": [
+    {
+     "type": "driver",
+     "text": "verstappen",
+     "candidates": [
+      {
+       "id": 830,
+       "name": "Max Verstappen",
+       "entries": 209
+      },
+      {
+       "id": 50,
+       "name": "Jos Verstappen",
+       "entries": 107
+      }
+     ]
+    }
+   ]
+  },
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"How many laps did Verstappen lead at the 2023 British Grand Prix?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": null,\n  \"driver2\": null,\n  \"constructor\": null,\n  \"circuit\": null,\n  \"race\": {\n   \"name\": \"British Grand Prix\",\n   \"year\": 2023\n  },\n  \"year\": 2023,\n  \"years\": [\n   2023\n  ],\n  \"year_from\": null,\n  \"year_to\": null,\n  \"ambiguous\": [\n   {\n    \"type\": \"driver\",\n    \"text\": \"verstappen\",\n    \"candidates\": [\n     {\n      \"id\": 830,\n      \"name\": \"Max Verstappen\",\n      \"entries\": 209\n     },\n     {\n      \"id\": 50,\n      \"name\": \"Jos Verstappen\",\n      \"entries\": 107\n     }\n    ]\n   }\n  ]\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "What is the race-day weather in Melbourne?",
+  "intent": "out_of_scope",
+  "entities": {
+   "driver": null,
+   "driver2": null,
+   "constructor": null,
+   "circuit": 1,
+   "race": null,
+   "year": null,
+   "years": [],
+   "year_from": null,
+   "year_to": null,
+   "ambiguous": []
+  },
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"What is the race-day weather in Melbourne?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": null,\n  \"driver2\": null,\n  \"constructor\": null,\n  \"circuit\": 1,\n  \"race\": null,\n  \"year\": null,\n  \"years\": [],\n  \"year_from\": null,\n  \"year_to\": null,\n  \"ambiguous\": []\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "Who won the Super Bowl in 2024?",
+  "intent": "out_of_scope",
+  "entities": {
+   "driver": null,
+   "driver2": null,
+   "constructor": null,
+   "circuit": null,
+   "race": null,
+   "year": 2024,
+   "years": [
+    2024
+   ],
+   "year_from": null,
+   "year_to": null,
+   "ambiguous": []
+  },
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"Who won the Super Bowl in 2024?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": null,\n  \"driver2\": null,\n  \"constructor\": null,\n  \"circuit\": null,\n  \"race\": null,\n  \"year\": 2024,\n  \"years\": [\n   2024\n  ],\n  \"year_from\": null,\n  \"year_to\": null,\n  \"ambiguous\": []\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "What was the fastest qualifying lap at Suzuka in 2021?",
+  "intent": "out_of_scope",
+  "entities": {
+   "driver": null,
+   "driver2": null,
+   "constructor": null,
+   "circuit": 22,
+   "race": null,
+   "year": 2021,
+   "years": [
+    2021
+   ],
+   "year_from": null,
+   "year_to": null,
+   "ambiguous": []
+  },
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"What was the fastest qualifying lap at Suzuka in 2021?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": null,\n  \"driver2\": null,\n  \"constructor\": null,\n  \"circuit\": 22,\n  \"race\": null,\n  \"year\": 2021,\n  \"years\": [\n   2021\n  ],\n  \"year_from\": null,\n  \"year_to\": null,\n  \"ambiguous\": []\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "How many safety cars were there at the 2019 Australian Grand Prix?",
+  "intent": "out_of_scope",
+  "entities": {
+   "driver": null,
+   "driver2": null,
+   "constructor": null,
+   "circuit": null,
+   "race": {
+    "name": "Australian Grand Prix",
+    "year": 2019
+   },
+   "year": 2019,
+   "years": [
+    2019
+   ],
+   "year_from": null,
+   "year_to": null,
+   "ambiguous": []
+  },
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"How many safety cars were there at the 2019 Australian Grand Prix?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": null,\n  \"driver2\": null,\n  \"constructor\": null,\n  \"circuit\": null,\n  \"race\": {\n   \"name\": \"Australian Grand Prix\",\n   \"year\": 2019\n  },\n  \"year\": 2019,\n  \"years\": [\n   2019\n  ],\n  \"year_from\": null,\n  \"year_to\": null,\n  \"ambiguous\": []\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "Which Formula 1 driver earns the most money?",
+  "intent": "out_of_scope",
+  "entities": {
+   "driver": null,
+   "driver2": null,
+   "constructor": null,
+   "circuit": null,
+   "race": null,
+   "year": null,
+   "years": [],
+   "year_from": null,
+   "year_to": null,
+   "ambiguous": []
+  },
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"Which Formula 1 driver earns the most money?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": null,\n  \"driver2\": null,\n  \"constructor\": null,\n  \"circuit\": null,\n  \"race\": null,\n  \"year\": null,\n  \"years\": [],\n  \"year_from\": null,\n  \"year_to\": null,\n  \"ambiguous\": []\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "Translate good evening into Spanish.",
+  "intent": "out_of_scope",
+  "entities": {
+   "driver": null,
+   "driver2": null,
+   "constructor": null,
+   "circuit": null,
+   "race": null,
+   "year": null,
+   "years": [],
+   "year_from": null,
+   "year_to": null,
+   "ambiguous": []
+  },
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"Translate good evening into Spanish.\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": null,\n  \"driver2\": null,\n  \"constructor\": null,\n  \"circuit\": null,\n  \"race\": null,\n  \"year\": null,\n  \"years\": [],\n  \"year_from\": null,\n  \"year_to\": null,\n  \"ambiguous\": []\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ },
+ {
+  "question": "What are the latest Formula 1 standings?",
+  "intent": "out_of_scope",
+  "entities": {
+   "driver": null,
+   "driver2": null,
+   "constructor": null,
+   "circuit": null,
+   "race": null,
+   "year": null,
+   "years": [],
+   "year_from": null,
+   "year_to": null,
+   "ambiguous": []
+  },
+  "template": null,
+  "rows": [],
+  "scope": "",
+  "status": "out_of_scope",
+  "empty": true,
+  "prompt_context": "{\n \"question\": \"What are the latest Formula 1 standings?\",\n \"intent\": \"out_of_scope\",\n \"entities\": {\n  \"driver\": null,\n  \"driver2\": null,\n  \"constructor\": null,\n  \"circuit\": null,\n  \"race\": null,\n  \"year\": null,\n  \"years\": [],\n  \"year_from\": null,\n  \"year_to\": null,\n  \"ambiguous\": []\n },\n \"template\": null,\n \"rows\": [],\n \"scope\": \"\"\n}"
+ }
+]

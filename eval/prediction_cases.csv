@@ -1,0 +1,7 @@
+case,probability,predicted_podium,actual_finish,shap_up,shap_down,graph_facts_found
+Predict Max Verstappen at the 2023 Spanish Grand Prix,0.7866,True,1,grid_position|quali_position|drv_podium_rate_last10,con_dnf_rate_last10|drv_dnf_rate_last10|quali_q1_gap_pct,4
+Predict Max Verstappen at the 2023 Miami Grand Prix,0.2751,False,1,con_podium_rate_last10|drv_podium_rate_last10|stand_driver_rank_before,grid_position|quali_position|con_dnf_rate_last10,4
+Predict Charles Leclerc at the 2022 Spanish Grand Prix,0.7975,True,20,grid_position|quali_position|drv_podium_rate_last10,drv_dnf_rate_last10|quali_grid_penalty,4
+Predict Lando Norris at the 2024 Miami Grand Prix,0.3941,False,1,grid_position|drv_podium_rate_last10|con_podium_rate_last10,quali_position|drv_dnf_rate_last10|grid_front_row,4
+Predict Yuki Tsunoda at the 2023 Monaco Grand Prix,0.0283,False,15,ctx_driver_age|quali_q1_gap_pct|stand_con_points_before,con_podium_rate_last10|quali_position|drv_podium_rate_last10,4
+Predict Lance Stroll at the 2023 Hungarian Grand Prix,0.0465,False,10,con_podium_rate_last10|ctx_driver_age|ctx_driver_races_before,grid_position|quali_position|drv_podium_rate_last10,4

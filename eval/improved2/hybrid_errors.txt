@@ -1,0 +1,22 @@
+Final hybrid errors (72-row test set)
+
+1. Question: What is Vettel's career win count?
+   True label: driver_season_stats
+   Hybrid prediction: driver_circuit_record
+   Category: career total weak spot / entity fallback confusion
+
+2. Question: Count Prost's victories at Imola
+   True label: driver_circuit_record
+   Hybrid prediction: constructor_performance
+   Category: circuit/constructor entity fallback ambiguity
+   Note: Imola exists in lookup.json, so this is not a missing-alias issue.
+
+3. Question: Who lined up on the front row at the 2017 Singapore Grand Prix?
+   True label: qualifying_grid
+   Hybrid prediction: race_facts
+   Category: qualifying wording vs race facts / grid ambiguity
+
+4. Question: Did Kvyat remain with Red Bull or join another team after 2015?
+   True label: season_history
+   Hybrid prediction: head_to_head
+   Category: team-change wording vs weak comparison

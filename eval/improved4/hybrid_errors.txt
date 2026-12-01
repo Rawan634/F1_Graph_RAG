@@ -1,0 +1,27 @@
+Hybrid errors (improved4, 72-row test set)
+
+1. Question: Number of Grands Prix Webber entered at Silverstone
+   True label: driver_circuit_record
+   Hybrid prediction: race_facts
+
+2. Question: Count Prost's victories at Imola
+   True label: driver_circuit_record
+   Hybrid prediction: constructor_performance
+
+3. Question: Who lined up on the front row at the 2017 Singapore Grand Prix?
+   True label: qualifying_grid
+   Hybrid prediction: race_facts
+
+4. Question: Which team collected the most podiums in 2009?
+   True label: constructor_performance
+   Hybrid prediction: driver_season_stats
+
+5. Question: Did Kvyat remain with Red Bull or join another team after 2015?
+   True label: season_history
+   Hybrid prediction: head_to_head
+
+Refusal:
+
+1. Question: Who took the chequered flag at the 2010 Australian Grand Prix?
+   True label: race_facts
+   Hybrid prediction: rephrase

@@ -1,0 +1,42 @@
+Baseline (MIN_SCORE=0.45, MARGIN=0.04, 72 test rows)
+rule-based accuracy 0.681 (19 rephrase, 4 wrong)
+embedding accuracy 0.514 (33 rephrase, 2 wrong)
+
+=== rule-based: accuracy = 0.681
+                         precision    recall  f1-score   support
+
+    driver_season_stats       0.78      1.00      0.88         7
+  driver_circuit_record       0.86      0.86      0.86         7
+constructor_performance       0.62      0.71      0.67         7
+           head_to_head       1.00      0.29      0.44         7
+             race_facts       1.00      0.71      0.83         7
+        qualifying_grid       0.75      0.86      0.80         7
+              pit_stops       1.00      0.71      0.83         7
+         season_history       1.00      0.29      0.44         7
+      podium_prediction       1.00      0.71      0.83         7
+           out_of_scope       1.00      0.67      0.80         9
+               rephrase       0.00      0.00      0.00         0
+
+               accuracy                           0.68        72
+              macro avg       0.82      0.62      0.67        72
+           weighted avg       0.90      0.68      0.74        72
+
+
+=== embedding: accuracy = 0.514
+                         precision    recall  f1-score   support
+
+    driver_season_stats       0.50      0.29      0.36         7
+  driver_circuit_record       0.00      0.00      0.00         7
+constructor_performance       0.86      0.86      0.86         7
+           head_to_head       0.86      0.86      0.86         7
+             race_facts       1.00      0.43      0.60         7
+        qualifying_grid       1.00      0.57      0.73         7
+              pit_stops       1.00      1.00      1.00         7
+         season_history       0.71      0.71      0.71         7
+      podium_prediction       0.67      0.29      0.40         7
+           out_of_scope       1.00      0.22      0.36         9
+               rephrase       0.00      0.00      0.00         0
+
+               accuracy                           0.51        72
+              macro avg       0.69      0.47      0.53        72
+           weighted avg       0.77      0.51      0.58        72

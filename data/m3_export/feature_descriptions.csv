@@ -1,0 +1,21 @@
+,0,1
+grid_position,starting slot (pit lane = last slot + 1),the grid is fixed before the start
+grid_front_row,1 if grid slot 1 or 2,from the grid
+grid_pitlane_start,1 if starting from the pit lane (grid = 0),known at the start
+quali_position,qualifying position,qualifying ends before the race
+quali_q1_gap_pct,% slower than the fastest Q1 time of the race,qualifying ends before the race
+quali_grid_penalty,grid slot minus qualifying position (> 0 = moved back),both known before the start
+drv_podium_rate_last10,driver's podium share in his previous 10 races,.shift(1): earlier races only
+drv_avg_finish_last10,driver's average finishing place in his previous 10 races,.shift(1): earlier races only
+drv_dnf_rate_last10,share of the driver's previous 10 races not classified,.shift(1): earlier races only
+con_podium_rate_last10,team's podium share (per car) in its previous 10 races,.shift(1): earlier races only
+con_avg_finish_last10,team's average finishing place in its previous 10 races,.shift(1): earlier races only
+con_dnf_rate_last10,share of the team's cars not classified in its previous 10 races,.shift(1): earlier races only
+stand_driver_points_before,driver's championship points before this race,standings of the previous round
+stand_driver_rank_before,driver's championship position before this race,standings of the previous round
+stand_con_points_before,team's championship points before this race,standings of the previous round
+stand_con_rank_before,team's championship position before this race,standings of the previous round
+ctx_home_race,1 if the circuit is in the driver's home country (Decision 12),nationality and circuit are fixed
+ctx_field_size,number of starters in the race,known when the grid forms
+ctx_driver_age,driver's age on race day (years),date of birth and race date are fixed
+ctx_driver_races_before,number of earlier starts (experience),counts earlier races only

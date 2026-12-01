@@ -1,0 +1,15 @@
+streamlit
+neo4j
+pandas==2.3.3
+numpy
+scikit-learn==1.6.1
+xgboost==3.4.1
+shap==0.54.1
+lime
+joblib
+sentence-transformers
+python-dotenv
+rapidfuzz
+matplotlib
+seaborn
+groq

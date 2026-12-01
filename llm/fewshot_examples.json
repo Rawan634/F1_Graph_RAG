@@ -1,0 +1,14 @@
+[
+  {
+    "context": "{\n \"question\": \"How many wins did Fernando Alonso have in 2005?\",\n \"intent\": \"driver_season_stats\",\n \"entities\": {\n  \"driver\": \"Fernando Alonso\",\n  \"year\": 2005\n },\n \"template\": \"driver_totals\",\n \"rows\": [\n  {\n   \"driver\": \"Fernando Alonso\",\n   \"races\": 19,\n   \"points\": 133.0,\n   \"wins\": 7,\n   \"podiums\": 15,\n   \"points_finishes\": 16\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}",
+    "answer": "Fernando Alonso had 7 wins in 2005 across 19 races. This covers Grand Prix race results from 1950-2024 and excludes sprint races."
+  },
+  {
+    "context": "{\n \"question\": \"How many points did Ferrari score in 2008?\",\n \"intent\": \"constructor_performance\",\n \"entities\": {\n  \"constructor\": \"Ferrari\",\n  \"year\": 2008\n },\n \"template\": \"constructor_totals\",\n \"rows\": [\n  {\n   \"constructor\": \"Ferrari\",\n   \"races\": 18,\n   \"entries\": 36,\n   \"points\": 172.0,\n   \"wins\": 8,\n   \"podiums\": 19\n  }\n ],\n \"scope\": \"Grand Prix race results, 1950-2024. Sprint races are not included.\"\n}",
+    "answer": "Ferrari scored 172.0 points and won 8 races in 2008 across 18 races. This covers Grand Prix race results from 1950-2024 and excludes sprint races."
+  },
+  {
+    "context": "{\n \"question\": \"What was the fastest pit stop at the 2005 Monaco Grand Prix?\",\n \"intent\": \"pit_stops\",\n \"entities\": {\n  \"race\": {\n   \"name\": \"Monaco Grand Prix\",\n   \"year\": 2005\n  },\n  \"year\": 2005\n },\n \"template\": \"pit_fastest\",\n \"rows\": [],\n \"scope\": \"Pit-stop data exists only for 2011-2024. Only recorded stops are included.\"\n}",
+    "answer": "The knowledge graph does not contain enough information to answer that."
+  }
+]
