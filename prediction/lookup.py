@@ -52,4 +52,7 @@ def build_prefill(driver_id, race_id, message=""):
         if source["quali_position"] != "default":
             values["quali_grid_penalty"] = g - values["quali_position"]
             source["quali_grid_penalty"] = "derived"
+        else:
+            values["quali_position"], source["quali_position"] = g, "derived"
+            values["quali_grid_penalty"], source["quali_grid_penalty"] = 0.0, "derived"
     return values, source

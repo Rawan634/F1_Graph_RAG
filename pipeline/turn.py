@@ -1,12 +1,13 @@
-#"""One conversational turn:  message -> intent -> entities/cache -> clarify | refuse | predict | retrieve -> two LLM answers -> log.
+#One conversational turn:  message -> intent -> entities/cache -> clarify | refuse | predict | retrieve -> two LLM answers -> log.
 #All stages are injected through `deps`, so the function is testable without Neo4j, the models or Streamlit.
-#"""
+#
+import functools
 import re
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
-from session.state import merge_cache
+from session.state import SLOTS, merge_cache
 
 PRONOUN = re.compile(r"\b(he|she|him|his|her|they|their)\b", re.I)
 
@@ -25,6 +26,7 @@ ZERO_ANSWER = {"text": None, "model": "none", "prompt": None, "few_shot": None, 
                "input_tokens": 0, "output_tokens": 0, "error": None}
 
 
+@functools.lru_cache(maxsize=1)
 def real_deps():
     from entities.extract import extract_entities, INFO
     from intent.router import route
@@ -32,11 +34,13 @@ def real_deps():
     from retrieval.retrieve import retrieve
     from llm.answer import answer_question
     from llm.log import log_turn
+    from intent.rules import keyword_intent
     from prediction.lookup import find_race, build_prefill
     return SimpleNamespace(extract_entities=extract_entities, route=route,
                            classify=lambda m: classify_hybrid(m)["intent"], retrieve=retrieve,
                            answer_question=answer_question, log_turn=log_turn,
-                           find_race=find_race, build_prefill=build_prefill, info=INFO)
+                           find_race=find_race, build_prefill=build_prefill, info=INFO,
+                           keyword_intent=keyword_intent)
 
 
 def _norm(s):
@@ -65,6 +69,31 @@ def _slots(ent):
     out = {k: ent.get(k) for k in keys}
     out["years"] = list(ent.get("years") or [])
     out["ambiguous"] = []
+    return out
+
+
+def _names_something(ent):
+    return any(ent.get(k) for k in ("driver", "driver2", "constructor", "circuit", "race", "year", "year_from", "year_to")) \
+        or bool(ent.get("ambiguous"))
+
+
+def _cache_of(used):
+    c = {k: used.get(k) for k in SLOTS}
+    c["years"] = list(used.get("years") or [])
+    return c
+
+
+def _changed(old, new):
+    out = [k for k in ("driver", "driver2", "constructor", "circuit", "race", "year") if old.get(k) != new.get(k)]
+    if (old.get("year_from"), old.get("year_to")) != (new.get("year_from"), new.get("year_to")):
+        out.append("years")
+    return out
+
+
+def _round6(res):
+    """Floating-point noise (7.1000000000000005) is removed before the rows reach the language models."""
+    out = dict(res)
+    out["rows"] = [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in row.items()} for row in (res.get("rows") or [])]
     return out
 
 
@@ -102,27 +131,52 @@ def process_turn(message, S, models, few_shot=False, deps=None):
             ent = dict(pend["ent"])
             ent[pend["slot"]] = choice
             S.cache, S.last_changed = merge_cache(S.cache, {pend["slot"]: choice})
+            chosen = next(c["name"] for c in pend["candidates"] if c["id"] == choice)
             return _continue(pend["message"], pend["intent"], pend["how"], ent, pend["ambiguous"], S, models, few_shot, d,
-                             resolved_from=pend["text"])
+                             pend["message"], resolved_from=chosen)
         # otherwise the user moved on: treat the message as a new one
 
-    # 2. intent (follow-ups keep the cached intent)
     ent_raw = d.extract_entities(message)
-    intent, how = d.route(message, ent_raw, S.intent, d.classify)
+    aw, S.awaiting = S.awaiting, None
+
+    # 2. intent. A reply that names entities after "which year / which race?" completes the open question.
+    slot_fill = False
+    if aw and _names_something(ent_raw) and not d.keyword_intent(message):
+        intent, how, slot_fill = aw["intent"], "followup", True
+    else:
+        intent, how = d.route(message, ent_raw, S.intent, d.classify)
+        if how == "followup" and len(message.split()) > 4:       # a full sentence that merely contains "he": trust the classifier
+            alt = d.classify(message)
+            if alt and alt != intent:
+                intent, how = alt, "classified"
     if intent is None:
+        S.awaiting = aw
         return _reply(S, d, message, "rephrase", REPHRASE, how="rephrase")
-    if intent == "out_of_scope":                                   # refused: no retrieval, cache and intent untouched
+    if intent == "out_of_scope":                                   # refused: no retrieval, cache, intent and open questions untouched
+        S.awaiting = aw
         return _reply(S, d, message, "refuse", REFUSAL, intent=intent, how=how)
 
-    # 3. entities: a follow-up (or a pronoun) reuses the cache and replaces only what the message names
-    new_cache, changed = merge_cache(S.cache, ent_raw)
-    inherit = how == "followup" or bool(PRONOUN.search(message))
-    used = _slots(new_cache) if inherit else _slots(ent_raw)
+    # 3. entities. Follow-up: reuse the cache and replace only what the message names.
+    #    New question: only its own entities (a pronoun may supply the driver / team); the cache becomes these entities.
+    if how == "followup":
+        new_cache, changed = merge_cache(S.cache, ent_raw)
+        used = _slots(new_cache)
+    else:
+        used = _slots(ent_raw)
+        low = message.lower()
+        if used["driver"] is None and re.search(r"\b(he|him|his|she|her)\b", low):
+            used["driver"] = S.cache.get("driver")
+        if used["constructor"] is None and re.search(r"\b(they|their)\b", low):
+            used["constructor"] = S.cache.get("constructor")
+        new_cache = _cache_of(used)
+        changed = _changed(S.cache, new_cache)
     S.cache, S.last_changed = new_cache, changed
-    return _continue(message, intent, how, used, list(ent_raw.get("ambiguous") or []), S, models, few_shot, d)
+    q_llm = S.last_question if (slot_fill and S.last_question) else message
+    return _continue(message, intent, how, used, list(ent_raw.get("ambiguous") or []), S, models, few_shot, d, q_llm,
+                     slot_fill=slot_fill)
 
 
-def _continue(message, intent, how, used, ambiguous, S, models, few_shot, d, resolved_from=None):
+def _continue(message, intent, how, used, ambiguous, S, models, few_shot, d, q_llm, resolved_from=None, slot_fill=False):
     extra = {"resolved_from": resolved_from} if resolved_from else {}
 
     # 4. ambiguous name -> ask, never guess
@@ -148,16 +202,18 @@ def _continue(message, intent, how, used, ambiguous, S, models, few_shot, d, res
     if how != "followup":
         S.last_question = message
     if res.get("missing"):
+        S.awaiting = {"intent": intent}                            # the next reply that names entities completes this question
         return _reply(S, d, message, "clarify", _ask_text(res["missing"]), intent=intent, how=how, used=used,
                       retrieval=res, **extra)
     if res.get("empty"):                                           # say so; the LLM never fills the gap
         return _reply(S, d, message, "empty", NO_DATA, intent=intent, how=how, used=used, retrieval=res, **extra)
 
     # 6. two models answer from the SAME retrieved rows
-    prev = S.last_question if how == "followup" else None
+    prev = S.last_question if (how == "followup" and not slot_fill) else None
+    res_llm = _round6(res)
 
     def ask(model):
-        return d.answer_question(message, intent, used, res, model, few_shot=few_shot,
+        return d.answer_question(q_llm, intent, used, res_llm, model, few_shot=few_shot,
                                  prompt_version="v2", previous_question=prev, max_tokens=800)
 
     with ThreadPoolExecutor(max_workers=max(1, len(models))) as ex:
@@ -171,7 +227,7 @@ def _continue(message, intent, how, used, ambiguous, S, models, few_shot, d, res
 def _prediction(message, how, used, S, d, extra):
     driver, race = used.get("driver"), used.get("race") or {}
     if driver is None:
-        S.intent = "podium_prediction"
+        S.intent, S.awaiting = "podium_prediction", {"intent": "podium_prediction"}
         return _reply(S, d, message, "clarify", PREDICT_ASK, intent="podium_prediction", how=how, used=used, **extra)
     year = race.get("year") or used.get("year")
     found = d.find_race(race["name"], year) if (race.get("name") and year) else None
@@ -179,6 +235,7 @@ def _prediction(message, how, used, S, d, extra):
     values, source = d.build_prefill(driver, race_id, message)
     dname = d.info["drivers"][str(driver)]["name"]
     S.prefill_id += 1
+    S.last_prediction = None                                       # never show the previous driver's result under a new form
     S.prefill = {"driver_id": driver, "driver_name": dname, "race_name": race.get("name"), "race_year": year,
                  "race_id": race_id, "race_date": found["date"] if found else None, "values": values,
                  "source": source, "message": message, "found": bool(found)}

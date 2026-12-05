@@ -192,7 +192,7 @@ SCOPE.update({
     "pit_slowest": "Pit-stop data exists only for 2011-2024. Only recorded stops are included.",
     "pit_counts": "Pit-stop data exists only for 2011-2024. Only recorded stops are included.",
     "pit_avg": "Pit-stop data exists only for 2011-2024. Only drivers with at least one recorded stop are counted.",
-    "season_drivers_list": "Drivers with at least one Grand Prix result in that season (Grand Prix results only), most races first; at most 40 are listed.",
+    "season_drivers_list": "Drivers with a Grand Prix result in that season, most races first (Grand Prix results only).",
     "team_changes": "A driver's team in a season is the constructor with most race entries; teams are compared by id, so a renamed team counts as a change.",
 })
 

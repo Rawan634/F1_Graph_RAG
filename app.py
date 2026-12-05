@@ -1,4 +1,4 @@
-#"""Streamlit entry point.  Run from the project root:   streamlit run app.py"""
+#Streamlit entry point.  Run from the project root:   streamlit run app.py
 import streamlit as st
 
 st.set_page_config(page_title="F1 Graph-RAG assistant", page_icon="🏎️", layout="wide")
@@ -8,17 +8,18 @@ from session.state import SessionState, get_state   # noqa: E402
 
 
 @st.cache_resource(show_spinner="Loading the intent model and the podium model (first start takes a minute)…")
-def load_pipeline():
+def warm_up():
     from pipeline import turn
     turn.real_deps()                      # imports every stage once (embedding model, Neo4j driver, podium model)
-    return turn
+    return True
 
 
 S = get_state()
 if S.next_view:                           # set by the chat when a prediction is requested; must happen before the radio exists
     st.session_state["view"] = S.next_view
     S.next_view = None
-pipeline = load_pipeline()
+warm_up()
+from pipeline import turn as pipeline   # not cached on purpose: edits to pipeline/turn.py are picked up on the next rerun
 
 from ui import chat_view, components, prediction_view   # noqa: E402
 

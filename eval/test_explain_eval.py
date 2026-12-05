@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from eval.explain_eval import feature_fidelity, named_features
 from eval.make_report_sections import explanation_section
+from llm.answer import explain_prediction
 
 
 class ExplainEvalTests(unittest.TestCase):
@@ -30,6 +31,49 @@ class ExplainEvalTests(unittest.TestCase):
         self.assertEqual(result["top3_up_recall"], 0.33)
         self.assertEqual(result["top3_down_recall"], 0.33)
         self.assertEqual(result["named_not_top_count"], 2)
+
+
+class PredictionExplanationCallTests(unittest.TestCase):
+    def test_gpt_oss_gets_more_output_tokens_and_low_reasoning_effort(self):
+        response = {
+            "text": "Complete explanation.",
+            "latency": 1.0,
+            "input_tokens": 500,
+            "output_tokens": 300,
+            "error": None,
+        }
+        context = {
+            "prediction": {"probability": 0.5, "threshold": 0.476, "podium": True},
+            "shap_top": {"up": [], "down": []},
+            "global_findings": [],
+            "graph_facts": [],
+        }
+        with patch("llm.answer.call_llm", return_value=response) as call:
+            result = explain_prediction(context, "openai/gpt-oss-120b", prompt_version="v2")
+
+        self.assertEqual(result["text"], "Complete explanation.")
+        self.assertEqual(call.call_args.kwargs["max_tokens"], 1600)
+        self.assertEqual(call.call_args.kwargs["reasoning_effort"], "low")
+
+    def test_other_models_keep_the_requested_output_budget(self):
+        response = {
+            "text": "Complete explanation.",
+            "latency": 1.0,
+            "input_tokens": 500,
+            "output_tokens": 300,
+            "error": None,
+        }
+        context = {
+            "prediction": {"probability": 0.5, "threshold": 0.476, "podium": True},
+            "shap_top": {"up": [], "down": []},
+            "global_findings": [],
+            "graph_facts": [],
+        }
+        with patch("llm.answer.call_llm", return_value=response) as call:
+            explain_prediction(context, "allam-2-7b", max_tokens=800, prompt_version="v2")
+
+        self.assertEqual(call.call_args.kwargs["max_tokens"], 800)
+        self.assertIsNone(call.call_args.kwargs["reasoning_effort"])
 
 
 class ExplanationReportTests(unittest.TestCase):

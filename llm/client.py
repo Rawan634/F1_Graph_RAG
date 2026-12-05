@@ -17,8 +17,10 @@ def call_llm(model, system, user, temperature=0.0, max_tokens=400, retries=1, re
     for attempt in range(retries + 1):
         t0 = time.perf_counter()
         try:
-            kwargs = dict(model=model, temperature=temperature, max_tokens=max_tokens,
+            kwargs = dict(model=model, temperature=temperature,
                           messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+            token_limit = "max_completion_tokens" if model.startswith("openai/gpt-oss") else "max_tokens"
+            kwargs[token_limit] = max_tokens
             if reasoning_effort and model.startswith("openai/gpt-oss"):
                 kwargs["reasoning_effort"] = reasoning_effort
             try:

@@ -24,12 +24,15 @@ def _entities(ent):
         return entity_names(ent)
     return {k: v for k, v in ent.items() if v}       # already names (as stored in llm_contexts.json)
 
-def build_context_v2(question, intent, ent, res, previous_question=None, max_rows=10):
+def build_context_v2(question, intent, ent, res, previous_question=None, max_rows=40):
     ctx = {"question": question}
     if previous_question:
         ctx["previous_question"] = previous_question
+    rows = res.get("rows") or []
     ctx.update({"intent": intent, "entities": _entities(ent), "template": res.get("template"),
-                "rows": (res.get("rows") or [])[:max_rows], "scope": res.get("scope", "")})
+                "rows": rows[:max_rows], "scope": res.get("scope", "")})
+    if len(rows) > max_rows:                              # never let a cut-off list look complete
+        ctx["note"] = f"Only the first {max_rows} of {len(rows)} rows are shown."
     return json.dumps(ctx, ensure_ascii=False, default=str, indent=1)
 
 def load_fewshot_v2(path="llm/fewshot_examples_v2.json"):

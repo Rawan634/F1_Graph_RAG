@@ -5,6 +5,12 @@ def fallback_from_rows(res, max_rows=5):
     rows = res.get("rows") or []
     if not rows:
         return "The knowledge graph has no data for that question."
+    if res.get("template") == "season_drivers_list":
+        drivers = [str(row["driver"]).strip() for row in rows if row.get("driver")]
+        out = f"{len(drivers)} drivers with a Grand Prix result: " + ", ".join(drivers) + "."
+        if res.get("scope"):
+            out += f" Scope: {res['scope']}"
+        return out
     lines = ["; ".join(f"{k.replace('_', ' ')}: {_fmt(v)}" for k, v in r.items() if v is not None) for r in rows[:max_rows]]
     out = "From the knowledge graph:\n- " + "\n- ".join(lines)
     if len(rows) > max_rows:
@@ -12,6 +18,16 @@ def fallback_from_rows(res, max_rows=5):
     if res.get("scope"):
         out += f"\nScope: {res['scope']}"
     return out
+
+
+def has_complete_season_driver_list(text, res):
+    if res.get("template") != "season_drivers_list":
+        return True
+    rows = res.get("rows") or []
+    drivers = [str(row.get("driver") or "").strip() for row in rows]
+    answer = text.casefold()
+    return bool(drivers) and all(driver and driver.casefold() in answer for driver in drivers)
+
 
 def fallback_explanation(ctx):
     prediction = ctx["prediction"]

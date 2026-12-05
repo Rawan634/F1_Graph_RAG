@@ -98,6 +98,7 @@ class SessionState:
     last_template: str = None
     last_changed: list = field(default_factory=list)       # slots the last message replaced
     pending: dict = None                                    # an open "which driver?" question
+    awaiting: dict = None                                   # an open missing-slot question
     history: list = field(default_factory=list)
     prefill: dict = None                                    # prediction view pre-fill from the chat
     prefill_id: int = 0

@@ -39,6 +39,8 @@ def answer_column(a):
     if a.get("error"):
         st.error("API connection error")            # the only error text shown; the facts follow below
     st.write(a["text"])
+    if a.get("answer_source") == "knowledge_graph":
+        st.caption("Complete list composed from the retrieved knowledge-graph rows.")
     st.caption(f"{a.get('latency', 0):.1f}s · {a.get('input_tokens', 0)} in / {a.get('output_tokens', 0)} out tokens")
 
 
