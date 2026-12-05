@@ -43,9 +43,9 @@ ITEMS = [
  ("normal", ["How many drivers reached Q3 at the 2023 Spanish Grand Prix?"], "answer", "qualifying_grid", E(race=("Spanish Grand Prix", 2023))),
  ("normal", ["What was the fastest pit stop at the 2023 Qatar Grand Prix?"], "answer", "pit_stops", E(race=("Qatar Grand Prix", 2023))),
  ("normal", ["How many pit stops did Lewis Hamilton make at the 2021 British Grand Prix?"], "answer", "pit_stops", E(driver="Lewis Hamilton", race=("British Grand Prix", 2021))),
- ("normal", ["Which drivers changed teams between 2020 and 2021?"], "answer", "season_history", E(year_from=2020, year_to=2021)),
- ("normal", ["Who scored the most points in the 2017 season?"], "answer", "season_history", E(year=2017)),
- ("normal", ["How many different drivers raced in the 2015 season?"], "answer", "season_history", E(year=2015)),
+ ("normal", ["Which drivers changed teams between 2020 and 2021?"], "answer", "driver_transfers", E(year_from=2020, year_to=2021)),
+ ("normal", ["Who scored the most points in the 2017 season?"], "answer", "season_standings", E(year=2017)),
+ ("normal", ["How many different drivers raced in the 2015 season?"], "answer", "season_standings", E(year=2015)),
  # ambiguous names -> the assistant must ask
  ("ambiguous", ["How many wins did Schumacher have in 2002?"], "clarify", "driver_season_stats", None),
  ("ambiguous", ["What is Verstappen's record at Spa?"], "clarify", "driver_circuit_record", None),

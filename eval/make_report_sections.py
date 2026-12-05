@@ -1,6 +1,6 @@
 # Usage: python -m eval.make_report_sections
 # Reads saved answer metrics and, when available, v2 explanation evaluation results.
-# Writes eval/member3_report.md. This script does not call any language-model API.
+# Writes eval/Final_report_metrics.md. This script does not call any language-model API.
 
 import csv
 from pathlib import Path
@@ -8,7 +8,7 @@ from pathlib import Path
 BASE_PATH = Path("eval/llm_metrics_baseline.csv")
 IMP_PATH = Path("eval/llm_metrics_improved.csv")
 EXP_PATH = Path("eval/explain_scored_v2.csv")
-OUT_PATH = Path("eval/member3_report.md")
+OUT_PATH = Path("eval/Final_report_metrics.md")
 
 
 def load_csv(path):
@@ -96,7 +96,7 @@ def main():
         raise ValueError("Baseline and improved metrics must contain the same model/style pairs")
 
     lines = [
-        "# Member 3 Report Sections: LLM Layer, Evaluation & Before-and-After Improvement\n",
+        "# Final Report Sections: LLM Layer, Evaluation & Before-and-After Improvement\n",
         "## 1. LLM comparison: zero-shot and few-shot (improved prompt v2)\n",
         "| Model | Prompt style | Answer correctness | Faithfulness | Misattribution rate | Truncated rate | OOS refusal | Mean latency (s) | Mean input/output tokens |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",

@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 INTENTS = ["driver_season_stats", "driver_circuit_record", "constructor_performance",
            "head_to_head", "race_facts", "qualifying_grid", "pit_stops",
-           "season_history", "podium_prediction", "out_of_scope"]
+           "driver_transfers", "season_standings", "podium_prediction", "out_of_scope"]
 
 def load_examples():
     text = (ROOT / "intents.md").read_text(encoding="utf-8")

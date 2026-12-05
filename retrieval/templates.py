@@ -147,23 +147,23 @@ RETURN r.name AS race, count(d) AS drivers_with_stops, avg(stops) AS avg_stops_p
 LIMIT 5""", RACE_REQ),
 
  # ---------- season and history ----------
- "season_leader": T("season_history", """
+ "season_leader": T("season_standings", """
 MATCH (r:Race {year: $year})<-[:FOR_RACE]-(res:Result)-[:BY_DRIVER]->(d:Driver)
 WITH d, sum(res.points) AS points, sum(CASE WHEN res.positionOrder = 1 THEN 1 ELSE 0 END) AS wins
 RETURN d.forename + ' ' + d.surname AS driver, points, wins
 ORDER BY points DESC, wins DESC, driver LIMIT 3""", ["year"]),
 
- "drivers_in_season": T("season_history", """
+ "drivers_in_season": T("season_standings", """
 MATCH (r:Race {year: $year})<-[:FOR_RACE]-(res:Result)-[:BY_DRIVER]->(d:Driver)
 RETURN $year AS year, count(DISTINCT d) AS drivers""", ["year"], empty_if_zero="drivers"),
 
- "season_drivers_list": T("season_history", """
+ "season_drivers_list": T("season_standings", """
 MATCH (r:Race {year: $year})<-[:FOR_RACE]-(res:Result)-[:BY_DRIVER]->(d:Driver)
 WITH d, count(DISTINCT r) AS races
 RETURN d.forename + ' ' + d.surname AS driver, races
 ORDER BY races DESC, driver LIMIT 40""", ["year"]),
 
- "team_changes": T("season_history", """
+ "team_changes": T("driver_transfers", """
 MATCH (r:Race)<-[:FOR_RACE]-(res:Result)-[:BY_DRIVER]->(d:Driver),
       (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)
 WHERE r.year IN [$yearA, $yearB] AND ($driverId IS NULL OR d.driverId = $driverId)

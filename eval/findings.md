@@ -10,12 +10,12 @@
 | query | Pit-stop answers lacked the constructor | fixed with a Result-based constructor match |
 | empty result | Gasly/Albon 2019: they were not teammates in a shared race | correct empty result |
 
-## Section 2 template coverage tally
+## Section 2 intent and template coverage
 
-- Question types/intents: **10 total** - 8 graph-retrieval intents, 1 podium-prediction intent, and 1 out-of-scope intent.
+- Question types/intents: **11 total** - 9 graph-retrieval intents, 1 podium-prediction intent, and 1 out-of-scope intent. The former `season_history` intent is split into `driver_transfers` and `season_standings`.
 - Parameterized subtemplates: **21 in `TEMPLATES`**, plus separate graph subqueries for graphical results.
-- Multi-hop types: **at least 8** - driver totals/career and circuit, constructor, head-to-head, race facts, qualifying, pit stops, and season history can traverse two or more relationships.
-- Multi-entity types: **3** - `head_to_head` compares two drivers (optionally within a constructor); `driver_circuit_record` uses a driver and circuit; `team_changes` compares two seasons (optionally for one driver).
-- New relative to the five Milestone 2 verification queries: **16 additional templates**; the five adapted templates are `driver_totals`, `driver_circuit_record`, `constructor_reliability`, `head_to_head`, and `team_changes`. Additional templates include `season_drivers_list`.
+- Multi-hop types: **at least 8** - driver totals/career and circuit, constructor, head-to-head, race facts, qualifying, pit stops, transfers, and season-result templates can traverse two or more relationships.
+- Multi-entity types: **4** - `head_to_head` compares two drivers; `driver_circuit_record` uses a driver and circuit; `driver_transfers` compares two seasons; and `podium_prediction` uses a driver and race.
+- Six new intent classes relative to the five Milestone 2 verification queries: `race_facts`, `qualifying_grid`, `pit_stops`, `season_standings`, `podium_prediction`, and `out_of_scope`. The five adapted families are `driver_season_stats`, `driver_circuit_record`, `constructor_performance`, `head_to_head`, and `driver_transfers`.
 
-The rule-based, embedding, and deployed hybrid classifier comparison, including accuracy scores and confusion matrices, is documented in [the stage 1 error analysis](../docs/ERROR_ANALYSIS.md#classifier-comparison-72-labelled-questions).
+The 73-question rule-based, embedding, and deployed hybrid classifier comparison, including accuracy scores and confusion matrices, is documented in [the stage 1 error analysis](../docs/ERROR_ANALYSIS.md#classifier-comparison-73-labelled-questions).

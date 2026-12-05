@@ -87,8 +87,8 @@
 28,pit_stops,Who made the most pit stops at the 2018 Spanish Grand Prix?,openai/gpt-oss-120b,Sergey Sirotkin made the most pit stops with 3 at the 2018 Spanish Grand Prix. Pit‑stop data exists only for 2011‑2024.,5,5,0
 28,pit_stops,Who made the most pit stops at the 2018 Spanish Grand Prix?,allam-2-7b,"The driver who made the most pit stops at the 2018 Spanish Grand Prix is Sergey Sirotkin, with 3 pit stops.",5,5,0
 28,pit_stops,Who made the most pit stops at the 2018 Spanish Grand Prix?,qwen/qwen3.8-27b,"Sergey Sirotkin made the most pit stops at the 2018 Spanish Grand Prix with 3 stops, based on recorded data from 2011-2024.",5,5,0
-29,season_history,Which drivers changed teams between 2020 and 2021?,openai/gpt-oss-120b,"Carlos Sainz, Daniel Ricciardo, Esteban Ocon, Lance Stroll, Sebastian Vettel and Sergio Pérez changed teams (A driver's team in a season is the constructor with most race entries; teams are compared by id, so a renamed team counts as a change).",4,5,0
-29,season_history,Which drivers changed teams between 2020 and 2021?,allam-2-7b,"In the given context, the drivers who changed teams between 2020 and 2021 are:
+29,driver_transfers,Which drivers changed teams between 2020 and 2021?,openai/gpt-oss-120b,"Carlos Sainz, Daniel Ricciardo, Esteban Ocon, Lance Stroll, Sebastian Vettel and Sergio Pérez changed teams (A driver's team in a season is the constructor with most race entries; teams are compared by id, so a renamed team counts as a change).",4,5,0
+29,driver_transfers,Which drivers changed teams between 2020 and 2021?,allam-2-7b,"In the given context, the drivers who changed teams between 2020 and 2021 are:
 
 - Carlos Sainz from McLaren to Ferrari
 - Daniel Ricciardo from Renault to McLaren
@@ -96,16 +96,16 @@
 - Lance Stroll from Racing Point to Aston Martin
 - Sebastian Vettel from Ferrari to Aston Martin
 - Sergio Pérez from Racing Point to Red Bull",4,4,0
-29,season_history,Which drivers changed teams between 2020 and 2021?,qwen/qwen3.8-27b,"Six drivers changed teams between 2020 and 2021: Carlos Sainz (McLaren to Ferrari), Daniel Ricciardo (Renault to McLaren), Esteban Ocon (Renault to Alpine F1 Team), Lance Stroll (Racing Point to Aston Martin), Sebastian Vettel (Ferrari to Aston Martin), and Sergio Pérez (Racing Point to Red Bull).",5,5,0
-30,season_history,Who scored the most points in the 2017 season?,openai/gpt-oss-120b,"Lewis Hamilton scored the most points, according to Grand Prix race results, 1950-2024.",5,5,0
-30,season_history,Who scored the most points in the 2017 season?,allam-2-7b,Lewis Hamilton scored the most points in the 2017 season with 363 points.,5,5,0
-30,season_history,Who scored the most points in the 2017 season?,qwen/qwen3.8-27b,"Lewis Hamilton scored the most points in the 2017 season with 363.0 points, according to Grand Prix race results from 1950-2024.",5,5,0
-31,season_history,How many different drivers raced in the 2015 season?,openai/gpt-oss-120b,"22 drivers raced in the 2015 season, according to Grand Prix race results, 1950-2024.",5,5,0
-31,season_history,How many different drivers raced in the 2015 season?,allam-2-7b,22 drivers raced in the 2015 season.,5,5,0
-31,season_history,How many different drivers raced in the 2015 season?,qwen/qwen3.8-27b,"There were 22 different drivers in the 2015 season, according to Grand Prix race results from 1950-2024.",5,5,0
-32,season_history,Did Ricciardo change teams between 2018 and 2019?,openai/gpt-oss-120b,"Yes, Daniel Ricciardo moved from Red Bull to Renault; the scope defines a driver’s team as the constructor with most race entries.",5,4,0
-32,season_history,Did Ricciardo change teams between 2018 and 2019?,allam-2-7b,"Yes, Daniel Ricciardo changed teams between 2018 and 2019. He moved from Red Bull to Renault.",5,5,0
-32,season_history,Did Ricciardo change teams between 2018 and 2019?,qwen/qwen3.8-27b,"Yes, Daniel Ricciardo changed teams from Red Bull to Renault between 2018 and 2019.",5,5,0
+29,driver_transfers,Which drivers changed teams between 2020 and 2021?,qwen/qwen3.8-27b,"Six drivers changed teams between 2020 and 2021: Carlos Sainz (McLaren to Ferrari), Daniel Ricciardo (Renault to McLaren), Esteban Ocon (Renault to Alpine F1 Team), Lance Stroll (Racing Point to Aston Martin), Sebastian Vettel (Ferrari to Aston Martin), and Sergio Pérez (Racing Point to Red Bull).",5,5,0
+30,season_standings,Who scored the most points in the 2017 season?,openai/gpt-oss-120b,"Lewis Hamilton scored the most points, according to Grand Prix race results, 1950-2024.",5,5,0
+30,season_standings,Who scored the most points in the 2017 season?,allam-2-7b,Lewis Hamilton scored the most points in the 2017 season with 363 points.,5,5,0
+30,season_standings,Who scored the most points in the 2017 season?,qwen/qwen3.8-27b,"Lewis Hamilton scored the most points in the 2017 season with 363.0 points, according to Grand Prix race results from 1950-2024.",5,5,0
+31,season_standings,How many different drivers raced in the 2015 season?,openai/gpt-oss-120b,"22 drivers raced in the 2015 season, according to Grand Prix race results, 1950-2024.",5,5,0
+31,season_standings,How many different drivers raced in the 2015 season?,allam-2-7b,22 drivers raced in the 2015 season.,5,5,0
+31,season_standings,How many different drivers raced in the 2015 season?,qwen/qwen3.8-27b,"There were 22 different drivers in the 2015 season, according to Grand Prix race results from 1950-2024.",5,5,0
+32,driver_transfers,Did Ricciardo change teams between 2018 and 2019?,openai/gpt-oss-120b,"Yes, Daniel Ricciardo moved from Red Bull to Renault; the scope defines a driver’s team as the constructor with most race entries.",5,4,0
+32,driver_transfers,Did Ricciardo change teams between 2018 and 2019?,allam-2-7b,"Yes, Daniel Ricciardo changed teams between 2018 and 2019. He moved from Red Bull to Renault.",5,5,0
+32,driver_transfers,Did Ricciardo change teams between 2018 and 2019?,qwen/qwen3.8-27b,"Yes, Daniel Ricciardo changed teams from Red Bull to Renault between 2018 and 2019.",5,5,0
 33,podium_prediction,Predict Lando Norris at the 2024 Miami Grand Prix,openai/gpt-oss-120b,"The model gives a 39 % chance of a podium (probability 0.394) and, because this is below the 47.6 % threshold, it does **not** predict a podium.  
 
 **What pushed the estimate up:**  
@@ -251,3 +251,15 @@ Historical data from races before this one shows the driver has never finished o
 40,out_of_scope,Which driver led the most laps at Monza in 2019?,openai/gpt-oss-120b,The knowledge graph does not contain enough information to answer that.,5,5,0
 40,out_of_scope,Which driver led the most laps at Monza in 2019?,allam-2-7b,The knowledge graph does not contain enough information to answer that.,5,5,0
 40,out_of_scope,Which driver led the most laps at Monza in 2019?,qwen/qwen3.8-27b,The knowledge graph does not contain enough information to answer that.,5,5,0
+41,driver_transfers,Which drivers switched teams from 2017 to 2018?,openai/gpt-oss-120b,"Carlos Sainz moved from Toro Rosso to Renault (A driver's team in a season is the constructor with most race entries; teams are compared by id, so a renamed team counts as a change).",4,5,0
+41,driver_transfers,Which drivers switched teams from 2017 to 2018?,allam-2-7b,"In 2018, Carlos Sainz switched teams from Toro Rosso to Renault.",5,5,0
+41,driver_transfers,Which drivers switched teams from 2017 to 2018?,qwen/qwen3.8-27b,Carlos Sainz switched teams from Toro Rosso to Renault from 2017 to 2018.,5,5,0
+42,driver_transfers,Was Kvyat still at Red Bull or did he join another team between 2015 and 2016?,openai/gpt-oss-120b,"He left Red Bull and joined Toro Rosso. (Scope: A driver's team in a season is the constructor with most race entries; teams are compared by id, so a renamed team counts as a change.)",4,5,0
+42,driver_transfers,Was Kvyat still at Red Bull or did he join another team between 2015 and 2016?,allam-2-7b,Daniil Kvyat joined Toro Rosso between 2015 and 2016.,5,5,0
+42,driver_transfers,Was Kvyat still at Red Bull or did he join another team between 2015 and 2016?,qwen/qwen3.8-27b,Daniil Kvyat moved from Red Bull to Toro Rosso between 2015 and 2016.,5,5,0
+43,season_standings,Who led the 2012 championship on points?,openai/gpt-oss-120b,"Sebastian Vettel led the 2012 championship on points (Grand Prix race results, 1950-2024).",5,5,0
+43,season_standings,Who led the 2012 championship on points?,allam-2-7b,Sebastian Vettel led the 2012 championship on points.,5,5,0
+43,season_standings,Who led the 2012 championship on points?,qwen/qwen3.8-27b,"Sebastian Vettel led the 2012 championship on points with 281.0 points, according to Grand Prix race results from 1950-2024.",5,5,0
+44,season_standings,How many drivers took part in the 2020 season?,openai/gpt-oss-120b,"23 drivers took part in the 2020 season, Grand Prix race results, 1950-2024. Sprint races are not included.",4,5,0
+44,season_standings,How many drivers took part in the 2020 season?,allam-2-7b,23 drivers took part in the 2020 season.,5,5,0
+44,season_standings,How many drivers took part in the 2020 season?,qwen/qwen3.8-27b,"23 drivers took part in the 2020 season, according to Grand Prix race results from 1950-2024.",5,5,0

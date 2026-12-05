@@ -1,6 +1,6 @@
 # Intents
 
-The assistant supports 10 intents. 8 are answered by parameterised Cypher templates on the unchanged Milestone 2 graph. 1 routes to the podium-prediction path, and 1 is the out-of-scope refusal.
+The assistant supports 11 intents. 9 are answered by parameterised Cypher templates on the unchanged Milestone 2 graph. 1 routes to the podium-prediction path, and 1 is the out-of-scope refusal.
 
 ## Intent table
 
@@ -53,26 +53,33 @@ The assistant supports 10 intents. 8 are answered by parameterised Cypher templa
    - Multi-entity: no
    - M2 reuse: new
 
-8. **`season_history`**
+8. **`driver_transfers`**
    - Milestone row: Season and history
-   - Entities needed: season or two seasons, optional driver
+    - Entities needed: two seasons, optional driver
    - Hops: 2
    - Multi-entity: yes
    - M2 reuse: partly (Q5)
 
-9. **`podium_prediction`**
+9. **`season_standings`**
+    - Milestone row: Season and history
+    - Entities needed: one season
+    - Hops: 2
+    - Multi-entity: no
+    - M2 reuse: new
+
+10. **`podium_prediction`**
    - Milestone row: Podium prediction
    - Entities needed: driver, race, optional pre-race features
    - Hops: n/a
    - Multi-entity: yes
    - M2 reuse: new
 
-10. **`out_of_scope`**
+11. **`out_of_scope`**
     - Milestone row: Out of scope
     - Entities needed: none
     - Hops: n/a
     - Multi-entity: n/a
-    - M2 reuse: n/a
+    - M2 reuse: new
 
 ## Example questions (4 different questions per intent)
 
@@ -118,19 +125,25 @@ The assistant supports 10 intents. 8 are answered by parameterised Cypher templa
 3. What was the average number of stops per driver at the 2019 Italian Grand Prix?
 4. Who made the most pit stops at the 2018 Spanish Grand Prix?
 
-### 8. season_history
+### 8. driver_transfers
 1. Which drivers changed teams between 2020 and 2021?
-2. Who scored the most points in the 2017 season?
-3. How many different drivers raced in the 2015 season?
-4. Did Ricciardo change teams between 2018 and 2019?
+2. Did Ricciardo change teams between 2018 and 2019?
+3. Which drivers switched teams from 2017 to 2018?
+4. Was Kvyat still at Red Bull or did he join another team between 2015 and 2016?
 
-### 9. podium_prediction
+### 9. season_standings
+1. Who scored the most points in the 2017 season?
+2. How many different drivers raced in the 2015 season?
+3. Who led the 2012 championship on points?
+4. How many drivers took part in the 2020 season?
+
+### 10. podium_prediction
 1. Predict Norris at the 2024 Miami Grand Prix.
 2. Will Verstappen finish on the podium if he starts 5th at Spa?
 3. What are Leclerc's podium chances at Monza if he qualifies on pole?
 4. Predict Hamilton at Silverstone, qualified P3 for Mercedes.
 
-### 10. out_of_scope
+### 11. out_of_scope
 1. What is the weather in Cairo today? (not Formula 1)
 2. Who won the 2022 FIFA World Cup? (not Formula 1)
 3. Which tyre compound did Norris use at Monaco in 2022? (F1, but not in the graph)
@@ -138,9 +151,9 @@ The assistant supports 10 intents. 8 are answered by parameterised Cypher templa
 
 ## Template coverage
 
-- **At least 3 types cross 2+ hops:** 1, 2, 3, 4, 5, 6, 7 and 8 all traverse Result to Race, and 2 and 5 also reach Circuit.
-- **At least 2 types take more than one entity:** `driver_circuit_record` (driver + circuit), `head_to_head` (two drivers + constructor), `season_history` (two seasons).
-- **At least 6 new templates relative to the 5 M2 queries:** career podiums, average finish at a circuit per driver, races held at a circuit, circuit location, race winner and podium, pole positions, grid gains, Q3 appearances, fastest pit stop, average and most stops, drivers per season, championship points leader.
+- **At least 3 intents cross 2+ hops:** `driver_season_stats`, `driver_circuit_record`, `constructor_performance`, `head_to_head`, `qualifying_grid`, `pit_stops`, `driver_transfers` and `season_standings` each have templates that traverse at least two relationships. Some subtemplates, such as circuit location, use shorter paths.
+- **At least 2 intents require multiple entities:** `driver_circuit_record` (driver + circuit), `head_to_head` (two drivers, optionally constructor), `driver_transfers` (two seasons, optionally driver), and `podium_prediction` (driver + race).
+- **Six intents are new relative to the five Milestone 2 verification queries:** `race_facts`, `qualifying_grid`, `pit_stops`, `season_standings`, `podium_prediction`, and `out_of_scope`. The five adapted question families are `driver_season_stats`, `driver_circuit_record`, `constructor_performance`, `head_to_head`, and `driver_transfers`.
 
 ## Session cache slots
 

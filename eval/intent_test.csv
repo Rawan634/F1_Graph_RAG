@@ -41,12 +41,12 @@ question,label
 "On average, how many times did drivers come in to pit at the 2022 Singapore Grand Prix?",pit_stops
 "Who pitted the most at the 2016 Brazilian Grand Prix?",pit_stops
 "Slowest pit stop at the 2018 Azerbaijan Grand Prix?",pit_stops
-"Which drivers switched constructors between 2017 and 2018?",season_history
-"Who won the 2013 drivers' championship?",season_history
-"Number of distinct drivers who started a race in 2010",season_history
-"Did Sainz move to a different team between 2020 and 2021?",season_history
-"How many drivers changed team from 2022 to 2023?",season_history
-"Who finished the 2019 season with the most points?",season_history
+"Which drivers switched constructors between 2017 and 2018?",driver_transfers
+"Who won the 2013 drivers' championship?",season_standings
+"Number of distinct drivers who started a race in 2010",season_standings
+"Did Sainz move to a different team between 2020 and 2021?",driver_transfers
+"How many drivers changed team from 2022 to 2023?",driver_transfers
+"Who finished the 2019 season with the most points?",season_standings
 "Will Alonso get a podium at Imola if he starts P6?",podium_prediction
 "Estimate how likely Albon is to finish top 3 at the 2024 Japanese Grand Prix from 8th on the grid",podium_prediction
 "Give me a podium prediction for Piastri at Zandvoort",podium_prediction
@@ -68,6 +68,7 @@ question,label
 "Which driver began the 2016 British Grand Prix from pole?",qualifying_grid
 "How much time did Verstappen lose in the pits at the 2020 Eifel Grand Prix?",pit_stops
 "In what location did the 2008 Singapore Grand Prix take place?",race_facts
-"Did Kvyat remain with Red Bull or join another team after 2015?",season_history
+"Did Kvyat remain with Red Bull or join another team after 2015?",driver_transfers
 "Predict whether Leclerc reaches the podium at Spa with a P4 start",podium_prediction
 "What is the weather forecast for the Miami Grand Prix this weekend?",out_of_scope
+"How many distinct drivers recorded a Grand Prix result during 2014?",season_standings

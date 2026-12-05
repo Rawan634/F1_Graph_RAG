@@ -64,8 +64,9 @@ def select_template(intent, message, ent):
         if _has(t, r"slowest"):                     return "pit_slowest"
         if _has(t, r"average|per driver"):          return "pit_avg"
         return "pit_counts"
-    if intent == "season_history":
-        if _has(t, r"chang|switch|mov|join|remain|team"):  return "team_changes"
+    if intent == "driver_transfers":
+        return "team_changes"
+    if intent == "season_standings":
         if _has(t, r"most points|leader|champion"):        return "season_leader"
         if _has(t, r"\bwho\b|\bwhich\b|\blist\b|\bnames?\b|\ball drivers\b"): return "season_drivers_list"
         return "drivers_in_season"

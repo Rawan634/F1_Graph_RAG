@@ -73,7 +73,9 @@ def validate(values, not_available=()):
         clean[f] = x
     g, fr, pit = clean.get("grid_position"), clean.get("grid_front_row"), clean.get("grid_pitlane_start")
     if g is not None and fr is not None and "grid_front_row" not in errors and (fr == 1) != (g <= 2):
-        errors["grid_front_row"] = "Front-row start must be 1 exactly when the grid position is 1 or 2."
+        errors["grid_front_row"] = (
+            "Front-row start: choose Yes for grid positions 1 or 2, and No for positions 3 or higher."
+        )
     q = clean.get("quali_position")
     pen = clean.get("quali_grid_penalty")
     if g is not None and q is not None and pen is not None and abs((g - q) - pen) > 0.5:

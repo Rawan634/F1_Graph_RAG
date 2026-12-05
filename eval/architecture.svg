@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="650" viewBox="0 0 1440 650" role="img" aria-labelledby="title desc">
+  <title id="title">F1 Graph-RAG and podium prediction architecture</title>
+  <desc id="desc">The question-answering and podium-prediction paths share one unchanged Neo4j knowledge graph.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 12; }
+      .graph { fill: #e0f2fe; stroke: #0369a1; stroke-width: 3; rx: 18; }
+      .qa { fill: #eff6ff; stroke: #2563eb; }
+      .pred { fill: #f0fdf4; stroke: #16a34a; }
+      .txt { font: 17px Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .small { font: 14px Arial, sans-serif; fill: #334155; text-anchor: middle; }
+      .edge { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .title { font: bold 22px Arial, sans-serif; fill: #0f172a; }
+    </style>
+  </defs>
+  <rect width="1440" height="650" fill="#ffffff"/>
+  <text x="35" y="38" class="title">F1 Graph-RAG Assistant — shared Milestone 2 Neo4j graph</text>
+
+  <text x="40" y="83" class="small" text-anchor="start">Q&amp;A path</text>
+  <rect x="30" y="100" width="155" height="90" class="box qa"/>
+  <text x="107" y="137" class="txt"><tspan x="107">Question</tspan><tspan x="107" dy="23">from user</tspan></text>
+  <rect x="225" y="100" width="205" height="90" class="box qa"/>
+  <text x="327" y="130" class="txt"><tspan x="327">Preprocessing</tspan><tspan x="327" dy="22">entities, intent,</tspan><tspan x="327" dy="22">session follow-up</tspan></text>
+  <rect x="470" y="100" width="205" height="90" class="box qa"/>
+  <text x="572" y="130" class="txt"><tspan x="572">Parameterized</tspan><tspan x="572" dy="22">Cypher template</tspan><tspan x="572" dy="22">selection</tspan></text>
+  <rect x="770" y="100" width="190" height="90" class="box qa"/>
+  <text x="865" y="130" class="txt"><tspan x="865">Rows + scope</tspan><tspan x="865" dy="22">from the graph</tspan><tspan x="865" dy="22">query</tspan></text>
+  <rect x="1015" y="100" width="195" height="90" class="box qa"/>
+  <text x="1112" y="130" class="txt"><tspan x="1112">LLM answer</tspan><tspan x="1112" dy="22">from retrieved</tspan><tspan x="1112" dy="22">evidence only</tspan></text>
+  <rect x="1260" y="100" width="150" height="90" class="box"/>
+  <text x="1335" y="137" class="txt"><tspan x="1335">Streamlit</tspan><tspan x="1335" dy="23">interface</tspan></text>
+
+  <path d="M185 145 H225" class="edge"/>
+  <path d="M430 145 H470" class="edge"/>
+  <path d="M675 145 H720 V225" class="edge"/>
+  <path d="M960 145 H1015" class="edge"/>
+  <path d="M1210 145 H1260" class="edge"/>
+
+  <rect x="690" y="225" width="300" height="110" class="graph"/>
+  <text x="840" y="267" class="txt"><tspan x="840">Single Neo4j</tspan><tspan x="840" dy="25">Milestone 2 knowledge graph</tspan></text>
+  <text x="840" y="315" class="small">schema unchanged; shared by both paths</text>
+  <path d="M840 225 V200 H865 V190" class="edge"/>
+
+  <text x="100" y="407" class="small" text-anchor="start">Podium-prediction path</text>
+  <rect x="30" y="425" width="155" height="95" class="box pred"/>
+  <text x="107" y="462" class="txt"><tspan x="107">Prediction</tspan><tspan x="107" dy="23">request</tspan></text>
+  <rect x="225" y="425" width="205" height="95" class="box pred"/>
+  <text x="327" y="452" class="txt"><tspan x="327">Pre-race features</tspan><tspan x="327" dy="22">M1 CSV export,</tspan><tspan x="327" dy="22">user inputs/defaults</tspan></text>
+  <rect x="470" y="425" width="185" height="95" class="box pred"/>
+  <text x="562" y="462" class="txt"><tspan x="562">XGBoost</tspan><tspan x="562" dy="23">probability + class</tspan></text>
+  <rect x="695" y="425" width="175" height="95" class="box pred"/>
+  <text x="782" y="462" class="txt"><tspan x="782">SHAP + LIME</tspan><tspan x="782" dy="23">local explanation</tspan></text>
+  <rect x="1030" y="425" width="180" height="95" class="box pred"/>
+  <text x="1120" y="452" class="txt"><tspan x="1120">LLM prediction</tspan><tspan x="1120" dy="22">explanation from</tspan><tspan x="1120" dy="22">model + graph facts</tspan></text>
+  <rect x="1260" y="425" width="150" height="95" class="box"/>
+  <text x="1335" y="462" class="txt"><tspan x="1335">Streamlit</tspan><tspan x="1335" dy="23">interface</tspan></text>
+
+  <rect x="720" y="555" width="245" height="70" class="box pred"/>
+  <text x="842" y="582" class="small"><tspan x="842">Pre-race facts</tspan><tspan x="842" dy="20">strictly before race date</tspan></text>
+
+  <path d="M185 472 H225" class="edge"/>
+  <path d="M430 472 H470" class="edge"/>
+  <path d="M655 472 H695" class="edge"/>
+  <path d="M870 472 H930 V390 H1120 V425" class="edge"/>
+  <path d="M1210 472 H1260" class="edge"/>
+  <path d="M840 335 V555" class="edge"/>
+  <path d="M965 590 H1000 V520 H1030" class="edge"/>
+</svg>

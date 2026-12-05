@@ -55,11 +55,17 @@ INTENT_QUESTIONS = {
         "What was the average number of stops per driver at the 2019 Italian Grand Prix?",
         "Who made the most pit stops at the 2018 Spanish Grand Prix?",
     ],
-    "season_history": [
+    "driver_transfers": [
         "Which drivers changed teams between 2020 and 2021?",
+        "Did Ricciardo change teams between 2018 and 2019?",
+        "Which drivers switched teams from 2017 to 2018?",
+        "Was Kvyat still at Red Bull or did he join another team between 2015 and 2016?",
+    ],
+    "season_standings": [
         "Who scored the most points in the 2017 season?",
         "How many different drivers raced in the 2015 season?",
-        "Did Ricciardo change teams between 2018 and 2019?",
+        "Who led the 2012 championship on points?",
+        "How many drivers took part in the 2020 season?",
     ],
     "podium_prediction": [
         "Predict Lando Norris at the 2024 Miami Grand Prix",
@@ -98,6 +104,8 @@ def main():
                     ent = extract_entities(question)
                     res = retrieve(intent, ent, question)
                     context = {"question": question, "intent": intent, "entities": ent, **res}
+                else:
+                    context = {**context, "intent": intent}
 
             for model_name in MODELS.values():
                 if intent == "podium_prediction":

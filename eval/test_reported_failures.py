@@ -73,7 +73,7 @@ class SeasonDriverListTests(unittest.TestCase):
             "error": None,
         }
         with patch("llm.answer.call_llm", return_value=response):
-            answer = answer_question("Who were all drivers in 2023?", "season_history", {}, result, "test-model")
+            answer = answer_question("Who were all drivers in 2023?", "season_standings", {}, result, "test-model")
 
         self.assertTrue(answer["fallback"])
         self.assertEqual(answer["answer_source"], "knowledge_graph")

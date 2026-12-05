@@ -15,7 +15,8 @@ question,label
 "During the 2021 Azerbaijan Grand Prix, how long did Vettel spend at his only pit visit?",pit_stops
 "Name the team that owned the shortest tyre change at the 2015 British Grand Prix.",pit_stops
 "What was the average number of pit stops per driver at the 1997 Canadian Grand Prix?",pit_stops
-"Did Williams recruit any different drivers for 1995 after the previous year?",season_history
+"Did Williams recruit any different drivers for 1995 after the previous year?",driver_transfers
+"Who had the most points in the 2008 Grand Prix season?",season_standings
 "How many racers registered points in the 1989 constructor standings?",out_of_scope
 "How likely is Tsunoda to end in the top three in Australia during 2024 if he begins 12th?",podium_prediction
 "Assess Zhou's chance of a podium in Bahrain if he starts inside the first five.",podium_prediction

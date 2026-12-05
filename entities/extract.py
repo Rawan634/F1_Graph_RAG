@@ -122,7 +122,8 @@ REQUIRED = {  # a tuple means "any one of these"
     "race_facts": [("race", "circuit")],
     "qualifying_grid": [("race", "circuit", "driver")],
     "pit_stops": ["race"],
-    "season_history": [("year", "year_from")],
+    "driver_transfers": ["year_from", "year_to"],
+    "season_standings": ["year"],
     "podium_prediction": ["driver", "race"],
     "out_of_scope": [],
 }

@@ -1,7 +1,7 @@
 model,prompt_style,n_answer,n_oos,answer_correctness,faithfulness,misattribution_rate,truncated_rate,oos_refusal,oos_exact_format,empty_result_ok,mean_latency_s,mean_input_tokens,mean_output_tokens
-allam-2-7b,few-shot,27,14,0.889,0.963,0.0,0.0,0.857,0.857,1.0,12.13,1246.9,33.5
-allam-2-7b,zero-shot,27,14,0.963,1.0,0.0,0.037,1.0,1.0,1.0,3.36,518.9,22.8
-openai/gpt-oss-120b,few-shot,27,14,1.0,1.0,0.0,0.0,1.0,1.0,1.0,2.93,1030.1,136.4
-openai/gpt-oss-120b,zero-shot,27,14,1.0,1.0,0.0,0.0,1.0,1.0,1.0,1.11,490.1,138.4
-qwen/qwen3.8-27b,few-shot,27,14,1.0,1.0,0.0,0.0,1.0,1.0,1.0,8.68,1096.5,33.5
-qwen/qwen3.8-27b,zero-shot,27,14,1.0,1.0,0.0,0.0,1.0,1.0,1.0,1.93,468.5,29.1
+allam-2-7b,few-shot,27,14,0.815,0.926,0.0,0.037,0.857,0.857,1.0,11.59,1243.7,34.1
+allam-2-7b,zero-shot,27,14,0.963,0.963,0.111,0.037,1.0,1.0,1.0,3.22,515.7,25.8
+openai/gpt-oss-120b,few-shot,27,14,0.815,1.0,0.0,0.0,1.0,1.0,1.0,4.14,1003.0,152.7
+openai/gpt-oss-120b,zero-shot,27,14,1.0,1.0,0.111,0.0,1.0,1.0,1.0,1.43,488.0,155.6
+qwen/qwen3.8-27b,few-shot,27,14,0.926,1.0,0.0,0.0,1.0,1.0,1.0,8.58,1093.9,33.0
+qwen/qwen3.8-27b,zero-shot,27,14,0.815,1.0,0.0,0.0,1.0,1.0,1.0,1.79,465.9,26.4

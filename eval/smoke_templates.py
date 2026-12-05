@@ -5,7 +5,7 @@ from entities.extract import extract_entities
 from retrieval.retrieve import retrieve
 
 RETRIEVAL = {"driver_season_stats", "driver_circuit_record", "constructor_performance", "head_to_head",
-             "race_facts", "qualifying_grid", "pit_stops", "season_history"}
+             "race_facts", "qualifying_grid", "pit_stops", "driver_transfers", "season_standings"}
 rows = []
 for expected, questions in load_examples().items():
     for q in questions:

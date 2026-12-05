@@ -6,7 +6,7 @@ Scope: failures of the pipeline *question -> intent -> entities -> Cypher templa
 
 | Source | What it is | Size |
 |---|---|---|
-| `eval/eval_intent.py` (Member 1) | labelled intent test set, hybrid classifier | 72 questions |
+| `eval/eval_intent.py` (Member 1) | labelled intent test set, hybrid classifier | 73 questions |
 | `eval/smoke_templates.py` | every example question from `intents.md` and `intent/examples_extra.json`, run through all templates | all examples |
 | `eval/test_templates.py` | templates against the verified Milestone 2 answers and empty-result cases | 4 asserted answers + empty cases |
 | `eval/qa_test_set.py` | end-to-end QA set; gold rows are produced by running the correct template at evaluation time (no hand-written numbers) | 42 items |
@@ -18,7 +18,7 @@ QA set composition: 21 normal, 4 ambiguous names, 6 follow-ups, 5 out-of-scope, 
 
 | Stage | Findings | Fixed | Documented limitation |
 |---|---|---|---|
-| 1. Intent | 7 | 2 | 5 |
+| 1. Intent | 5 current classifier errors | 0 in this retest | 5 (four wrong labels, one abstention) |
 | 2. Entity | 6 | 4 | 2 |
 | 3. Query (Cypher/templates) | 8 | 5 | 3 |
 | 4. Prediction | 4 | 0 | 4 (model behaviour, not bugs) |
@@ -34,21 +34,22 @@ QA set result: **40/42 on the first run, 42/42 after the two fixes below.** Both
 | I2 | "Count Prost's victories at Imola" | constructor_performance (true: driver_circuit_record) | Prost is both a driver and a constructor; the extractor prefers the constructor on ties. No keyword for "victories" | Limitation (see E5) |
 | I3 | "Who lined up on the front row at the 2017 Singapore Grand Prix?" | race_facts (true: qualifying_grid) | "front row" counts as grid only with a grid/qualifying/starting word | Limitation |
 | I4 | "Which team collected the most podiums in 2009?" | driver_season_stats (true: constructor_performance) | No constructor is named, so nothing marks it as a team question | Limitation |
-| I5 | "Did Kvyat remain with Red Bull or join another team after 2015?" | head_to_head (true: season_history) | Two team mentions and "or" look like a comparison | Limitation |
-| I6 | "Who took the chequered flag at the 2010 Australian Grand Prix?" | rephrase (true: race_facts) | No keyword matches "chequered flag"; the embedding was not confident enough | Fixable by one rule |
-| I7 | "How many safety cars ..." and "What was the fastest qualifying lap at Suzuka?" | routed to an F1 intent instead of refused | Out-of-scope patterns did not allow the plural "safety cars" or a word between "fastest" and "lap" | **Fixed** (patterns widened) |
+| I5 | "Who took the chequered flag at the 2010 Australian Grand Prix?" | rephrase (true: race_facts) | No keyword matches "chequered flag"; the embedding was not confident enough | Abstention counted as incorrect |
+| I6 | "How many safety cars ..." and "What was the fastest qualifying lap at Suzuka?" | routed to an F1 intent instead of refused | Out-of-scope patterns did not allow the plural "safety cars" or a word between "fastest" and "lap" | **Fixed** (patterns widened) |
 
-### Classifier comparison (72 labelled questions)
+The former `season_history` split also resolves the prior Kvyat transfer-vs-comparison boundary case: it is now classified as `driver_transfers`.
 
-All three classifiers were evaluated on the same 72 questions with the same labels. The hybrid is the deployed classifier: it uses strong keyword rules first, then the embedding classifier, and uses explicit rules as a fallback when the embedding result is not confident.
+### Classifier comparison (73 labelled questions)
+
+All three classifiers were evaluated on the same 73 questions with the same labels. The hybrid is the deployed classifier: it uses strong keyword rules first, then the embedding classifier, and uses explicit rules as a fallback when the embedding result is not confident.
 
 | Classifier | Accuracy | Macro F1 | Weighted F1 | Rephrase outputs | Wrong intent labels |
 |---|---:|---:|---:|---:|---:|
-| Rule-based | 0.833 (60/72) | 0.80 | 0.89 | 10 | 2 |
-| Embedding | 0.847 (61/72) | 0.78 | 0.86 | 3 | 8 |
-| Hybrid (deployed) | **0.917 (66/72)** | **0.84** | **0.92** | 1 | 5 |
+| Rule-based | 0.890 (65/73) | 0.85 | 0.93 | 6 | 2 |
+| Embedding | 0.863 (63/73) | 0.80 | 0.88 | 3 | 7 |
+| Hybrid (deployed) | **0.932 (68/73)** | **0.86** | **0.94** | 1 | 4 |
 
-The hybrid improves accuracy by 7.0 percentage points over embeddings and 8.4 points over rules, and has the highest macro and weighted F1 in this run. This supports using it for the application. Its five wrong intent labels are I1-I5; the additional rephrase output is I6. The confusion matrices are available for [rule-based](../eval/improved5/confusion_rule-based_improved5.png), [embedding](../eval/improved5/confusion_embedding_improved5.png), and [hybrid](../eval/improved5/confusion_hybrid_improved5.png); the per-class reports are in [improved5_results.txt](../eval/improved5/improved5_results.txt).
+The hybrid improves accuracy by 6.9 percentage points over embeddings and 4.2 points over rules, and has the highest macro and weighted F1 in this run. This supports using it for the application. Its four wrong labels are I1-I4; the additional rephrase output is I5. The confusion matrices are available for [rule-based](../eval/improved6/confusion_rule-based_improved6.png), [embedding](../eval/improved6/confusion_embedding_improved6.png), and [hybrid](../eval/improved6/confusion_hybrid_improved6.png). The test set contains 11 intents, including the split `driver_transfers` and `season_standings` classes.
 
 This is not an independent estimate of generalization: the test set was authored by the project team, and some rule and threshold changes followed inspection of test errors. There is no exact question-text overlap with the classifier examples, but paraphrase and test-informed tuning can still make these scores optimistic.
 The test set has no gold `rephrase` examples, so abstentions are counted as errors; the script's macro-F1 report also includes `rephrase` as a zero-support label.
@@ -116,17 +117,18 @@ The answer and refusal counts below are from `eval/llm_scored_improved.csv`: eac
 Examples from the improved run:
 
 - **Rows misread:** In few-shot mode, Allam answered that Sebastian Vettel finished second in the 2019 German Grand Prix, rather than identifying the winner, Max Verstappen. For the 2021 Monza grid-gains question, it named George Russell with 5 places gained instead of Valtteri Bottas with 16.
-- **Unsupported detail:** Allam's zero-shot answer about Alonso's average finish at Monza added “in 2005,” a year not supported by the question or retrieved context.
+- **Unsupported detail:** Allam's few-shot answer about Alonso's average finish at Monza added “in 2005,” a year not supported by the question or retrieved context.
 - **Out-of-scope answers:** Allam few-shot answered a safety-car question and a Spanish translation request instead of refusing. It also incorrectly said the fastest Qatar pit-stop result was unavailable despite retrieved data; its German GP answer named the wrong winner, as noted above.
 - **Truncation:** Allam's zero-shot list of drivers who changed teams between 2020 and 2021 was cut off before completion.
-- **Causal wording:** The human sheet flags two answers each for Allam and Qwen, and none for GPT-OSS. For example, an explanation says starting from pole “pushed the probability up.” These counts reflect the saved qualitative sheet; its prediction explanations were generated with the default prompt version, whereas the live prediction view requests v2.
+- **Causal wording:** The completed 44-question sheet flags three Allam answers and none for GPT-OSS or Qwen. The prediction explanations in that qualitative sheet use the default prompt version, whereas the live prediction view requests v2; these flags are separate from the six-case v2 explanation evaluation.
 
 Scope omission was not scored by the saved automatic evaluator or the qualitative-sheet rubric, so a comparable per-model count is not available. This is a measurement limitation, not a zero-error result. Faithfulness and correctness are also approximations: number words, aliases, and paraphrased names can produce false positives or negatives.
 
 ## 8. Caveats about the test sets
 
 - Most of the 21 "normal" QA items use wordings taken from `intents.md`, which the classifier was built on. QA accuracy is therefore **optimistic**; it measures the pipeline as built by the team, not unseen use.
-- The intent test set (72 questions) is the harder one. Its five remaining wrong answers (I1-I5) do not appear in the QA set, so a QA result of 42/42 should not be read as 100% end-to-end accuracy.
+- The intent test set (73 questions) is the harder one. Its five hybrid errors (four wrong labels and one abstention) do not appear in the QA set, so a QA result of 42/42 should not be read as 100% end-to-end accuracy.
+- The saved aggregate LLM benchmark uses the earlier `season_history` label for its season contexts and was not rerun under the split taxonomy.
 - Only 6 prediction cases were run; they are illustrations, not a performance estimate (M1 reports the model's real metrics).
 
 ## 9. Remaining limitations
