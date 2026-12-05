@@ -15,7 +15,8 @@ Rules:
 4. If "FACTS FROM EARLIER RACES" are listed, mention the most relevant ones and say they come from races before this one. If none are listed, do not mention any facts.
 5. The model is a statistical predictor: say a feature "pushed the estimate up/down" or that the model "relies on" it. Never say a feature causes, guarantees or leads to a podium.
 6. Do not invent any feature, number, driver fact or race fact. If a value is "not available", say so.
-7. No underscores, no technical terms (no SHAP, LIME, log-odds). Write complete sentences and finish your last sentence."""
+7. Values marked as typical placeholders are not observed facts about the driver, team, or race. If you mention one, explicitly say the model used a typical training-median value because the actual value was unavailable or not supplied.
+8. No underscores, no technical terms (no SHAP, LIME, log-odds). Write complete sentences and finish your last sentence."""
 
 def _label(f): return RULES.get(f, {}).get("label", f.replace("_", " "))
 
@@ -27,8 +28,19 @@ def _fmt(f, v):
     if unit == "%": return f"{v:.1f}%"
     return str(int(round(v))) if (kind == "int" or float(v).is_integer()) else f"{v:.1f}"
 
-def _effects(rows):
-    return "\n".join(f"- {_label(r['feature'])} = {_fmt(r['feature'], r['value'])} (about {r['prob_effect'] * 100:+.1f} percentage points)" for r in rows) or "- none"
+def _effects(rows, feature_sources):
+    lines = []
+    for row in rows:
+        feature = row["feature"]
+        placeholder = (
+            " [typical placeholder; not an observed driver or race fact]"
+            if feature_sources.get(feature) == "default" else ""
+        )
+        lines.append(
+            f"- {_label(feature)} = {_fmt(feature, row['value'])}{placeholder} "
+            f"(about {row['prob_effect'] * 100:+.1f} percentage points)"
+        )
+    return "\n".join(lines) or "- none"
 
 def fact_sentence(f):
     if f.get("empty") or not f.get("rows"): return None
@@ -52,11 +64,18 @@ def build_explain_context(ctx):
     facts = [s for s in (fact_sentence(f) for f in ctx.get("graph_facts", [])) if s]
     glob = ", ".join(_label(g["feature"]) for g in ctx.get("global_findings", [])[:5])
     scope = next((f["scope"] for f in ctx.get("graph_facts", []) if f.get("scope")), "")
+    feature_sources = ctx.get("feature_sources", {})
+    defaulted = [
+        f"- {_label(f)} = {_fmt(f, ctx.get('features', {}).get(f))}"
+        for f, source in feature_sources.items() if source == "default"
+    ]
     return (f"PREDICTION: probability of a podium {p['probability'] * 100:.1f}%; decision threshold {p['threshold'] * 100:.1f}%; "
             f"the model {verdict}.\n"
-            f"PUSHED THE ESTIMATE UP (largest first):\n{_effects(ctx['shap_top']['up'])}\n"
-            f"PUSHED THE ESTIMATE DOWN (largest first):\n{_effects(ctx['shap_top']['down'])}\n"
+            f"PUSHED THE ESTIMATE UP (largest first):\n{_effects(ctx['shap_top']['up'], feature_sources)}\n"
+            f"PUSHED THE ESTIMATE DOWN (largest first):\n{_effects(ctx['shap_top']['down'], feature_sources)}\n"
             f"FEATURES THE MODEL RELIES ON MOST IN GENERAL: {glob}\n"
+            "TYPICAL PLACEHOLDERS (training medians; not observed driver or race facts):\n"
+            + ("\n".join(defaulted) if defaulted else "- none") + "\n"
             f"FACTS FROM EARLIER RACES (before this race only):\n" + ("\n".join(f"- {s}" for s in facts) if facts else "- none available") +
             (f"\nSCOPE: {scope}" if scope else ""))
 

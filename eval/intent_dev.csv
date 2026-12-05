@@ -1,5 +1,5 @@
 question,label
-"In 1993, how many points did Hill score for Williams?",driver_season_stats
+"In 1993, how many points did Damon Hill score for Williams?",driver_season_stats
 "Did Schumacher take at least 20 career podium appearances before retiring from Formula 1 in 2006?",driver_season_stats
 "Can you show Kimi Räikkönen's average finishing place at Circuit Gilles Villeneuve over his Canadian entries?",driver_circuit_record
 "How many qualifying starts at Hockenheim did Coulthard make after 1995?",driver_circuit_record
@@ -23,7 +23,7 @@ question,label
 "Give a podium forecast for Magnussen at the 2023 Las Vegas Grand Prix from P5.",podium_prediction
 "Which mountain range contains the Alps?",out_of_scope
 "How fast was the fastest recorded 100-metre sprint in 2023?",out_of_scope
-"What wet-weather tyre pressure did Ferrari recommend for Hamilton in 2024?",out_of_scope
+"What wet-weather tyre pressure did Ferrari recommend for Lewis Hamilton in 2024?",out_of_scope
 "Which tyre compound is best for Verstappen in mixed rain at Interlagos?",out_of_scope
 "What was Perez's fastest lap at the 2022 Singapore Grand Prix?",out_of_scope
 "How many safety cars interrupted the 1998 Monaco Grand Prix?",out_of_scope

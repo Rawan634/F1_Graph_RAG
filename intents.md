@@ -86,11 +86,11 @@ The assistant supports 11 intents. 9 are answered by parameterised Cypher templa
 ### 1. driver_season_stats
 1. How many podiums did Leclerc get in 2022?
 2. How many points and wins did Verstappen have in 2021?
-3. How many career podiums does Hamilton have?
+3. How many career podiums does Lewis Hamilton have?
 4. In how many races did Sainz finish in the points in 2023?
 
 ### 2. driver_circuit_record
-1. How many wins did Hamilton have at Silverstone before 2020?
+1. How many wins did Lewis Hamilton have at Silverstone before 2020?
 2. What is Alonso's average finishing position at Monza?
 3. How many podiums has Vettel scored at Singapore?
 4. How many races has Sainz started at Suzuka?
@@ -103,7 +103,7 @@ The assistant supports 11 intents. 9 are answered by parameterised Cypher templa
 
 ### 4. head_to_head
 1. Who finished ahead more often, Norris or Ricciardo at McLaren?
-2. Between Hamilton and Bottas at Mercedes, who finished ahead more often?
+2. Between Lewis Hamilton and Valtteri Bottas at Mercedes, who finished ahead more often?
 3. Did Vettel or Webber finish ahead more often as Red Bull teammates?
 4. Who beat the other more often in 2021, Leclerc or Sainz?
 
@@ -116,12 +116,12 @@ The assistant supports 11 intents. 9 are answered by parameterised Cypher templa
 ### 6. qualifying_grid
 1. Which driver gained the most places from the grid at Monza in 2021?
 2. Who took pole position at the 2022 Japanese Grand Prix?
-3. How many pole positions did Hamilton have in 2018?
+3. How many pole positions did Lewis Hamilton have in 2018?
 4. How many drivers reached Q3 at the 2023 Spanish Grand Prix?
 
 ### 7. pit_stops
 1. What was the fastest pit stop at the 2023 Qatar Grand Prix?
-2. How many pit stops did Hamilton make at the 2021 British Grand Prix?
+2. How many pit stops did Lewis Hamilton make at the 2021 British Grand Prix?
 3. What was the average number of stops per driver at the 2019 Italian Grand Prix?
 4. Who made the most pit stops at the 2018 Spanish Grand Prix?
 
@@ -141,7 +141,7 @@ The assistant supports 11 intents. 9 are answered by parameterised Cypher templa
 1. Predict Norris at the 2024 Miami Grand Prix.
 2. Will Verstappen finish on the podium if he starts 5th at Spa?
 3. What are Leclerc's podium chances at Monza if he qualifies on pole?
-4. Predict Hamilton at Silverstone, qualified P3 for Mercedes.
+4. Predict Lewis Hamilton at Silverstone, qualified P3 for Mercedes.
 
 ### 11. out_of_scope
 1. What is the weather in Cairo today? (not Formula 1)

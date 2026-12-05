@@ -49,7 +49,7 @@ def _num(v):
         return "bad"
     return None if math.isnan(x) else x
 
-def validate(values, not_available=()):
+def validate(values, not_available=(), feature_sources=None):
     """Returns {'ok', 'errors': {feature: message}, 'warnings': [...], 'clean': {feature: float|None}}.
     If ok is False the caller must NOT compute a probability."""
     errors, warnings, clean = {}, [], {}
@@ -78,7 +78,13 @@ def validate(values, not_available=()):
         )
     q = clean.get("quali_position")
     pen = clean.get("quali_grid_penalty")
-    if g is not None and q is not None and pen is not None and abs((g - q) - pen) > 0.5:
+    sources = feature_sources or {}
+    penalty_inputs_are_known = all(
+        sources.get(f) != "default"
+        for f in ("grid_position", "quali_position", "quali_grid_penalty")
+    )
+    if (g is not None and q is not None and pen is not None and penalty_inputs_are_known
+            and abs((g - q) - pen) > 0.5):
         warnings.append("Grid penalty usually equals grid position minus qualifying position.")
     if pit == 1 and g is not None and g <= 2:
         warnings.append("A pit-lane start is normally not combined with a front-row grid slot.")

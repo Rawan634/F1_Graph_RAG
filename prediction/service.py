@@ -15,12 +15,13 @@ def _descriptions():
     except Exception:
         return {}
 
-def run_prediction(values, race_id=None, driver_id=None):
-    """values: validated dict of the 20 features (None allowed where 'not available')."""
+def run_prediction(values, race_id=None, driver_id=None, feature_sources=None):
+    """Score validated features and preserve their sources for explanation grounding."""
     pred = predict_row(values)
     shap = shap_local(values)
     ctx = {"prediction": pred,
            "features": values,
+           "feature_sources": feature_sources or {},
            "shap_top": top_effects(shap, 3),
            "shap_all": shap["rows"],
            "lime": lime_local(values),

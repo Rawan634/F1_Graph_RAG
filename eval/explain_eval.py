@@ -94,8 +94,8 @@ def evaluate():
         race = find_race(ent["race"]["name"], ent["race"]["year"])
         if race is None:
             raise RuntimeError(f"Prediction case race was not found: {msg}")
-        vals, _ = build_prefill(ent["driver"], race["raceId"], msg)
-        ctx = run_prediction(vals, race["raceId"], ent["driver"])
+        vals, sources = build_prefill(ent["driver"], race["raceId"], msg)
+        ctx = run_prediction(vals, race["raceId"], ent["driver"], feature_sources=sources)
         top_up = [r["feature"] for r in ctx["shap_top"]["up"][:3]]
         top_down = [r["feature"] for r in ctx["shap_top"]["down"][:3]]
 

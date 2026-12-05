@@ -11,15 +11,19 @@
 | `qwen/qwen3.8-27b` | few-shot | 0.926 | 1.0 | 0.0 | 0.0 | 1.0 | 8.58 | 1093.9 / 33.0 |
 | `qwen/qwen3.8-27b` | zero-shot | 0.815 | 1.0 | 0.0 | 0.0 | 1.0 | 1.79 | 465.9 / 26.4 |
 
-### Prediction explanation fidelity (v2 prompt; six cases per model)
+- **Prompt-style conclusion:** zero-shot remains the default overall. Few-shot raised correctness for qwen/qwen3.8-27b (+0.111) and lowered it for allam-2-7b (-0.148), openai/gpt-oss-120b (-0.185); faithfulness improved for no models. It also took 2.9–4.8× the latency and 2.1–2.4× the input tokens.
 
-| Model | Recall: top 3 up | Recall: top 3 down | Named features outside top contributions (total) | Causal flags | API failures/fallbacks | Mean latency (s) |
+### Prediction explanation feature-name fidelity (saved v2 prompt; six cases per model)
+
+| Model | Recall: top 3 up | Recall: top 3 down | Named feature mentions outside top-3 contributions (sum) | Causal flags | API failures/fallbacks | Mean latency (s) |
 |---|---:|---:|---:|---:|---:|---:|
 | `allam-2-7b` | 0.78 | 0.28 | 7 | 2/6 | 0/6 | 0.98 |
 | `openai/gpt-oss-120b` | 1.00 | 0.94 | 8 | 1/6 | 0/6 | 1.20 |
 | `qwen/qwen3.8-27b` | 1.00 | 1.00 | 8 | 0/6 | 0/6 | 1.31 |
 
-Feature matching recognizes model feature identifiers, readable labels, curated natural-language aliases, and unknown feature-style identifiers. It remains a lexical approximation and can miss unanticipated paraphrases.
+The extra-name count sums feature names mentioned in each model's six explanations that are not in that case's top three positive or negative contributions. Feature matching recognizes model feature identifiers, readable labels, curated natural-language aliases, and unknown feature-style identifiers; it remains a lexical naming diagnostic, not a check of factual accuracy.
+
+These saved v2 explanation results predate the current placeholder-source safeguard. No new model calls were made for that prompt change, so the table must not be read as a measurement of the updated prompt.
 
 ## 2. Before-and-after: baseline v1 versus improved v2
 
@@ -42,6 +46,6 @@ Feature matching recognizes model feature identifiers, readable labels, curated 
 
 ## 3. Error analysis and evaluator caveats
 
-The current improved-run error counts and examples are documented in [the stage 5 error analysis](../docs/ERROR_ANALYSIS.md#stage-5-language-model-errors). Correctness and faithfulness are automatic approximations; they can mis-score number words, aliases, and paraphrased names. The v2 explanation checker recognizes feature IDs, readable labels, curated natural-language aliases, and explicit unknown feature-style IDs, but can still miss unanticipated paraphrases.
+The evaluator was corrected to compare question-specific facts against retrieved rows and normalize number words; both saved baseline and improved answer runs were rescored with the corrected evaluator, without changing their generated answers. The current improved-run error counts and examples are documented in [the stage 5 error analysis](../docs/ERROR_ANALYSIS.md#stage-5-language-model-errors). Correctness and faithfulness remain automatic approximations; they can mis-score number words, aliases, and paraphrased names. The v2 explanation checker recognizes feature IDs, readable labels, curated natural-language aliases, and explicit unknown feature-style IDs, but can still miss unanticipated paraphrases or factual slips.
 
 The completed qualitative workbook was produced before the prediction explanation evaluation was aligned to v2. Its prediction explanations therefore reflect the legacy default prompt and its causal-language flags should not be presented as a v2 explanation result. The v2 explanation evaluation is reported only after `eval/explain_scored_v2.csv` has been generated.

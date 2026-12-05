@@ -14,4 +14,15 @@ assert front_row_error["errors"].get("grid_front_row") == (
 ), front_row_error["errors"]
 bad = dict(ok, grid_position=99, ctx_driver_age=None)
 r2 = validate(bad); assert not r2["ok"]; print(r2["errors"])
+
+blank_required = validate(dict(ok, grid_position=None), not_available=not_available)
+assert blank_required["errors"].get("grid_position") == "Grid position: a value is required."
+
+penalty_case = dict(ok, grid_position=12, grid_front_row=0, quali_position=11, quali_grid_penalty=0)
+default_sources = {f: "default" for f in ("grid_position", "quali_position", "quali_grid_penalty")}
+known_sources = {f: "data" for f in ("grid_position", "quali_position", "quali_grid_penalty")}
+default_warning = validate(penalty_case, not_available=not_available, feature_sources=default_sources)
+known_warning = validate(penalty_case, not_available=not_available, feature_sources=known_sources)
+assert not any("Grid penalty" in warning for warning in default_warning["warnings"])
+assert any("Grid penalty" in warning for warning in known_warning["warnings"])
 print("PASS")

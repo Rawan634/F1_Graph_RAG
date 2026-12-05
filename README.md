@@ -74,6 +74,8 @@ The application only reads the Milestone 2 knowledge graph. No label, relationsh
 
 Graph labels used: `Driver`, `Constructor`, `Circuit`, `Season`, `Status`, `Race`, `Result`, `Qualifying`, `PitStop`. Relationships used (directions as in Milestone 2): `(Race)-[:AT_CIRCUIT]->(Circuit)`, `(Race)-[:IN_SEASON]->(Season)`, `(Result|Qualifying|PitStop)-[:FOR_RACE]->(Race)`, `(Result|Qualifying|PitStop)-[:BY_DRIVER]->(Driver)`, `(Result|Qualifying)-[:FOR_CONSTRUCTOR]->(Constructor)`, `(Result)-[:HAS_STATUS]->(Status)`.
 
+When a surname matches multiple driver IDs (for example Hamilton, Hill or Schumacher), the entity extractor lists the candidates and asks the user to clarify; it never chooses a driver based on entry counts. A full name such as "Lewis Hamilton" resolves directly.
+
 ## Question types and Cypher templates
 
 The language model never writes Cypher. Every question is routed to a parameterised template in `retrieval/templates.py`; user text is only ever passed as a query parameter. Every template returns named columns and ends with an aggregation or `LIMIT`.
@@ -92,7 +94,7 @@ The language model never writes Cypher. Every question is routed to a parameteri
 | podium_prediction | prediction path (below) | driver, race |
 | out_of_scope | none (refusal) | none |
 
-Totals: 11 intents, 9 graph-retrieval intents and 21 Cypher templates. The five question families adapted from the Milestone 2 verification queries are `driver_season_stats`, `driver_circuit_record`, `constructor_performance`, `head_to_head`, and `driver_transfers` (`team_changes`). Six intents are new relative to those queries: `race_facts`, `qualifying_grid`, `pit_stops`, `season_standings`, `podium_prediction`, and `out_of_scope`. Multi-hop templates include `driver_circuit_record`, `race_podium`, `grid_gains`, all `pit_*`, `team_changes`, and the season-result templates. More-than-one-entity intents include `driver_circuit_record` (driver + circuit), `head_to_head` (two drivers), `driver_transfers` (two seasons) and `podium_prediction` (driver + race).
+Totals: 11 intents, 9 graph-retrieval intents and 21 Cypher templates. The five question families adapted from the Milestone 2 verification queries are `driver_season_stats`, `driver_circuit_record`, `constructor_performance`, `head_to_head`, and `driver_transfers` (`team_changes`). Six intents are new relative to those queries: `race_facts`, `qualifying_grid`, `pit_stops`, `season_standings`, `podium_prediction`, and `out_of_scope`. `driver_circuit_record` is counted separately because it aggregates one driver's results at one circuit; `driver_transfers` compares constructor affiliation across two seasons, while `season_standings` ranks drivers within one season. They have different required entities, templates, and output semantics. Multi-hop templates include `driver_circuit_record`, `race_podium`, `grid_gains`, all `pit_*`, `team_changes`, and the season-result templates. More-than-one-entity intents include `driver_circuit_record` (driver + circuit), `head_to_head` (two drivers), `driver_transfers` (two seasons) and `podium_prediction` (driver + race). Confirm with the instructor whether custom and split intents count separately toward the required-intent total.
 
 ### Representative questions and retrieved results
 
@@ -101,11 +103,11 @@ The examples below pair a question with the selected template and a value from t
 | Intent | Example question | Template or path | Example result |
 |---|---|---|---|
 | `driver_season_stats` | How many podiums did Leclerc get in 2022? | `driver_totals` | Charles Leclerc — 11 podiums |
-| `driver_circuit_record` | How many wins did Hamilton have at Silverstone before 2020? | `driver_circuit_record` | 6 wins in 13 starts |
+| `driver_circuit_record` | How many wins did Lewis Hamilton have at Silverstone before 2020? | `driver_circuit_record` | 6 wins in 13 starts |
 | `constructor_performance` | How many points did Ferrari score in 2018? | `constructor_totals` | Ferrari — 571 points |
 | `head_to_head` | Who finished ahead more often, Norris or Ricciardo at McLaren? | `head_to_head` | 44 shared races: Norris ahead 32 times, Ricciardo 12 |
 | `race_facts` | Who won the 2019 German Grand Prix? | `race_podium` | Max Verstappen |
-| `qualifying_grid` | How many pole positions did Hamilton have in 2018? | `driver_poles` | Lewis Hamilton — 11 poles |
+| `qualifying_grid` | How many pole positions did Lewis Hamilton have in 2018? | `driver_poles` | Lewis Hamilton — 11 poles |
 | `pit_stops` | What was the fastest pit stop at the 2023 Qatar Grand Prix? | `pit_fastest` | Oscar Piastri — 27.489 seconds |
 | `driver_transfers` | Which drivers changed teams between 2020 and 2021? | `team_changes` | Six changes, including Carlos Sainz (McLaren to Ferrari) and Daniel Ricciardo (Renault to McLaren) |
 | `season_standings` | Who scored the most points in the 2017 season? | `season_leader` | Lewis Hamilton — 363 points |
@@ -133,6 +135,7 @@ The podium model (Milestone 1, `XGB_v2_tuned`, decision threshold 0.476) uses 20
 - Nothing is computed inside the graph and the graph was not extended.
 - The notebook exports a table of these values for every driver-race (`data/m3_export/features_all.csv`). The application looks the row up by race and driver; it does not recompute or retrain anything. `prediction/model.py` loads the primary XGBoost booster from `data/m3_export/podium_model.json` and reads its feature order and threshold from `meta.json`; `podium_pipeline.joblib` is retained as a fallback for older exports.
 - Split used in Milestone 1: train through 2018, validation 2019-2021, test 2022 onward.
+- If an actual result is shown for a race through 2021, the prediction view warns that it belongs to the training/validation period and is not an out-of-sample check.
 
 | Group | Feature | Description and timing |
 |---|---|---|
@@ -160,10 +163,12 @@ The podium model (Milestone 1, `XGB_v2_tuned`, decision threshold 0.476) uses 20
 ## Podium prediction module
 
 - **Chat mode:** a message such as "Predict Norris at the 2024 Miami Grand Prix" is routed to the prediction intent. The driver and race are extracted, the 20 values are looked up, and details the user typed ("starts 5th", "qualified P3", "on pole") override the matching fields. If the user supplies a grid slot but no qualifying information, the form assumes qualifying position equals the grid slot and sets the grid penalty to zero; this is only an assumption for that input case. Other values the user did not supply and that are not in the data are filled with training medians and shown in gray.
-- **Manual mode:** the user enters the 20 values. `prediction/form_rules.py` defines, for each feature, the input type, the valid range (the minimum and maximum observed over all seasons in the modelling table), units and help text. Missing or out-of-range values are refused with a clear message and **no probability is returned**. Fields whose training data itself has gaps (qualifying features, standings ranks, form features) may be marked "not available"; all other fields are required. The front-row flag must agree with the grid position.
-- **Explanation:** the probability and class use the Milestone 1 threshold. The local explanation is computed live for the scored row: exact TreeSHAP from the XGBoost booster (primary) and LIME with the saved background data (cross-check), with the same setup as Milestone 1 (seed 42). The language model receives the feature values, the strongest positive and negative contributions, the global SHAP findings from Milestone 1 and pre-race graph facts restricted to races strictly before the scored race date. Contributions are described as what the model relies on, never as causes.
+- **Manual mode:** all 20 fields start blank. A gray typical-value hint is shown for reference only; it is not submitted as the feature value. `prediction/form_rules.py` defines each feature's input type, valid range (minimum and maximum observed over all seasons in the modelling table), units and help text. Missing or out-of-range values are refused with a clear message and **no probability is returned**. Fields whose training data itself has gaps (qualifying features, standings ranks, form features) may be marked "not available"; all other fields are required. The front-row flag must agree with the grid position.
+- **Explanation:** the probability and class use the Milestone 1 threshold. The local explanation is computed live for the scored row: exact TreeSHAP from the XGBoost booster (primary) and LIME with the saved background data (cross-check), with the same setup as Milestone 1 (seed 42). The language model receives feature values and their sources, the strongest positive and negative contributions, the global SHAP findings from Milestone 1 and pre-race graph facts restricted to races strictly before the scored race date. Median defaults are explicitly marked as placeholders, not facts about the driver or race. Contributions are described as what the model relies on, never as causes.
 - **Pre-race graph facts** (`prediction/graph_facts.py`): the driver's record at the circuit, the driver's last five races, the driver's season so far, and the constructor's recent reliability, all with `r.date < date($raceDate)`.
 - If a race is already in the data, the actual finish is shown next to the prediction.
+- Some historical Grand Prix results represent multiple drivers sharing one car; driver-level totals sum each driver's result row and may therefore credit the same car finish to more than one driver.
+- The explanation evaluator checks feature-name overlap, not whether every historical fact in the generated prose is correct. For example, GPT-OSS described Verstappen as second in Australia 2023 in one Spanish-GP explanation, although the graph records him as the winner.
 - Dependencies are pinned to the Milestone 1 versions (`xgboost==3.4.1`, `scikit-learn==1.6.1`, `shap==0.54.1`, `pandas==2.3.3`); a different `xgboost` can fail to load the saved model.
 
 ## Questions the assistant refuses or cannot answer

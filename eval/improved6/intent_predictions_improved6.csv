@@ -5,10 +5,10 @@ Give me Ricciardo's number of podium finishes in 2014,driver_season_stats,driver
 What is Vettel's career win count?,driver_season_stats,driver_season_stats,driver_season_stats,driver_season_stats
 How many times did Gasly finish in the top three in 2019?,driver_season_stats,driver_season_stats,driver_season_stats,driver_season_stats
 Tell me Alonso's points haul for the 2012 season,driver_season_stats,driver_season_stats,driver_season_stats,driver_season_stats
-What is Hamilton's win tally in Monaco?,driver_circuit_record,driver_circuit_record,driver_circuit_record,driver_circuit_record
+What is Lewis Hamilton's win tally in Monaco?,driver_circuit_record,driver_circuit_record,driver_circuit_record,driver_circuit_record
 How many times has Raikkonen stood on the podium at Spa?,driver_circuit_record,driver_circuit_record,driver_circuit_record,driver_circuit_record
 Number of Grands Prix Webber entered at Silverstone,driver_circuit_record,driver_circuit_record,race_facts,race_facts
-What was Button's mean classified position at Suzuka before 2010?,driver_circuit_record,driver_circuit_record,driver_circuit_record,driver_circuit_record
+What was Jenson Button's mean classified position at Suzuka before 2010?,driver_circuit_record,driver_circuit_record,driver_circuit_record,driver_circuit_record
 Count Prost's victories at Imola,driver_circuit_record,constructor_performance,constructor_performance,constructor_performance
 How well has Massa done at Interlagos on average?,driver_circuit_record,driver_circuit_record,driver_circuit_record,driver_circuit_record
 Total points tallied by McLaren in 2016,constructor_performance,constructor_performance,constructor_performance,constructor_performance
@@ -19,10 +19,10 @@ How many podium places did Red Bull collect in 2011?,constructor_performance,con
 Tell me about Haas's reliability from 2017 to 2022,constructor_performance,constructor_performance,constructor_performance,constructor_performance
 Who came out on top more often between Alonso and Massa as Ferrari teammates?,head_to_head,head_to_head,head_to_head,head_to_head
 Perez or Albon at Red Bull: who was usually in front at the flag?,head_to_head,head_to_head,head_to_head,head_to_head
-"Between Russell and Hamilton in 2022, who had the better finishing record in shared races?",head_to_head,head_to_head,rephrase,head_to_head
-"Out of Button and Hamilton at McLaren, who finished in front more often?",head_to_head,head_to_head,head_to_head,head_to_head
+"Between George Russell and Lewis Hamilton in 2022, who had the better finishing record in shared races?",head_to_head,head_to_head,rephrase,head_to_head
+"Out of Jenson Button and Lewis Hamilton at McLaren, who finished in front more often?",head_to_head,head_to_head,head_to_head,head_to_head
 Compare Sainz and Norris by who crossed the line first more often,head_to_head,head_to_head,head_to_head,head_to_head
-Which of Rosberg and Hamilton beat the other more at Mercedes?,head_to_head,head_to_head,head_to_head,head_to_head
+Which of Nico Rosberg and Lewis Hamilton beat the other more at Mercedes?,head_to_head,head_to_head,head_to_head,head_to_head
 Name the winner of the 2015 Hungarian Grand Prix,race_facts,race_facts,race_facts,race_facts
 Tell me the top three finishers at the 2018 Canadian Grand Prix,race_facts,rephrase,race_facts,race_facts
 List every Grand Prix hosted at Interlagos,race_facts,race_facts,race_facts,race_facts
@@ -51,12 +51,12 @@ Will Alonso get a podium at Imola if he starts P6?,podium_prediction,podium_pred
 Estimate how likely Albon is to finish top 3 at the 2024 Japanese Grand Prix from 8th on the grid,podium_prediction,podium_prediction,podium_prediction,podium_prediction
 Give me a podium prediction for Piastri at Zandvoort,podium_prediction,podium_prediction,driver_circuit_record,podium_prediction
 Run the model for Bearman at the 2024 Saudi Arabian Grand Prix,podium_prediction,podium_prediction,podium_prediction,podium_prediction
-How likely is a Hamilton podium in Brazil if he qualified P2?,podium_prediction,podium_prediction,podium_prediction,podium_prediction
+How likely is a Lewis Hamilton podium in Brazil if he qualified P2?,podium_prediction,podium_prediction,podium_prediction,podium_prediction
 Podium forecast for Leclerc at Monaco 2024 from pole position,podium_prediction,podium_prediction,podium_prediction,podium_prediction
 Can you recommend a good restaurant near the Cairo Opera House?,out_of_scope,out_of_scope,out_of_scope,out_of_scope
 Who won the NBA finals in 2016?,out_of_scope,out_of_scope,out_of_scope,out_of_scope
 Which tyre compound did Verstappen start on at Spa in 2021?,out_of_scope,out_of_scope,out_of_scope,out_of_scope
-How many laps did Hamilton lead at Silverstone in 2014?,out_of_scope,out_of_scope,out_of_scope,out_of_scope
+How many laps did Lewis Hamilton lead at Silverstone in 2014?,out_of_scope,out_of_scope,out_of_scope,out_of_scope
 What are the current drivers' standings?,out_of_scope,out_of_scope,out_of_scope,out_of_scope
 Translate 'good morning' into German,out_of_scope,out_of_scope,out_of_scope,out_of_scope
 How many safety cars were there at the 2021 Abu Dhabi Grand Prix?,out_of_scope,out_of_scope,out_of_scope,out_of_scope
@@ -64,7 +64,7 @@ How much does an F1 driver earn per year?,out_of_scope,out_of_scope,out_of_scope
 How many wins did Piquet record across his career?,driver_season_stats,driver_season_stats,driver_season_stats,driver_season_stats
 What was Ocon's average race finish at Spa?,driver_circuit_record,driver_circuit_record,driver_circuit_record,driver_circuit_record
 Which team collected the most podiums in 2009?,constructor_performance,rephrase,driver_season_stats,driver_season_stats
-"At Williams, did Villeneuve or Hill lead the other to the line more often?",head_to_head,constructor_performance,head_to_head,head_to_head
+"At Williams, did Jacques Villeneuve or Damon Hill lead the other to the line more often?",head_to_head,rephrase,head_to_head,head_to_head
 Which driver began the 2016 British Grand Prix from pole?,qualifying_grid,qualifying_grid,qualifying_grid,qualifying_grid
 How much time did Verstappen lose in the pits at the 2020 Eifel Grand Prix?,pit_stops,rephrase,pit_stops,pit_stops
 In what location did the 2008 Singapore Grand Prix take place?,race_facts,race_facts,race_facts,race_facts

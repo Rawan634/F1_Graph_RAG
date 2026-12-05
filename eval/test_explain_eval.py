@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from eval.explain_eval import feature_fidelity, named_features
 from eval.make_report_sections import explanation_section
+from llm.explain_prompts_v2 import build_explain_context
 from llm.answer import explain_prediction
 
 
@@ -31,6 +32,22 @@ class ExplainEvalTests(unittest.TestCase):
         self.assertEqual(result["top3_up_recall"], 0.33)
         self.assertEqual(result["top3_down_recall"], 0.33)
         self.assertEqual(result["named_not_top_count"], 2)
+
+    def test_defaulted_feature_is_explicitly_a_placeholder_in_prompt_context(self):
+        context = build_explain_context({
+            "prediction": {"probability": 0.6, "threshold": 0.476, "podium": True},
+            "features": {"grid_position": 12},
+            "feature_sources": {"grid_position": "default"},
+            "shap_top": {
+                "up": [{"feature": "grid_position", "value": 12, "prob_effect": 0.1}],
+                "down": [],
+            },
+            "global_findings": [],
+            "graph_facts": [],
+        })
+
+        self.assertIn("typical placeholder; not an observed driver or race fact", context)
+        self.assertIn("training medians; not observed driver or race facts", context)
 
 
 class PredictionExplanationCallTests(unittest.TestCase):

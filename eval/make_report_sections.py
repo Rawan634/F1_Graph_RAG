@@ -52,8 +52,8 @@ def explanation_section():
         raise ValueError(f"{EXP_PATH} contains results that are not from prompt v2")
 
     lines = [
-        "### Prediction explanation fidelity (v2 prompt; six cases per model)\n",
-        "| Model | Recall: top 3 up | Recall: top 3 down | Named features outside top contributions (total) | Causal flags | API failures/fallbacks | Mean latency (s) |",
+        "### Prediction explanation feature-name fidelity (saved v2 prompt; six cases per model)\n",
+        "| Model | Recall: top 3 up | Recall: top 3 down | Named feature mentions outside top-3 contributions (sum) | Causal flags | API failures/fallbacks | Mean latency (s) |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for model in sorted({row["model"] for row in rows}):
@@ -81,7 +81,9 @@ def explanation_section():
         )
     lines.extend([
         "",
-        "Feature matching recognizes model feature identifiers, readable labels, curated natural-language aliases, and unknown feature-style identifiers. It remains a lexical approximation and can miss unanticipated paraphrases.",
+        "The extra-name count sums feature names mentioned in each model's six explanations that are not in that case's top three positive or negative contributions. Feature matching recognizes model feature identifiers, readable labels, curated natural-language aliases, and unknown feature-style identifiers; it remains a lexical naming diagnostic, not a check of factual accuracy.",
+        "",
+        "These saved v2 explanation results predate the current placeholder-source safeguard. No new model calls were made for that prompt change, so the table must not be read as a measurement of the updated prompt.",
         "",
     ])
     return lines
@@ -110,6 +112,43 @@ def main():
             f"{row['mean_input_tokens']} / {row['mean_output_tokens']} |"
         )
 
+    few_shot_tradeoffs = []
+    correctness_improved = []
+    correctness_declined = []
+    faithfulness_improved = []
+    for model in sorted({key[0] for key in improved}):
+        few = improved.get((model, "few-shot"))
+        zero = improved.get((model, "zero-shot"))
+        if few and zero:
+            few_shot_tradeoffs.append((
+                as_float(few, "mean_latency_s") / as_float(zero, "mean_latency_s"),
+                as_float(few, "mean_input_tokens") / as_float(zero, "mean_input_tokens"),
+            ))
+            correctness_delta = (
+                as_float(few, "answer_correctness") - as_float(zero, "answer_correctness")
+            )
+            if correctness_delta > 0:
+                correctness_improved.append(f"{model} (+{correctness_delta:.3f})")
+            elif correctness_delta < 0:
+                correctness_declined.append(f"{model} ({correctness_delta:.3f})")
+            if as_float(few, "faithfulness") > as_float(zero, "faithfulness"):
+                faithfulness_improved.append(model)
+    if few_shot_tradeoffs:
+        latency_ratios = [row[0] for row in few_shot_tradeoffs]
+        token_ratios = [row[1] for row in few_shot_tradeoffs]
+        lines.extend([
+            "",
+            "- **Prompt-style conclusion:** zero-shot remains the default overall. Few-shot raised correctness for "
+            + (", ".join(correctness_improved) or "no models")
+            + " and lowered it for "
+            + (", ".join(correctness_declined) or "no models")
+            + "; faithfulness improved for "
+            + (", ".join(faithfulness_improved) or "no models")
+            + ". It also took "
+            f"{min(latency_ratios):.1f}–{max(latency_ratios):.1f}× the latency and "
+            f"{min(token_ratios):.1f}–{max(token_ratios):.1f}× the input tokens.",
+        ])
+
     lines.extend(["", *explanation_section()])
     lines.extend([
         "## 2. Before-and-after: baseline v1 versus improved v2\n",
@@ -137,7 +176,7 @@ def main():
         "- The results are not uniformly better across every model/style combination; the tables preserve those trade-offs rather than claiming a universal improvement.",
         "",
         "## 3. Error analysis and evaluator caveats\n",
-        "The current improved-run error counts and examples are documented in [the stage 5 error analysis](../docs/ERROR_ANALYSIS.md#stage-5-language-model-errors). Correctness and faithfulness are automatic approximations; they can mis-score number words, aliases, and paraphrased names. The v2 explanation checker recognizes feature IDs, readable labels, curated natural-language aliases, and explicit unknown feature-style IDs, but can still miss unanticipated paraphrases.",
+        "The evaluator was corrected to compare question-specific facts against retrieved rows and normalize number words; both saved baseline and improved answer runs were rescored with the corrected evaluator, without changing their generated answers. The current improved-run error counts and examples are documented in [the stage 5 error analysis](../docs/ERROR_ANALYSIS.md#stage-5-language-model-errors). Correctness and faithfulness remain automatic approximations; they can mis-score number words, aliases, and paraphrased names. The v2 explanation checker recognizes feature IDs, readable labels, curated natural-language aliases, and explicit unknown feature-style IDs, but can still miss unanticipated paraphrases or factual slips.",
         "",
         "The completed qualitative workbook was produced before the prediction explanation evaluation was aligned to v2. Its prediction explanations therefore reflect the legacy default prompt and its causal-language flags should not be presented as a v2 explanation result. The v2 explanation evaluation is reported only after `eval/explain_scored_v2.csv` has been generated.",
         "",

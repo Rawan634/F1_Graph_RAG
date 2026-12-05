@@ -6,7 +6,6 @@ from entities.aliases import COMMON_WORDS
 LOOKUP = json.loads((Path(__file__).resolve().parent.parent / "data" / "lookup.json")
                     .read_text(encoding="utf-8"))
 INFO = LOOKUP["info"]
-DOMINANCE = 5      # auto-pick a driver only if they have >= 5x the entries of the next one
 PRIORITY = {"races": 0, "constructors": 1, "circuits": 2, "drivers": 3}  # tie-break
 Y = r"(?:19|20)\d{2}"
 
@@ -70,9 +69,6 @@ def _resolve_driver(key, ids):
     if len(ids) == 1:
         return ids[0], None
     ranked = sorted(ids, key=lambda i: INFO["drivers"][str(i)]["n"], reverse=True)
-    top, second = (INFO["drivers"][str(i)]["n"] for i in ranked[:2])
-    if top >= DOMINANCE * max(second, 1):
-        return ranked[0], None
     return None, {"type": "driver", "text": key,
                   "candidates": [{"id": i, "name": INFO["drivers"][str(i)]["name"],
                                   "entries": INFO["drivers"][str(i)]["n"]} for i in ranked]}

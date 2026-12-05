@@ -1,4 +1,4 @@
-from entities.extract import extract_entities, missing_slots, INFO
+from entities.extract import extract_entities, missing_slots, INFO, LOOKUP
 
 def describe(e):
     return {
@@ -14,7 +14,11 @@ def describe(e):
 # message -> only the fields we assert (everything else is ignored)
 CASES = [
     ("How many wins did Hamilton have at Silverstone before 2020?",
+     {"driver": None, "year_to": 2019, "ambiguous": ["hamilton"]}),
+    ("How many wins did Lewis Hamilton have at Silverstone before 2020?",
      {"driver": "Lewis Hamilton", "year_to": 2019}),
+    ("Compare Nico Rosberg and Lewis Hamilton at Mercedes.",
+     {"driver": "Nico Rosberg", "driver2": "Lewis Hamilton"}),
     ("Who won the 2019 German Grand Prix?",
      {"race": {"name": "German Grand Prix", "year": 2019}, "circuit": None, "driver": None}),
     ("How reliable was redbull between 2014 and 2021?",
@@ -50,9 +54,17 @@ if __name__ == "__main__":
             failed += 1
             print("     (got, expected):", bad)
     print(f"\n{len(CASES) - failed}/{len(CASES)} passed")
-    # things to eyeball, not assert
-    for msg in ["How many points did Verstappen score in 2021?",
-                "How many wins did Hill have?",
-                "Compare Michael Schumacher and Hamilton",
-                "Who won at Silverstone in 2008?"]:
-        print("\n", msg, "\n  ", describe(extract_entities(msg)))
+    for key, ids in LOOKUP["drivers"].items():
+        if len(ids) > 1 and " " not in key:
+            names = [INFO["drivers"][str(i)]["name"] for i in ids]
+            assert len(names) == len(set(names)), f"{key!r} maps to duplicate driver names: {names}"
+
+    for surname in ("hamilton", "schumacher", "rosberg", "hill", "villeneuve",
+                    "fittipaldi", "andretti", "senna"):
+        ids = LOOKUP["drivers"].get(surname, [])
+        assert len(ids) > 1, f"Expected multiple candidates for {surname!r}"
+        candidates = [
+            f'{i}: {INFO["drivers"][str(i)]["name"]} ({INFO["drivers"][str(i)]["n"]} entries)'
+            for i in ids
+        ]
+        print(f"Ambiguous surname {surname}: " + "; ".join(candidates))
