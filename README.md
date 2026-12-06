@@ -2,6 +2,8 @@
 
 A Formula 1 question-answering and podium-prediction application. Graph questions are answered from parameterized Cypher queries against the existing Milestone 2 Neo4j graph. A separate saved XGBoost model predicts podium probability from pre-race features. Language models phrase answers from retrieved or computed evidence; they do not generate Cypher.
 
+**Quick links:** [Final report (PDF)](docs/Final_report.pdf) · [Architecture figure](docs/architecture.png) · [Intents and example questions](intents.md) · [Error analysis](docs/ERROR_ANALYSIS.md) · [Tests and evaluation](#tests-and-evaluation-scripts) · [Repository layout](#repository-layout)
+
 ## Run locally
 
 ### Prerequisites
@@ -38,6 +40,24 @@ Keep real credentials in `.env`; it is excluded by `.gitignore`. Start Neo4j, th
 
 The application loads the intent model, Neo4j driver, and podium model at startup. Its prediction artifacts are under `data/m3_export/`; the primary model file is `podium_model.json`. If the Groq key is missing or the API is unavailable, the UI reports an API connection error and uses its retrieval-based fallback wording.
 
+## Using the app
+
+Start the app (see above). The sidebar has the view switch (**Chat** and **Prediction**), two model selectors (Model A and Model B, chosen from the three configured Groq models), a few-shot toggle (off by default), the **entity cache** and a **Clear conversation** button.
+
+**Chat view.** Type a question; both selected models answer from the *same* retrieved rows, side by side with their model ids. Open *Retrieval trace* under an answer to see the detected intent, the extracted entities, the template, the subgraph drawing with node and edge tables and relationship statements (when the answer is graph-shaped), the Cypher query with its parameters, and the raw rows. Things to try:
+
+| Try | What it shows |
+|---|---|
+| `How many podiums did Leclerc get in 2022?` then `And in 2020?` | follow-up: the cache keeps the driver and replaces only the season |
+| `Who won the 2019 German Grand Prix?` | graph drawing, node table and edge table in the trace |
+| `How many wins did Hamilton have at Silverstone before 2020?` | ambiguous surname: the assistant asks which Hamilton |
+| `What was the fastest pit stop?` then `The 2024 British Grand Prix` | missing detail: the assistant asks, the reply completes the question |
+| `Which drivers changed teams between 2020 and 2021?` | multi-entity answer built from one template |
+| `What is the weather in Cairo today?` | out-of-scope refusal: no retrieval and no trace |
+| `Predict Max Verstappen at the 2023 Spanish Grand Prix` | switches to the prediction view with the values pre-filled |
+
+**Prediction view.** Pre-filled from the chat (green = looked up from the data, blue = taken from your message, grey = typical default) or entered manually (all fields start blank; blank, out-of-range or required-not-available values are refused and no probability is shown). The result shows the probability, class, threshold, the actual finish when the race is in the data, a SHAP or LIME plot beside the language-model explanation, the pre-race graph facts and the valid-range table. A warning appears for races in the model's training or validation period.
+
 ## System architecture
 
 ```mermaid
@@ -68,6 +88,43 @@ flowchart TD
     TURN --> LOG[Turn log<br/>logs/turns.jsonl]
 ```
 
+Detailed figure (every stage, the refusal, clarification and no-data outcomes, validation, fallback, logging and evaluation):
+
+![Architecture of the F1 Graph-RAG assistant](docs/architecture.png)
+
+## Intent classification and entity extraction
+
+There are 11 intents (listed in the table below and in `intents.md`). Three classifiers are implemented in `intent/` and compared on a labelled set of 73 questions (`eval/intent_test.csv`, written with varied wording, not copies of the classifier examples):
+
+| Classifier | How it works | Accuracy |
+|---|---|---|
+| Rule-based (`intent/rules.py`) | explicit out-of-scope triggers, prediction cues, keyword lists by priority, then entity-based fallbacks | 0.890 |
+| Embedding similarity (`intent/embed.py`) | sentence embeddings of example phrasings with entities masked; a minimum score and a margin between the top two intents, otherwise the user is asked to rephrase | 0.863 |
+| **Hybrid (deployed)** | keyword rules first, then the embedding, then the rule fallback | **0.932** |
+
+Out-of-scope is decided by explicit rules and its own example phrasings, never by low similarity alone. The rules and thresholds were adjusted after inspecting test errors, so the accuracy may be optimistic (see the report and `docs/ERROR_ANALYSIS.md`). Predictions and confusion matrices for every round are saved under `eval/baseline/` and `eval/improved/` to `eval/improved6/`.
+
+Entities (`entities/`) are matched against the names in the graph (`data/lookup.json`, built by `entities/build_lookup.py`) with aliases for team and circuit names, longest-match-wins, and seasons and year ranges parsed from the text.
+
+## Session cache, follow-ups and clarification
+
+`session/state.py` and `pipeline/turn.py` run one conversational turn:
+
+1. A reply to an open "which driver?" question resolves it (by number, full name or first name).
+2. Otherwise entities are extracted, the intent is classified, and the follow-up router keeps the cached intent for messages such as `And in 2020?`.
+3. A follow-up keeps the **entity cache** and replaces only the slot it names; a new question replaces the cache. The sidebar shows the cache and marks what the last message replaced.
+4. Out-of-scope messages get a fixed refusal with no retrieval, no trace, and leave the cache untouched.
+5. Ambiguous names and missing required details produce a clarifying question; the reply completes the original question.
+6. A podium request pre-fills the prediction view; anything else is retrieved with a template and answered by the selected models.
+
+## Language-model layer
+
+Three models are compared (`llm/models.py`, all through Groq): `openai/gpt-oss-120b`, `allam-2-7b` and `qwen/qwen3.8-27b`. The prompt (`llm/prompts_v2.py`) has a persona, the context (question, intent, entities, retrieved rows, scope) and a task that restricts the model to the context. Zero-shot is the default; few-shot adds worked examples from `llm/fewshot_examples_v2.json`. An empty result never reaches a model. If a call fails or the key is missing, the UI shows only `API connection error` followed by a plain reading of the retrieved rows (`llm/fallback.py`). The prediction explanation uses `llm/explain_prompts_v2.py`: readable feature names, typical defaults called placeholders, no causal wording.
+
+## Logging
+
+Every turn, including refusals, clarifications and predictions, is appended to `logs/turns.jsonl` by `llm/log.py`: timestamp, message, intent, entities, template, Cypher, parameters, rows, prompt, answer, model, few-shot flag, latency, input and output tokens, and error. Turns that use no model are logged with the model recorded as `none`.
+
 ## Graph schema is unchanged
 
 The application only reads the Milestone 2 knowledge graph. No label, relationship type or property was renamed, removed or added. Data that is not in the graph (standings and other pre-race features) is computed from the Milestone 1 CSVs, never by extending the graph.
@@ -94,7 +151,7 @@ The language model never writes Cypher. Every question is routed to a parameteri
 | podium_prediction | prediction path (below) | driver, race |
 | out_of_scope | none (refusal) | none |
 
-Totals: 11 intents, 9 graph-retrieval intents and 21 Cypher templates. The five question families adapted from the Milestone 2 verification queries are `driver_season_stats`, `driver_circuit_record`, `constructor_performance`, `head_to_head`, and `driver_transfers` (`team_changes`). Six intents are new relative to those queries: `race_facts`, `qualifying_grid`, `pit_stops`, `season_standings`, `podium_prediction`, and `out_of_scope`. `driver_circuit_record` is counted separately because it aggregates one driver's results at one circuit; `driver_transfers` compares constructor affiliation across two seasons, while `season_standings` ranks drivers within one season. They have different required entities, templates, and output semantics. Multi-hop templates include `driver_circuit_record`, `race_podium`, `grid_gains`, all `pit_*`, `team_changes`, and the season-result templates. More-than-one-entity intents include `driver_circuit_record` (driver + circuit), `head_to_head` (two drivers), `driver_transfers` (two seasons) and `podium_prediction` (driver + race). Confirm with the instructor whether custom and split intents count separately toward the required-intent total.
+Totals: 11 intents, 9 graph-retrieval intents and 21 Cypher templates. The five question families adapted from the Milestone 2 verification queries are `driver_season_stats`, `driver_circuit_record`, `constructor_performance`, `head_to_head`, and `driver_transfers` (`team_changes`). Six intents are new relative to those queries: `race_facts`, `qualifying_grid`, `pit_stops`, `season_standings`, `podium_prediction`, and `out_of_scope`. `driver_circuit_record` is counted separately because it aggregates one driver's results at one circuit; `driver_transfers` compares constructor affiliation across two seasons, while `season_standings` ranks drivers within one season. They have different required entities, templates, and output semantics. Multi-hop templates include `driver_circuit_record`, `race_podium`, `grid_gains`, all `pit_*`, `team_changes`, and the season-result templates. More-than-one-entity intents include `driver_circuit_record` (driver + circuit), `head_to_head` (two drivers), `driver_transfers` (two seasons) and `podium_prediction` (driver + race). Counting the seven required categories, out-of-scope and podium prediction gives nine intents; the tenth and eleventh are `driver_circuit_record` and the second half of the split season-and-history category.
 
 ### Representative questions and retrieved results
 
@@ -180,7 +237,7 @@ The podium model (Milestone 1, `XGB_v2_tuned`, decision threshold 0.476) uses 20
 - **No data in the graph:** the assistant says so (for example pit stops before 2011, or two drivers who were never teammates). Pole positions before 1994 are not recorded and may be undercounted.
 - **Predictions:** only races present in the data (up to 2024) can be pre-filled from chat. Anything else needs the manual form, and invalid or missing manual values are refused with no probability.
 
-## Tests and evaluation scripts (retrieval and prediction)
+## Tests and evaluation scripts
 
 Activate the virtual environment before using the `python` commands below:
 `.\venv\Scripts\Activate.ps1`. Alternatively, run each module with
@@ -188,24 +245,28 @@ Activate the virtual environment before using the `python` commands below:
 
 | Command | What it checks |
 |---|---|
+| `python -m eval.test_entities` | entity extraction (aliases, ranges, ambiguity, common words) |
 | `python -m eval.test_templates` | templates reproduce the verified Milestone 2 answers; empty-result cases |
 | `python -m eval.smoke_templates` | every example question through the templates (writes `eval/smoke_templates.csv`) |
+| `python -m eval.test_season_intents` | the split `driver_transfers` and `season_standings` intents |
 | `python -m eval.qa_test_set` | 42-item end-to-end QA set with gold rows generated by the correct template (writes `eval/qa_results.csv`) |
+| `python -m eval.test_reported_failures` | regression tests for failures found during testing |
 | `python -m eval.eval_intent improved6` | rule-based, embedding and hybrid classification on the 73 labelled questions (writes predictions and confusion matrices under `eval/improved6/`) |
 | `python -m eval.test_model_load` | the exported model reproduces the notebook probabilities |
 | `python -m eval.test_explain` | SHAP contributions add up to the model output; LIME runs |
 | `python -m eval.test_lookup` | chat-mode pre-fill for a driver and race |
 | `python -m eval.test_form_rules` | manual-form validation |
+| `python -m eval.test_explain_eval` | the explanation evaluator |
 | `python -m eval.prediction_cases` | the 6 prediction cases (writes `eval/prediction_cases.csv`) |
 
 ## Evaluation report and reproducibility
 
-The final report and its PDF are:
+The final report is `docs/Final_report.pdf`. It contains the architecture figure, one example and the exact template output per intent, the intent-classifier comparison with confusion matrices, the language-model comparison (zero-shot against few-shot), the qualitative evaluation, an error analysis by pipeline stage, the before-and-after prompt improvement, and the remaining limitations. Supporting files:
 
-- `eval/Final_report.md` — complete report with methods, results, figures, test-set coverage and limitations.
-- `eval/Final_report.pdf` — PDF version of the same report.
-- `eval/architecture.svg` — vector architecture diagram used in the report.
-- `docs/ERROR_ANALYSIS.md` and `eval/findings.md` — detailed pipeline error analysis and retrieval findings.
+- `docs/architecture.png`: the architecture figure used in the report and above.
+- `docs/ERROR_ANALYSIS.md` and `eval/findings.md`: detailed pipeline error analysis and retrieval findings.
+- `eval/baseline/` to `eval/improved6/`: saved intent-classification rounds (predictions and confusion matrices).
+- `eval/llm_runs.csv`, `eval/llm_scored_baseline.csv` and `eval/llm_metrics_baseline.csv` (baseline) against the `*_improved.csv` files (improved), and `eval/llm_before_after.csv`. `eval/llm_eval_v2.py` is the corrected automatic checker; `eval/llm_eval.py` is the superseded first version, kept only as a record.
 
 From the project root, refresh the saved LLM answer runs, score them, evaluate prediction explanations, and generate a metric summary:
 
@@ -219,3 +280,23 @@ From the project root, refresh the saved LLM answer runs, score them, evaluate p
 The first two commands make live LLM calls and update `eval/llm_runs_improved.csv`, `eval/llm_scored_improved.csv`, and `eval/llm_metrics_improved.csv`. `eval.explain_eval` evaluates six cases with each of the three configured models (18 calls) and updates `eval/explain_scored_v2.csv`; Neo4j and the Groq API key in `.env` must be available. The final command creates `eval/Final_report_metrics.md` from the saved metric CSVs without calling Neo4j or an LLM API. Review the refreshed values before changing the final report snapshot.
 
 The saved test artifacts include the 73-item intent set (`eval/intent_test.csv`), the 42-case QA run (`eval/qa_results.csv`), 45 LLM contexts with template-generated rows where applicable (`eval/llm_contexts.json`), six prediction cases (`eval/prediction_cases.csv`), and the fully scored 44-question qualitative sheet in `eval/qualitative_sheet.csv` and `eval/qualitative_sheet_Excel_2(updated).xlsx`.
+
+## Repository layout
+
+```text
+app.py              Streamlit entry point
+intents.md          the 11 intents, example questions and entity slots
+common/db.py        Neo4j helpers (run_query, run_graph)
+entities/           name-to-id lookup, aliases and entity extraction
+intent/             rule-based, embedding and hybrid classifiers; follow-up router
+session/state.py    entity cache and session state
+pipeline/turn.py    one conversational turn (clarify, refuse, predict, retrieve, answer, log)
+retrieval/          parameterised Cypher templates and retrieval
+llm/                models, client, prompts, answer and explanation functions, fallback, turn log
+prediction/         saved model, feature lookup, validation, SHAP and LIME, pre-race graph facts
+ui/                 chat view, prediction view, subgraph view, shared components
+data/               Milestone 1 and 2 CSVs, lookup.json, data/m3_export/ (model and feature export)
+docs/               final report, architecture figure, error analysis
+eval/               test sets, evaluation scripts and saved results
+logs/               turns.jsonl (turn log, created while the app runs)
+```
